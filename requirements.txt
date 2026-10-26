@@ -1,0 +1,8 @@
+# Python 3.12 or 3.13 (required by XAI4TSC)
+# CPU wheels are enough; install torch first if you want a specific build:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+xai4tsc @ git+https://github.com/TimeXAIgroup/XAI4TSC.git@4495671b27f543aa5b2b46e2c158a6bb3b4990f4
+pyyaml>=6.0
+pandas>=2.2
+scipy>=1.13
+matplotlib>=3.10

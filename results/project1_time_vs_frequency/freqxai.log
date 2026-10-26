@@ -1,0 +1,10 @@
+xai4tsc 2.0.0.dev0, torch 2.14.1+cpu
+GunPoint: rFFT round-trip error 1.71e-07 (lossless transform)
+GunPoint: train/val/test = 120/40/40, T=150, F=76, classes=['1', '2']
+GunPoint/time: test accuracy 1.0000
+GunPoint/frequency: test accuracy 0.9500
+ECG200: rFFT round-trip error 2.10e-07 (lossless transform)
+ECG200: train/val/test = 120/40/40, T=96, F=49, classes=['-1', '1']
+ECG200/time: test accuracy 0.8250
+ECG200/frequency: test accuracy 0.8750
+Done. Results in C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_time_vs_frequency

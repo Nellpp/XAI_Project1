@@ -1,0 +1,17 @@
+dataset,test,a,b,mean_a,mean_b,p_value,significant_5pct
+GunPoint,spectral centroid,time:IG_fft,freq:IG,26.697,3.0255,0.0,True
+GunPoint,spectral centroid,time:IG_fft,freq:Occlusion,26.697,5.5111,0.0,True
+GunPoint,spectral centroid,time:FreqRISE,freq:IG,28.2946,3.0255,0.0,True
+GunPoint,spectral centroid,time:FreqRISE,freq:Occlusion,28.2946,5.5111,0.0,True
+GunPoint,deletion vs energy order,time:IG_fft,time:Energy,-0.038,-0.109,0.0064,True
+GunPoint,deletion vs energy order,time:FreqRISE,time:Energy,-0.1061,-0.109,0.0436,True
+GunPoint,deletion vs energy order,freq:IG,freq:Energy,-0.1072,-0.0908,0.0061,True
+GunPoint,deletion vs energy order,freq:Occlusion,freq:Energy,-0.1046,-0.0908,0.0,True
+ECG200,spectral centroid,time:IG_fft,freq:IG,24.7944,5.495,0.0,True
+ECG200,spectral centroid,time:IG_fft,freq:Occlusion,24.7944,7.194,0.0,True
+ECG200,spectral centroid,time:FreqRISE,freq:IG,21.9686,5.495,0.0,True
+ECG200,spectral centroid,time:FreqRISE,freq:Occlusion,21.9686,7.194,0.0,True
+ECG200,deletion vs energy order,time:IG_fft,time:Energy,-0.0189,-0.1032,0.0332,True
+ECG200,deletion vs energy order,time:FreqRISE,time:Energy,-0.4784,-0.1032,0.0,True
+ECG200,deletion vs energy order,freq:IG,freq:Energy,-0.1246,-0.1226,0.0408,True
+ECG200,deletion vs energy order,freq:Occlusion,freq:Energy,-0.1262,-0.1226,0.9735,False

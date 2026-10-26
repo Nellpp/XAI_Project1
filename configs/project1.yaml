@@ -1,0 +1,89 @@
+# =============================================================================
+# Project 1 - Do frequency-domain explanations depend on whether the model was
+# trained on time or frequency data?
+#
+#     python run_project.py --conf configs/project1.yaml
+#
+# For every dataset the pipeline trains two FCNs on identical splits:
+#   time      - raw series (B, 1, T)
+#   frequency - one-sided spectrum rfft(x, norm="ortho"), Re/Im as channels (B, 2, F)
+# and explains both in the frequency domain (see README for the full design).
+# =============================================================================
+experiment_name: "project1_time_vs_frequency"
+results_dir: "results"
+cache_dir: "cache"          # UCR downloads are kept here between runs
+
+seed: 2026                  # every component derives its seed from this one
+device: "cpu"
+dataloader_workers: 0       # XAI4TSC's evaluate_model starts 4 workers; 0 avoids
+                            # the WinError 5 semaphore failure seen on Windows
+
+# Group work: dataset x is Person 1's time-domain / Person 2's frequency-domain
+# dataset, dataset y the other way round. Both datasets are univariate, z-normalised
+# UCR sets of 200 series with 2 classes, so one run covers both persons' parts.
+datasets:
+  - name: "GunPoint"        # hand movement, T = 150, F = 76 bins
+  - name: "ECG200"          # one heartbeat, normal vs. ischemia, T = 96, F = 49 bins
+
+split:
+  train_split: 0.6          # 120 train / 40 val / 40 test series
+  val_split: 0.2
+  stratify: true
+
+model:
+  name: "FCN"               # same architecture for both domains; in_channels is
+  init_params: {}           # auto-detected (1 for time, 2 for frequency)
+
+train:
+  epochs: 150
+  batchsize: 16
+  learn_rate: 0.001
+  patience: 15              # early stopping on validation loss
+  save_best: true
+
+explain:
+  samples: "all"            # every test series is explained and scored
+  plot_samples: 3           # framework relevance plots for the first n test series
+  time_model:               # explanations of the model trained on time data
+    - id: "IG_time"         # plain time-domain attribution (Part 1, step 3)
+      method: "integrated_gradients"
+      params: {n_steps: 64}
+    - id: "IG_fft"          # time attribution transformed to frequency
+      method: "frequency"   #   (Rezaei & Liu 2024, "explanation space")
+      params:
+        base: {method: "integrated_gradients", n_steps: 64}
+        transform: {name: "rfft", params: {}}
+    - id: "FreqRISE"        # direct frequency explanation: random masks on rFFT bins
+      method: "freqrise"    #   (Bruesch et al. 2025)
+      params:
+        domain: "fft"
+        num_batches: 200
+        batch_size: 10
+        num_cells: 16
+        probability_of_keep: 0.5
+    - id: "Random"          # uniform random relevance - sanity floor for all metrics
+      method: "random_frequency"
+      params:
+        transform: {name: "rfft", params: {}}
+  frequency_model:          # explanations of the model trained on frequency data
+    - id: "IG"
+      method: "integrated_gradients"
+      params: {n_steps: 64}
+    - id: "Occlusion"       # covers Re and Im of 3 neighbouring bins at a time
+      method: "occlusion"
+      params: {window_shape: [2, 3], strides: 1, baseline: 0}
+
+evaluate:
+  # Attribution-only XAI4TSC/Quantus metrics, scored on the harmonised per-bin
+  # relevance so both models are measured on the same F features.
+  framework_metrics: ["Sparseness", "Complexity"]
+  # Faithfulness: delete the most relevant rFFT bins first (MoRF) and track the
+  # probability of the predicted class. Removing a bin is the same change to the
+  # underlying signal for both models, so the curves are directly comparable.
+  deletion:
+    bins_per_step: 2
+    random_repeats: 10      # random deletion orders per model -> relative AUC
+  # XAI4TSC's own frequency pixel-flipping for the time model's explanations
+  frequency_perturbation:
+    features_in_step: 2
+  top_fraction: 0.1         # top-k overlap uses the 10 % most relevant bins
