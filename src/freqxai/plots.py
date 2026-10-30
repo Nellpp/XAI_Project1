@@ -1,4 +1,10 @@
-"""Figures for the time-vs-frequency comparison (saved as PNG next to the CSVs)."""
+"""
+Figures for the time-vs-frequency comparison (saved as PNG next to the CSVs).
+
+Colour conventions used in every figure:
+* model (training domain): time model blue, frequency model orange
+* explanation path: one fixed colour per path, the same for both models
+"""
 
 from __future__ import annotations
 
@@ -10,38 +16,43 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from matplotlib.colors import LinearSegmentedColormap
 
 from .transforms import normalise
 
-# One fixed colour per explanation, the same in every figure.
-COLORS = {
-    "time:IG_fft": "#2a78d6",
-    "time:FreqRISE": "#1baf7a",
-    "freq:IG": "#eb6834",
-    "freq:Occlusion": "#e87ba4",
-    "time:Random": "#9a9893",
-    "signal:|X|^2": "#0b0b0b",
-    "time:RandomOrder": "#9a9893",
-    "freq:RandomOrder": "#9a9893",
-    "time:Energy": "#0b0b0b",
-    "freq:Energy": "#0b0b0b",
-    "time:Energy |X|²": "#0b0b0b",
-    "freq:Energy |X|²": "#52514e",
+MODEL_COLORS = {"time": "#2a78d6", "freq": "#eb6834"}
+MODEL_NAMES = {"time": "time-domain model", "freq": "frequency-input model"}
+PATH_COLORS = {
+    "IG_fft": "#6250d6",
+    "FreqRISE": "#1baf7a",
+    "IG_spec": "#e34948",
+    "Occlusion_spec": "#008300",
+    "Random": "#9a9893",
+    "Energy": "#0b0b0b",
+    "RandomOrder": "#9a9893",
 }
-LABELS = {
-    "time:IG_fft": "Time model - FFT of IG",
-    "time:FreqRISE": "Time model - FreqRISE",
-    "freq:IG": "Freq. model - IG",
-    "freq:Occlusion": "Freq. model - Occlusion",
-    "time:Random": "Random baseline",
-    "signal:|X|^2": "Signal power |X|²",
-    "time:RandomOrder": "Random order",
-    "freq:RandomOrder": "Random order",
-    "time:Energy": "Energy order |X|²",
-    "freq:Energy": "Energy order |X|²",
-    "time:Energy |X|²": "Energy order |X|² - time model",
-    "freq:Energy |X|²": "Energy order |X|² - freq. model",
+# Wording of the research-question diagram in the Project 1 slides
+PATH_NAMES = {
+    "IG_time": "time-domain explanation (IG)",
+    "IG_fft": "transformed (IG → FFT)",
+    "FreqRISE": "direct (FreqRISE)",
+    "IG_spec": "frequency input (IG)",
+    "Occlusion_spec": "frequency input (Occlusion)",
+    "Random": "random baseline",
+    "Energy": "energy order |X|²",
+    "RandomOrder": "random order",
 }
+# Two-line tick labels for crowded bar charts
+SHORT_NAMES = {
+    "IG_fft": "transformed\nIG → FFT",
+    "FreqRISE": "direct\nFreqRISE",
+    "IG_spec": "freq. input\nIG",
+    "Occlusion_spec": "freq. input\nOcclusion",
+    "Random": "random\nbaseline",
+    "Energy": "energy\norder |X|²",
+}
+# Cells that exist in the slide diagram; the others are the controls
+NATIVE = {"time": {"IG_time", "IG_fft", "FreqRISE"}, "freq": {"IG_spec", "Occlusion_spec"}}
 INK, MUTED, GRID = "#0b0b0b", "#52514e", "#e4e3df"
 
 plt.rcParams.update(
@@ -67,21 +78,86 @@ plt.rcParams.update(
 )
 
 
-def _style(name: str) -> dict:
-    dashed = name.startswith("signal") or name.endswith(("Random", "RandomOrder", "Energy"))
-    return {
-        "color": COLORS.get(name, MUTED),
-        "label": LABELS.get(name, name),
-        "linestyle": "--" if dashed else "-",
-        "linewidth": 1.5 if dashed else 2,
-    }
+def _label(key: str) -> str:
+    """'time:IG_fft' -> 'time-domain model: transformed (IG → FFT)'."""
+    if key.startswith("signal"):
+        return "signal power |X|²"
+    model, path = key.split(":")[:2]
+    return f"{MODEL_NAMES[model]}: {PATH_NAMES.get(path, path)}"
+
+
+def _path_style(path: str) -> dict:
+    dashed = path in ("Random", "Energy", "RandomOrder")
+    return {"color": PATH_COLORS.get(path, MUTED), "label": PATH_NAMES.get(path, path),
+            "linestyle": "--" if dashed else "-", "linewidth": 1.5 if dashed else 2}
+
+
+def _best_window(rel: np.ndarray, width: int = 3) -> int:
+    """Centre bin of the ``width``-bin window holding the most relevance."""
+    return int(np.argmax(np.convolve(rel, np.ones(width), mode="same")))
+
+
+def research_question_figure(
+    path: Path, title: str, x: np.ndarray, spectrum: np.ndarray,
+    time_rels: dict[str, np.ndarray | None], freq_rels: dict[str, list[tuple[str, np.ndarray]]],
+) -> None:
+    """
+    One test series explained along every path, by both models side by side.
+
+    Drawn like the time/frequency example in the Project 1 slides (Peter et al.
+    2026): signal and spectrum as black lines, relevance as white-to-red points
+    from XAI4TSC's ``add_relevance``, the most relevant 3-bin region shaded
+    orange. Column = model, row = explanation path; cells of the slide diagram
+    are marked, the others are the controls.
+    """
+    from xai4tsc.utils.plot import add_relevance
+
+    cmap = LinearSegmentedColormap.from_list("WhiteToRed", ["#ffffff", "#ff0000"], N=256)
+    sig = x / np.abs(x).max()
+    mag = np.abs(spectrum) / np.abs(spectrum).max()
+    n_rows = 1 + max(len(v) for v in freq_rels.values())
+    with plt.rc_context({"axes.grid": False}):
+        fig, axes = plt.subplots(n_rows, 2, figsize=(12, 1.85 * n_rows), squeeze=False)
+        for col, model in enumerate(("time", "freq")):
+            ax = axes[0, col]
+            ax.plot(sig, color="black", linewidth=1.1)
+            rel = time_rels.get(model)
+            if rel is not None:
+                add_relevance(ax, sig, np.abs(rel) / (np.abs(rel).max() + 1e-12), "points",
+                              cmap=cmap, point_size=16)
+            tag = "diagram" if "IG_time" in NATIVE[model] else "control"
+            ax.set_title(f"{MODEL_NAMES[model].upper()}\ntime-domain explanation (IG) · {tag}",
+                         loc="left", fontsize=9.5, color=MODEL_COLORS[model])
+            ax.set_xlabel("Time step", fontsize=8.5)
+            ax.margins(x=0)
+            for k, (pid, r) in enumerate(freq_rels[model]):
+                ax = axes[1 + k, col]
+                c = _best_window(r)
+                ax.axvspan(c - 1.5, c + 1.5, color="#F9C98F", alpha=0.8, zorder=-1, linewidth=0)
+                ax.plot(mag, color="black", linewidth=1.1)
+                add_relevance(ax, mag, r / (r.max() + 1e-12), "points", cmap=cmap, point_size=16)
+                tag = "diagram" if pid in NATIVE[model] else "control"
+                ax.set_title(f"frequency-domain explanation: {PATH_NAMES[pid]} · {tag}",
+                             loc="left", fontsize=9.5)
+                ax.set_ylim(-0.05, 1.1)
+                ax.margins(x=0.01)
+                if k == len(freq_rels[model]) - 1:
+                    ax.set_xlabel("Frequency bin k (cycles per series)", fontsize=8.5)
+        for row in range(n_rows):
+            axes[row, 0].set_ylabel("Rel. signal\namplitude" if row == 0 else "Rel. frequency\namplitude",
+                                    fontsize=8.5)
+        fig.suptitle(title, x=0.125, ha="left", fontsize=12, fontweight="bold")
+        fig.tight_layout()
+        fig.savefig(path)
+        plt.close(fig)
 
 
 def dataset_figures(
     out: Path, name: str, data: dict, spectrum: np.ndarray,
     relevances: dict[str, np.ndarray], deletion: dict[str, tuple],
     names: list[str], rho: np.ndarray, jac: np.ndarray,
-    explanations: dict, y_te: np.ndarray,
+    explanations: dict, y_te: np.ndarray, paths: list[str], ops: list[str],
+    comp_rows: list[dict],
 ) -> None:
     """Write the per-dataset figures to ``<out>/figures``."""
     fig_dir = out / "figures"
@@ -90,119 +166,240 @@ def dataset_figures(
     x_te = data["test"]["time"][0]
     f = spectrum.shape[-1]
     bins = np.arange(f)
+    energy = relevances["signal:|X|^2"]
 
-    # 1) Mean normalised relevance per bin, split by true class
-    fig, axes = plt.subplots(1, len(classes), figsize=(5.2 * len(classes), 3.6), sharey=True)
-    for ax, c in zip(np.atleast_1d(axes), range(len(classes)), strict=True):
-        mask = y_te == c
-        for key, rel in relevances.items():
-            ax.plot(bins, normalise(rel[mask]).mean(axis=0), **_style(key))
-        ax.set_title(f"{name} - class '{classes[c]}' (n={mask.sum()})")
+    # 1) Mean normalised relevance per bin, one panel per model, all paths
+    fig, axes = plt.subplots(1, 2, figsize=(12, 3.8), sharey=True)
+    for ax, model in zip(axes, ("time", "freq"), strict=True):
+        for p in [*paths, "Random"]:
+            key = f"{model}:{p}"
+            if key in relevances:
+                ax.plot(bins, normalise(relevances[key]).mean(axis=0), **_path_style(p))
+        ax.plot(bins, normalise(energy).mean(axis=0), color="#0b0b0b", linestyle=":",
+                linewidth=1.5, label="signal power |X|²")
+        ax.set_title(f"{name}: {MODEL_NAMES[model]} (n = {len(y_te)})", color=MODEL_COLORS[model])
         ax.set_xlabel("Frequency bin k (cycles per series)")
-        ax.set_xlim(0, min(f - 1, 40))
-    np.atleast_1d(axes)[0].set_ylabel("Mean share of relevance")
-    np.atleast_1d(axes)[-1].legend(loc="upper right", fontsize=8)
+        ax.set_xlim(0, f - 1)
+    axes[0].set_ylabel("Mean share of relevance")
+    axes[1].legend(loc="upper right", fontsize=8)
+    fig.tight_layout()
     fig.savefig(fig_dir / "mean_relevance_per_bin.png")
     plt.close(fig)
 
-    # 2) Agreement between explanations (Spearman and top-10 % overlap)
-    short = [LABELS.get(n, n).replace(" - ", "\n") for n in names]
-    fig, axes = plt.subplots(1, 2, figsize=(12, 5))
-    for ax, mat, title in ((axes[0], rho, "Mean Spearman ρ"), (axes[1], jac, "Mean top-10 % Jaccard")):
-        im = ax.imshow(mat, cmap="RdBu_r" if ax is axes[0] else "Blues",
-                       vmin=-1 if ax is axes[0] else 0, vmax=1)
-        ax.set_xticks(range(len(names)), short, fontsize=7, rotation=45, ha="right")
-        ax.set_yticks(range(len(names)), short, fontsize=7)
+    # 2) Agreement between all explanations (Spearman and top-10 % overlap)
+    short = [_label(n).replace(": ", ":\n") for n in names]
+    fig, axes = plt.subplots(1, 2, figsize=(16, 7))
+    for ax, mat, title, cmap, vmin in ((axes[0], rho, "Mean Spearman ρ", "RdBu_r", -1),
+                                       (axes[1], jac, "Mean top-10 % Jaccard", "Blues", 0)):
+        im = ax.imshow(mat, cmap=cmap, vmin=vmin, vmax=1)
+        ax.set_xticks(range(len(names)), short, fontsize=6.5, rotation=60, ha="right")
+        ax.set_yticks(range(len(names)), short, fontsize=6.5)
         ax.grid(False)
         for i in range(len(names)):
             for j in range(len(names)):
-                ax.text(j, i, f"{mat[i, j]:.2f}", ha="center", va="center", fontsize=7,
+                ax.text(j, i, f"{mat[i, j]:.2f}", ha="center", va="center", fontsize=6.5,
                         color="white" if abs(mat[i, j]) > 0.6 else INK)
         ax.set_title(f"{name}: {title}")
-        fig.colorbar(im, ax=ax, shrink=0.75)
+        fig.colorbar(im, ax=ax, shrink=0.7)
     fig.tight_layout()
     fig.savefig(fig_dir / "agreement_matrix.png")
     plt.close(fig)
 
-    # 3) Deletion curves (MoRF), one panel per model: lower = more faithful
-    fig, axes = plt.subplots(1, 2, figsize=(11, 3.8), sharey=True)
-    for ax, prefix, title in ((axes[0], "time", "time model"), (axes[1], "freq", "frequency model")):
-        for key, (fr, curves) in deletion.items():
-            # the Random explainer is the same idea as the random order, shown once
-            if not key.startswith(prefix) or key.endswith(":Random"):
-                continue
-            m = curves.mean(axis=0)
-            se = curves.std(axis=0) / np.sqrt(len(curves))
-            st = _style(key)
-            ax.plot(fr, m, **st)
-            ax.fill_between(fr, m - se, m + se, color=st["color"], alpha=0.12, linewidth=0)
-        ax.set_xlabel("Fraction of rFFT bins removed (most relevant first)")
-        ax.set_title(f"{name}: deletion test - {title}")
-        ax.set_ylim(0, 1.02)
-        ax.legend(fontsize=7)
-    axes[0].set_ylabel("p(originally predicted class)")
+    # 3) Deletion curves (MoRF): rows = replacement operator, columns = model
+    fig, axes = plt.subplots(len(ops), 2, figsize=(12, 3.6 * len(ops)), sharey=True, squeeze=False)
+    for r, op in enumerate(ops):
+        for c, model in enumerate(("time", "freq")):
+            ax = axes[r, c]
+            for p in ["RandomOrder", "Energy", *paths]:
+                key = f"{model}:{p}:{op}"
+                if key not in deletion:
+                    continue
+                fr, curves = deletion[key]
+                m = curves.mean(axis=0)
+                se = curves.std(axis=0) / np.sqrt(len(curves))
+                st = _path_style(p)
+                ax.plot(fr, m, **st)
+                ax.fill_between(fr, m - se, m + se, color=st["color"], alpha=0.12, linewidth=0)
+            ax.set_title(f"{name}: {MODEL_NAMES[model]} · deleted bins set to {op.replace('_', ' ')}",
+                         color=MODEL_COLORS[model], fontsize=10)
+            ax.set_ylim(0, 1.02)
+            ax.set_xlabel("Fraction of rFFT bins deleted (most relevant first)")
+        axes[r, 0].set_ylabel("p(originally predicted class)")
+    axes[0, 1].legend(fontsize=7.5)
     fig.tight_layout()
     fig.savefig(fig_dir / "deletion_curves.png")
     plt.close(fig)
 
-    # 4) One example per class: signal, time-IG, and every frequency explanation
-    ig_time = explanations.get("time:IG_time")
-    fig, axes = plt.subplots(len(classes), 2, figsize=(12, 3.2 * len(classes)))
-    axes = np.atleast_2d(axes)
-    for row, c in enumerate(range(len(classes))):
+    # 4) Research-question figure, one test series per class
+    for c in range(len(classes)):
         i = int(np.flatnonzero(y_te == c)[0])
-        ax = axes[row, 0]
-        ax.plot(x_te[i, 0], color=INK, linewidth=1.5)
-        if ig_time is not None:
-            r = ig_time.exp_values[i, 0]
-            r = r / (np.abs(r).max() + 1e-12)
-            sc = ax.scatter(np.arange(len(r)), x_te[i, 0], c=r, cmap="RdBu_r", vmin=-1, vmax=1, s=14, zorder=3)
-            fig.colorbar(sc, ax=ax, label="IG (time model)", shrink=0.8)
-        ax.set_title(f"Test sample {i} - class '{classes[c]}' (time domain)")
-        ax.set_xlabel("Time step")
-        ax = axes[row, 1]
-        for key, rel in relevances.items():
-            ax.plot(bins, normalise(rel[i : i + 1])[0], **_style(key))
-        ax.set_xlim(0, min(f - 1, 40))
-        ax.set_title(f"Test sample {i} - frequency explanations")
-        ax.set_xlabel("Frequency bin k")
-        ax.set_ylabel("Share of relevance")
-    axes[0, 1].legend(fontsize=7)
+        time_rels = {m: (explanations[f"{m}:IG_time"].exp_values[i, 0]
+                         if f"{m}:IG_time" in explanations else None) for m in ("time", "freq")}
+        freq_rels = {m: [(p, relevances[f"{m}:{p}"][i]) for p in paths] for m in ("time", "freq")}
+        research_question_figure(
+            fig_dir / f"research_question_test{i}_class_{classes[c]}.png",
+            f"{name} - test series {i}, class '{classes[c]}'",
+            x_te[i, 0], spectrum[i, 0], time_rels, freq_rels,
+        )
+
+    # 5) Domain vs. method agreement for this dataset
+    _domain_vs_method_axes(comp_rows, name, fig_dir / "domain_vs_method.png")
+
+
+def _domain_vs_method_axes(comp_rows: list[dict], name: str, path: Path) -> None:
+    """Same path across training domains vs. same model across paths."""
+    dom = [r for r in comp_rows if r["kind"] == "same path, different training domain"]
+    meth = [r for r in comp_rows if r["kind"] == "same model, different path"]
+    retest = [r for r in comp_rows if "test-retest" in r["kind"]]
+    fig, ax = plt.subplots(figsize=(7.5, 3.8))
+    for k, r in enumerate(dom):
+        p = r["a"].split(":")[1]
+        ax.errorbar(k, r["mean_spearman"], yerr=[[r["mean_spearman"] - r["ci_low"]],
+                    [r["ci_high"] - r["mean_spearman"]]], fmt="o", ms=8,
+                    color=PATH_COLORS[p], capsize=4, label=PATH_NAMES[p])
+        # self-agreement of a stochastic path (same model, other seed): the ceiling
+        for t in (t for t in retest if t["a"].split(":")[1] == p):
+            m = t["a"].split(":")[0]
+            ax.plot(k + (-0.18 if m == "time" else 0.18), t["mean_spearman"], marker="_", ms=16,
+                    mew=2.5, color=MODEL_COLORS[m])
+    if retest:
+        ax.text(0.01, 0.97, "– = same path, same model, other seed (test-retest ceiling)",
+                transform=ax.transAxes, fontsize=7.5, va="top", color=MUTED)
+    x0 = len(dom) + 0.8
+    for k, r in enumerate(meth):
+        m = r["a"].split(":")[0]
+        ax.plot(x0 + (0 if m == "time" else 0.6) + (k % 6) * 0.06, r["mean_spearman"], "o",
+                ms=6, color=MODEL_COLORS[m], alpha=0.8)
+    ax.axhline(0, color=MUTED, linewidth=0.8)
+    ax.set_xticks([*range(len(dom)), x0 + 0.45],
+                  [PATH_NAMES[r["a"].split(":")[1]].replace(" (", "\n(") for r in dom]
+                  + ["same model,\nother path\n(blue: time, orange: freq.)"], fontsize=8)
+    ax.set_ylabel("Mean Spearman ρ between explanations")
+    ax.set_ylim(-0.4, 1.0)
+    ax.set_title(f"{name}: same path on both models (left) vs. same model, other path (right)",
+                 fontsize=10)
     fig.tight_layout()
-    fig.savefig(fig_dir / "examples.png")
+    fig.savefig(path)
     plt.close(fig)
 
 
-def summary_figures(out: Path, metrics: pd.DataFrame, models: pd.DataFrame) -> None:
-    """Cross-dataset bar charts of the per-explanation scores."""
+def summary_figures(out: Path, metrics: pd.DataFrame, comparison: pd.DataFrame) -> None:
+    """Cross-dataset bar charts: every path on both models, per dataset."""
     fig_dir = out / "figures"
     fig_dir.mkdir(exist_ok=True)
-    metrics = metrics.assign(key=metrics["model_domain"].str[:4] + ":" + metrics["explainer"])
-    cols = [c for c in ("deletion_auc_minus_random", "sparseness", "complexity", "spectral_centroid") if c in metrics]
-    titles = {
-        "deletion_auc_minus_random": "Deletion AUC − random order\n(< 0 = more faithful than chance)",
-        "sparseness": "Sparseness (Gini, higher = sparser)",
-        "complexity": "Complexity (entropy, lower = simpler)",
-        "spectral_centroid": "Spectral centroid of relevance (bin)",
-    }
     datasets = list(metrics["dataset"].unique())
-    keys = [k for k in COLORS if k in set(metrics["key"])]
-    fig, axes = plt.subplots(1, len(cols), figsize=(4.2 * len(cols), 3.8))
-    width = 0.8 / len(keys)
-    for ax, col in zip(np.atleast_1d(axes), cols, strict=True):
-        g = metrics.groupby(["dataset", "key"])[col]
-        mean, se = g.mean(), g.std() / np.sqrt(g.count())
-        for j, k in enumerate(keys):
-            xs = np.arange(len(datasets)) + (j - (len(keys) - 1) / 2) * width
-            vals = [mean.get((d, k), np.nan) for d in datasets]
-            errs = [se.get((d, k), np.nan) for d in datasets]
-            ax.bar(xs, vals, width * 0.92, yerr=errs, color=COLORS[k], label=LABELS[k],
-                   error_kw={"elinewidth": 1, "ecolor": MUTED})
-        ax.set_xticks(range(len(datasets)), datasets)
-        ax.set_title(titles[col], fontsize=9)
-        ax.grid(axis="x", visible=False)
-    handles, labels = np.atleast_1d(axes)[0].get_legend_handles_labels()
-    fig.tight_layout(rect=(0, 0.12, 1, 1))
-    fig.legend(handles, labels, loc="lower center", ncol=4, fontsize=8)
+    cols = [c for c in ("energy_rho", "dAUC_zero", "dAUC_train_mean", "low_freq_share") if c in metrics]
+    titles = {
+        "energy_rho": "Coupling to signal energy\n(Spearman ρ with |X|²)",
+        "dAUC_zero": "Deletion AUC − random order\nbins set to 0 (lower = more faithful)",
+        "dAUC_train_mean": "Deletion AUC − random order\nbins set to train mean (lower = better)",
+        "low_freq_share": "Share of relevance\nin bins 0–5",
+    }
+    order = ["IG_fft", "FreqRISE", "IG_spec", "Occlusion_spec", "Random", "Energy |X|²"]
+    fig, axes = plt.subplots(len(datasets), len(cols), figsize=(4.3 * len(cols), 3.6 * len(datasets)),
+                             squeeze=False)
+    for r, ds in enumerate(datasets):
+        df = metrics[metrics.dataset == ds]
+        for c, col in enumerate(cols):
+            ax = axes[r, c]
+            present = [p for p in order if df[df.explainer == p][col].notna().any()]
+            for j, model in enumerate(("time", "frequency")):
+                g = df[df.model_domain == model].groupby("explainer")[col]
+                mean, se = g.mean(), g.std() / np.sqrt(g.count())
+                xs = np.arange(len(present)) + (j - 0.5) * 0.38
+                ax.bar(xs, [mean.get(p, np.nan) for p in present], 0.36,
+                       yerr=[se.get(p, np.nan) for p in present],
+                       color=MODEL_COLORS[model[:4]], label=MODEL_NAMES[model[:4]],
+                       error_kw={"elinewidth": 1, "ecolor": MUTED})
+            ax.set_xticks(range(len(present)), [SHORT_NAMES.get(p.split(" ")[0], p) for p in present],
+                          fontsize=7, rotation=0)
+            ax.axhline(0, color=MUTED, linewidth=0.8)
+            ax.grid(axis="x", visible=False)
+            ax.set_title(f"{ds}: {titles[col]}" if c == 0 else titles[col], fontsize=9)
+    handles, labels = axes[0, 0].get_legend_handles_labels()
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
+    fig.legend(handles, labels, loc="lower center", ncol=2, fontsize=9)
     fig.savefig(fig_dir / "metric_summary.png")
+    plt.close(fig)
+
+
+SEED_TITLES = {
+    "energy_rho": "ρ with signal energy |X|²",
+    "low_freq_share": "relevance share\nin bins 0–5",
+    "dAUC_zero": "Δ-AUC, bins → 0\n(lower = more faithful)",
+    "dAUC_train_mean": "Δ-AUC, bins → train mean\n(lower = more faithful)",
+    "sparseness": "Sparseness (Gini)\nhigher = sparser",
+    "complexity": "Complexity (entropy)\nlower = simpler",
+}
+
+
+def seed_figures(out: Path, metrics: pd.DataFrame, comparison: pd.DataFrame) -> None:
+    """Figures over several seeds: bar = mean of the per-seed means, dots = the seeds."""
+    out.mkdir(exist_ok=True)
+    datasets = list(metrics["dataset"].unique())
+    order = ["IG_fft", "FreqRISE", "IG_spec", "Occlusion_spec", "Random", "Energy |X|²"]
+    for key, title in SEED_TITLES.items():
+        col = f"{key}_mean"
+        if col not in metrics:
+            continue
+        fig, axes = plt.subplots(1, len(datasets), figsize=(4.5 * len(datasets), 2.9), squeeze=False)
+        for ax, ds in zip(axes[0], datasets):
+            df = metrics[(metrics.dataset == ds) & metrics[col].notna()]
+            present = [p for p in order if p in set(df.explainer)]
+            for j, model in enumerate(("time", "frequency")):
+                xs = np.arange(len(present)) + (j - 0.5) * 0.38
+                for x, p in zip(xs, present):
+                    v = df[(df.model_domain == model) & (df.explainer == p)][col]
+                    ax.bar(x, v.mean(), 0.36, color=MODEL_COLORS[model[:4]],
+                           label=MODEL_NAMES[model[:4]] if p == present[0] else None)
+                    ax.plot([x] * len(v), v, "o", ms=3.5, color=INK, alpha=0.7, zorder=3)
+            ax.set_xticks(range(len(present)), [SHORT_NAMES.get(p.split(" ")[0], p) for p in present],
+                          fontsize=7)
+            ax.tick_params(axis="y", labelsize=8)
+            ax.axhline(0, color=MUTED, linewidth=0.8)
+            ax.grid(axis="x", visible=False)
+            ax.set_title(ds, fontsize=10)
+        axes[0, 0].set_ylabel(title, fontsize=9)
+        handles, labels = axes[0, 0].get_legend_handles_labels()
+        fig.tight_layout(rect=(0, 0.09, 1, 1))
+        fig.legend(handles + [plt.Line2D([], [], marker="o", ls="", color=INK, ms=3.5)],
+                   labels + ["one seed (split + training)"], loc="lower center", ncol=3, fontsize=8)
+        fig.savefig(out / f"seeds_{key}.png")
+        plt.close(fig)
+
+    # domain vs. method with the test-retest ceiling, every seed as one dot
+    fig, axes = plt.subplots(1, len(datasets), figsize=(5.6 * len(datasets), 3.6), squeeze=False, sharey=True)
+    paths = ["IG_fft", "FreqRISE", "IG_spec", "Occlusion_spec"]
+    for ax, ds in zip(axes[0], datasets):
+        c = comparison[comparison.dataset == ds]
+        meth = c[c.kind == "same model, different path"].groupby("run")["mean_spearman"].mean()
+        ax.axhspan(meth.min(), meth.max(), color=GRID, zorder=0)
+        ax.axhline(meth.mean(), color=MUTED, ls="--", lw=1)
+        ax.text(len(paths) - 0.45, meth.mean(), "same model,\nother path", fontsize=7.5, color=MUTED,
+                va="center")
+        for k, p in enumerate(paths):
+            dom = c[(c.kind == "same path, different training domain") & (c.a == f"time:{p}")]["mean_spearman"]
+            ax.plot([k] * len(dom), dom, "o", ms=4, color=PATH_COLORS[p], alpha=0.6)
+            ax.plot(k, dom.mean(), "o", ms=10, color=PATH_COLORS[p])
+            for m in ("time", "freq"):
+                rt = c[c.kind.str.contains("test-retest") & (c.a == f"{m}:{p}")]["mean_spearman"]
+                if len(rt):
+                    ax.plot(k + (-0.2 if m == "time" else 0.2), rt.mean(), marker="_", ms=18, mew=2.5,
+                            color=MODEL_COLORS[m])
+        ax.axhline(0, color=MUTED, linewidth=0.8)
+        ax.set_xticks(range(len(paths)), [SHORT_NAMES[p] for p in paths], fontsize=8)
+        ax.set_xlim(-0.5, len(paths) + 0.3)
+        ax.set_ylim(-0.2, 1.0)
+        ax.grid(axis="x", visible=False)
+        ax.set_title(f"{ds}: same path, time model vs. frequency model", fontsize=10)
+    axes[0, 0].set_ylabel("Mean Spearman ρ")
+    legend = [plt.Line2D([], [], marker="o", ls="", color=INK, ms=9, label="mean of 3 seeds"),
+              plt.Line2D([], [], marker="o", ls="", color=INK, ms=4, alpha=0.6, label="one seed"),
+              plt.Line2D([], [], marker="_", ls="", color=MODEL_COLORS["time"], ms=14, mew=2.5,
+                         label="FreqRISE vs. itself, other seed (time model)"),
+              plt.Line2D([], [], marker="_", ls="", color=MODEL_COLORS["freq"], ms=14, mew=2.5,
+                         label="… (frequency model)")]
+    fig.tight_layout(rect=(0, 0.08, 1, 1))
+    fig.legend(handles=legend, loc="lower center", ncol=4, fontsize=8)
+    fig.savefig(out / "seeds_domain_vs_method.png")
     plt.close(fig)

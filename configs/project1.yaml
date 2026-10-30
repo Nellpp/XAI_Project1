@@ -1,4 +1,4 @@
-# =============================================================================
+﻿# =============================================================================
 # Project 1 - Do frequency-domain explanations depend on whether the model was
 # trained on time or frequency data?
 #
@@ -18,12 +18,24 @@ device: "cpu"
 dataloader_workers: 0       # XAI4TSC's evaluate_model starts 4 workers; 0 avoids
                             # the WinError 5 semaphore failure seen on Windows
 
-# Group work: dataset x is Person 1's time-domain / Person 2's frequency-domain
-# dataset, dataset y the other way round. Both datasets are univariate, z-normalised
-# UCR sets of 200 series with 2 classes, so one run covers both persons' parts.
+# Group work (Project 1 slides, "Group Work"): every person trains a time model on
+# one dataset and a frequency model on the other one. The explanations of the same
+# dataset are compared across persons (arrows x and y on the slide).
+group:
+  dataset_x: "GunPoint"     # Person 1: time domain   | Person 2: frequency domain
+  dataset_y: "ECG200"       # Person 1: frequency     | Person 2: time domain
+  person_1:
+    time: "GunPoint"
+    frequency: "ECG200"
+  person_2:
+    time: "ECG200"
+    frequency: "GunPoint"
+
+# Both datasets are univariate, z-normalised UCR sets of 200 series with 2 classes,
+# so one run covers both persons' parts.
 datasets:
-  - name: "GunPoint"        # hand movement, T = 150, F = 76 bins
-  - name: "ECG200"          # one heartbeat, normal vs. ischemia, T = 96, F = 49 bins
+  - name: "GunPoint"        # dataset x - hand movement, T = 150, F = 76 bins
+  - name: "ECG200"          # dataset y - one heartbeat, normal vs. ischemia, T = 96, F = 49 bins
 
 split:
   train_split: 0.6          # 120 train / 40 val / 40 test series
@@ -41,49 +53,82 @@ train:
   patience: 15              # early stopping on validation loss
   save_best: true
 
+
+# Explanation paths. Every path runs on BOTH models: a model whose training input
+# differs from a path's `input` is wrapped (src/freqxai/interfaces.py), e.g. the
+# frequency model reads time series through an rFFT in front of it. Because the
+# rFFT is lossless, this changes only the coordinates of the input, not the model.
+# With the same path on both models, a difference between their explanations can
+# only come from the training domain (the controlled comparison).
+#
+# `output` is the wording of the research-question diagram in the Project 1
+# slides. The diagram's own cells are: time model x {IG_time, IG_fft, FreqRISE}
+# and frequency model x {IG_spec, Occlusion_spec}; the other cells are the controls.
 explain:
   samples: "all"            # every test series is explained and scored
   plot_samples: 3           # framework relevance plots for the first n test series
-  time_model:               # explanations of the model trained on time data
-    - id: "IG_time"         # plain time-domain attribution (Part 1, step 3)
+  paths:
+    - id: "IG_time"
+      output: "time-domain explanation"
+      input: "time"
       method: "integrated_gradients"
       params: {n_steps: 64}
-    - id: "IG_fft"          # time attribution transformed to frequency
-      method: "frequency"   #   (Rezaei & Liu 2024, "explanation space")
+    - id: "IG_fft"          # the time-domain IG relevance, transformed with the rFFT
+      output: "transformed"   #   (Rezaei & Liu 2024, "explanation space")
+      input: "time"
+      method: "frequency"
       params:
         base: {method: "integrated_gradients", n_steps: 64}
         transform: {name: "rfft", params: {}}
-    - id: "FreqRISE"        # direct frequency explanation: random masks on rFFT bins
-      method: "freqrise"    #   (Bruesch et al. 2025)
+    - id: "FreqRISE"        # random masks on rFFT bins (Bruesch et al. 2025)
+      output: "direct"
+      input: "time"
+      method: "freqrise"
       params:
         domain: "fft"
         num_batches: 200
         batch_size: 10
         num_cells: 16
         probability_of_keep: 0.5
+    - id: "IG_spec"         # IG on the [Re, Im] spectrum input
+      output: "frequency input (IG)"
+      input: "spectrum"
+      method: "integrated_gradients"
+      params: {n_steps: 64}
+    - id: "Occlusion_spec"  # covers Re and Im of 3 neighbouring bins at a time
+      output: "frequency input (Occlusion)"
+      input: "spectrum"
+      method: "occlusion"
+      params: {window_shape: [2, 3], strides: 1, baseline: 0}
     - id: "Random"          # uniform random relevance - sanity floor for all metrics
+      output: "random baseline"
+      input: "time"
       method: "random_frequency"
       params:
         transform: {name: "rfft", params: {}}
-  frequency_model:          # explanations of the model trained on frequency data
-    - id: "IG"
-      method: "integrated_gradients"
-      params: {n_steps: 64}
-    - id: "Occlusion"       # covers Re and Im of 3 neighbouring bins at a time
-      method: "occlusion"
-      params: {window_shape: [2, 3], strides: 1, baseline: 0}
+  # Test-retest: stochastic paths run a second time with another seed on the same
+  # model. Their self-agreement is the ceiling for any cross-model agreement - a
+  # low agreement between the two models means nothing if a path does not even
+  # agree with itself.
+  retest:
+    FreqRISE: {seed: 12345}
 
 evaluate:
   # Attribution-only XAI4TSC/Quantus metrics, scored on the harmonised per-bin
-  # relevance so both models are measured on the same F features.
+  # relevance. Their values depend on how each method scales its relevance, so
+  # they are compared within a method (time vs. frequency model), not across.
   framework_metrics: ["Sparseness", "Complexity"]
   # Faithfulness: delete the most relevant rFFT bins first (MoRF) and track the
-  # probability of the predicted class. Removing a bin is the same change to the
-  # underlying signal for both models, so the curves are directly comparable.
+  # probability of the predicted class. A deleted bin is replaced either by 0 or by
+  # the mean training spectrum; the second operator checks that a method is not
+  # only rewarded for sharing the zero-masking of the test (FreqRISE masks with 0).
   deletion:
     bins_per_step: 2
     random_repeats: 10      # random deletion orders per model -> relative AUC
-  # XAI4TSC's own frequency pixel-flipping for the time model's explanations
+    replacements: ["zero", "train_mean"]
+  # XAI4TSC's own frequency pixel-flipping (zero replacement) as a cross-check of
+  # our deletion test; it is mathematically 1 - our zero-deletion AUC.
   frequency_perturbation:
     features_in_step: 2
   top_fraction: 0.1         # top-k overlap uses the 10 % most relevant bins
+  low_bins: 5               # "low-frequency share" = relevance in bins 0..5

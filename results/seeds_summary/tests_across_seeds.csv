@@ -1,0 +1,51 @@
+dataset,test,a,b,effect_r_mean,effect_r_min,effect_r_max,p_holm_max,seeds_sig_pos,seeds_sig_neg,seeds
+GunPoint,energy coupling (ρ with |X|²),time:IG_fft,freq:IG_fft,-0.919,-0.993,-0.858,0.0,0,3,3
+GunPoint,low-frequency share,time:IG_fft,freq:IG_fft,-0.999,-1.0,-0.998,0.0,0,3,3
+GunPoint,energy coupling (ρ with |X|²),time:FreqRISE,freq:FreqRISE,-0.198,-0.539,0.466,0.141,0,1,3
+GunPoint,low-frequency share,time:FreqRISE,freq:FreqRISE,-0.057,-0.171,0.154,1.0,0,0,3
+GunPoint,energy coupling (ρ with |X|²),time:IG_spec,freq:IG_spec,0.898,0.817,0.98,0.0,3,0,3
+GunPoint,low-frequency share,time:IG_spec,freq:IG_spec,-0.999,-1.0,-0.998,0.0,0,3,3
+GunPoint,energy coupling (ρ with |X|²),time:Occlusion_spec,freq:Occlusion_spec,0.768,0.637,0.871,0.005,3,0,3
+GunPoint,low-frequency share,time:Occlusion_spec,freq:Occlusion_spec,-0.085,-0.729,0.405,1.0,0,1,3
+GunPoint,faithfulness vs. energy order (zero),time:IG_fft,time:Energy,0.659,0.488,1.0,0.098,1,0,3
+GunPoint,faithfulness vs. energy order (zero),time:FreqRISE,time:Energy,-0.406,-0.546,-0.305,1.0,0,1,3
+GunPoint,faithfulness vs. energy order (zero),time:IG_spec,time:Energy,-0.149,-0.262,-0.062,1.0,0,0,3
+GunPoint,faithfulness vs. energy order (zero),time:Occlusion_spec,time:Energy,0.195,0.169,0.219,1.0,0,0,3
+GunPoint,faithfulness vs. energy order (train_mean),time:IG_fft,time:Energy,0.498,0.49,0.512,0.098,0,0,3
+GunPoint,faithfulness vs. energy order (train_mean),time:FreqRISE,time:Energy,0.245,0.212,0.268,1.0,0,0,3
+GunPoint,faithfulness vs. energy order (train_mean),time:IG_spec,time:Energy,0.403,0.246,0.651,1.0,1,0,3
+GunPoint,faithfulness vs. energy order (train_mean),time:Occlusion_spec,time:Energy,0.309,0.268,0.346,1.0,0,0,3
+GunPoint,faithfulness vs. energy order (zero),freq:IG_fft,freq:Energy,0.05,-0.163,0.402,1.0,0,0,3
+GunPoint,faithfulness vs. energy order (zero),freq:FreqRISE,freq:Energy,-0.789,-0.888,-0.646,0.004,0,3,3
+GunPoint,faithfulness vs. energy order (zero),freq:IG_spec,freq:Energy,-0.18,-0.49,0.11,1.0,0,0,3
+GunPoint,faithfulness vs. energy order (zero),freq:Occlusion_spec,freq:Energy,-0.714,-0.788,-0.656,0.003,0,3,3
+GunPoint,faithfulness vs. energy order (train_mean),freq:IG_fft,freq:Energy,0.242,0.124,0.417,1.0,0,0,3
+GunPoint,faithfulness vs. energy order (train_mean),freq:FreqRISE,freq:Energy,0.112,-0.012,0.195,1.0,0,0,3
+GunPoint,faithfulness vs. energy order (train_mean),freq:IG_spec,freq:Energy,-0.103,-0.271,0.024,1.0,0,0,3
+GunPoint,faithfulness vs. energy order (train_mean),freq:Occlusion_spec,freq:Energy,0.05,-0.078,0.193,1.0,0,0,3
+GunPoint,agreement: domain vs. method,"same path, other domain","same model, other path",-0.122,-0.393,0.127,1.0,0,0,3
+ECG200,energy coupling (ρ with |X|²),time:IG_fft,freq:IG_fft,-0.752,-1.0,-0.361,0.513,0,2,3
+ECG200,low-frequency share,time:IG_fft,freq:IG_fft,-0.999,-1.0,-0.998,0.0,0,3,3
+ECG200,energy coupling (ρ with |X|²),time:FreqRISE,freq:FreqRISE,-0.398,-0.566,-0.183,1.0,0,1,3
+ECG200,low-frequency share,time:FreqRISE,freq:FreqRISE,-0.136,-0.512,0.058,1.0,0,1,3
+ECG200,energy coupling (ρ with |X|²),time:IG_spec,freq:IG_spec,-0.563,-0.976,-0.127,1.0,0,2,3
+ECG200,low-frequency share,time:IG_spec,freq:IG_spec,-0.404,-1.0,0.522,0.064,0,2,3
+ECG200,energy coupling (ρ with |X|²),time:Occlusion_spec,freq:Occlusion_spec,-0.526,-0.922,-0.12,1.0,0,1,3
+ECG200,low-frequency share,time:Occlusion_spec,freq:Occlusion_spec,-0.476,-0.824,-0.151,1.0,0,1,3
+ECG200,faithfulness vs. energy order (zero),time:IG_fft,time:Energy,0.514,0.385,0.693,0.332,1,0,3
+ECG200,faithfulness vs. energy order (zero),time:FreqRISE,time:Energy,-0.39,-1.0,-0.046,1.0,0,1,3
+ECG200,faithfulness vs. energy order (zero),time:IG_spec,time:Energy,0.2,-0.015,0.385,1.0,0,0,3
+ECG200,faithfulness vs. energy order (zero),time:Occlusion_spec,time:Energy,0.261,-0.093,0.478,1.0,0,0,3
+ECG200,faithfulness vs. energy order (train_mean),time:IG_fft,time:Energy,0.457,0.132,0.624,1.0,2,0,3
+ECG200,faithfulness vs. energy order (train_mean),time:FreqRISE,time:Energy,-0.515,-0.598,-0.4,0.349,0,2,3
+ECG200,faithfulness vs. energy order (train_mean),time:IG_spec,time:Energy,0.21,0.132,0.251,1.0,0,0,3
+ECG200,faithfulness vs. energy order (train_mean),time:Occlusion_spec,time:Energy,-0.154,-0.342,0.202,1.0,0,0,3
+ECG200,faithfulness vs. energy order (zero),freq:IG_fft,freq:Energy,0.537,0.261,0.751,1.0,2,0,3
+ECG200,faithfulness vs. energy order (zero),freq:FreqRISE,freq:Energy,-0.848,-0.92,-0.754,0.0,0,3,3
+ECG200,faithfulness vs. energy order (zero),freq:IG_spec,freq:Energy,-0.221,-0.371,-0.017,1.0,0,0,3
+ECG200,faithfulness vs. energy order (zero),freq:Occlusion_spec,freq:Energy,-0.15,-0.59,0.149,1.0,0,1,3
+ECG200,faithfulness vs. energy order (train_mean),freq:IG_fft,freq:Energy,0.546,0.512,0.573,0.073,2,0,3
+ECG200,faithfulness vs. energy order (train_mean),freq:FreqRISE,freq:Energy,-0.468,-0.515,-0.412,0.291,0,1,3
+ECG200,faithfulness vs. energy order (train_mean),freq:IG_spec,freq:Energy,-0.256,-0.3,-0.173,1.0,0,0,3
+ECG200,faithfulness vs. energy order (train_mean),freq:Occlusion_spec,freq:Energy,-0.264,-0.407,-0.105,1.0,0,0,3
+ECG200,agreement: domain vs. method,"same path, other domain","same model, other path",0.538,0.01,0.805,1.0,2,0,3

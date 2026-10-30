@@ -9,12 +9,16 @@ from __future__ import annotations
 
 import math
 from collections.abc import Callable
+from typing import TYPE_CHECKING
 
 import numpy as np
 import torch
-from scipy.stats import spearmanr
+from scipy.stats import spearmanr, wilcoxon
 
 from .transforms import NORM, normalise
+
+if TYPE_CHECKING:
+    import pandas as pd
 
 
 def spearman_per_sample(a: np.ndarray, b: np.ndarray) -> np.ndarray:
@@ -42,7 +46,13 @@ def topk_overlap(a: np.ndarray, b: np.ndarray, fraction: float) -> np.ndarray:
 
 
 def spectral_centroid(rel: np.ndarray) -> np.ndarray:
-    """Relevance-weighted mean bin index (cycles per series), one value per sample."""
+    """
+    Relevance-weighted mean bin index, one value per sample.
+
+    Caution: a flat explanation has its centroid at (F - 1) / 2 whatever the
+    model does, so this only describes where relevance sits for explanations
+    that are clearly non-uniform. It is reported, not used as a headline.
+    """
     p = normalise(rel)
     return p @ np.arange(rel.shape[1])
 
@@ -66,6 +76,45 @@ def agreement_matrix(
             rho[i, j] = rho[j, i] = np.nanmean(spearman_per_sample(a, b))
             jac[i, j] = jac[j, i] = topk_overlap(a, b, fraction).mean()
     return names, rho, jac
+
+
+def bootstrap_ci(values: np.ndarray, seed: int, n_boot: int = 2000) -> tuple[float, float]:
+    """95 % percentile bootstrap interval of the mean (NaNs dropped)."""
+    v = values[~np.isnan(values)]
+    rng = np.random.default_rng(seed)
+    means = rng.choice(v, size=(n_boot, len(v)), replace=True).mean(axis=1)
+    return float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5))
+
+
+def domain_vs_method(
+    relevances: dict[str, np.ndarray], paths: list[str], seed: int
+) -> tuple[list[dict], np.ndarray, np.ndarray]:
+    """
+    Separate the effect of the training domain from the effect of the method.
+
+    * same path, different training domain: Spearman(time:p, freq:p) - only the
+      training domain differs, so 1 - rho is the domain effect for path p
+    * same model, different path: Spearman(m:p, m:q) - only the method differs
+
+    Returns the summary rows plus, per test series, the mean domain agreement
+    and the mean method agreement (for the paired test).
+    """
+    rows, dom, meth = [], [], []
+    for p in paths:
+        r = spearman_per_sample(relevances[f"time:{p}"], relevances[f"freq:{p}"])
+        dom.append(r)
+        lo, hi = bootstrap_ci(r, seed)
+        rows.append({"kind": "same path, different training domain", "a": f"time:{p}",
+                     "b": f"freq:{p}", "mean_spearman": np.nanmean(r), "ci_low": lo, "ci_high": hi})
+    for m in ("time", "freq"):
+        for i, p in enumerate(paths):
+            for q in paths[i + 1 :]:
+                r = spearman_per_sample(relevances[f"{m}:{p}"], relevances[f"{m}:{q}"])
+                meth.append(r)
+                lo, hi = bootstrap_ci(r, seed)
+                rows.append({"kind": "same model, different path", "a": f"{m}:{p}",
+                             "b": f"{m}:{q}", "mean_spearman": np.nanmean(r), "ci_low": lo, "ci_high": hi})
+    return rows, np.nanmean(dom, axis=0), np.nanmean(meth, axis=0)
 
 
 def make_spectrum_predictor(
@@ -96,14 +145,21 @@ def deletion_curve(
     rel: np.ndarray,
     targets: np.ndarray,
     bins_per_step: int,
+    fill: np.ndarray | complex = 0,
 ) -> tuple[np.ndarray, np.ndarray]:
     """
     Most-relevant-first deletion in the frequency domain.
 
-    Bins are zeroed in order of decreasing relevance, ``bins_per_step`` at a
+    Bins are replaced in order of decreasing relevance, ``bins_per_step`` at a
     time, and the probability of the originally predicted class is recorded.
     A faithful explanation makes the probability drop fast, i.e. gives a small
     area under the curve.
+
+    Parameters
+    ----------
+    fill : complex or np.ndarray
+        Replacement for a deleted bin: 0 (remove it) or an array broadcastable to
+        ``spectrum`` such as the mean training spectrum.
 
     Returns
     -------
@@ -113,6 +169,7 @@ def deletion_curve(
         (B, steps) probability of the target class.
     """
     n, _, f = spectrum.shape
+    fill = np.broadcast_to(np.asarray(fill, dtype=spectrum.dtype), spectrum.shape)
     order = np.argsort(-rel, axis=1)
     steps = list(range(0, f + 1, bins_per_step))
     if steps[-1] != f:
@@ -122,56 +179,88 @@ def deletion_curve(
         spec = spectrum.copy()
         rows = np.repeat(np.arange(n), k)
         cols = order[:, :k].ravel()
-        spec[rows, :, cols] = 0
+        spec[rows, :, cols] = fill[rows, :, cols]
         probs = predict(spec)
         curves[:, s] = probs[np.arange(n), targets]
     return np.array(steps) / f, curves
-
-
-def paired_tests(metrics: "pd.DataFrame") -> "pd.DataFrame":
-    """
-    Paired Wilcoxon signed-rank tests over the test series of each dataset.
-
-    * centroid: does a time-model explanation put its relevance at other
-      frequencies than a frequency-model explanation of the same series?
-    * faithfulness: does an explanation beat deleting by input energy |X|^2
-      for its own model? (deletion AUC - random order, lower is better)
-    """
-    import pandas as pd
-    from scipy.stats import wilcoxon
-
-    def column(df: pd.DataFrame, domain: str, explainer: str, col: str) -> np.ndarray:
-        sel = df[(df.model_domain == domain) & (df.explainer == explainer)]
-        return sel[col].to_numpy()
-
-    rows = []
-    for ds, df in metrics.groupby("dataset", sort=False):
-        for a in ("IG_fft", "FreqRISE"):
-            for b in ("IG", "Occlusion"):
-                x = column(df, "time", a, "spectral_centroid")
-                y = column(df, "frequency", b, "spectral_centroid")
-                rows.append({
-                    "dataset": ds, "test": "spectral centroid",
-                    "a": f"time:{a}", "b": f"freq:{b}",
-                    "mean_a": x.mean(), "mean_b": y.mean(),
-                    "p_value": wilcoxon(x, y).pvalue,
-                })
-        for domain, exps in (("time", ("IG_fft", "FreqRISE")), ("frequency", ("IG", "Occlusion"))):
-            energy = column(df, domain, "Energy |X|²", "deletion_auc_minus_random")
-            for e in exps:
-                x = column(df, domain, e, "deletion_auc_minus_random")
-                rows.append({
-                    "dataset": ds, "test": "deletion vs energy order",
-                    "a": f"{domain[:4]}:{e}", "b": f"{domain[:4]}:Energy",
-                    "mean_a": x.mean(), "mean_b": energy.mean(),
-                    "p_value": wilcoxon(x, energy).pvalue,
-                })
-    out = pd.DataFrame(rows)
-    out["significant_5pct"] = out["p_value"] < 0.05
-    return out.round(4)
 
 
 def curve_auc(fractions: np.ndarray, curves: np.ndarray) -> np.ndarray:
     """Normalised area under each deletion curve (x axis runs from 0 to 1)."""
     trapezoid = getattr(np, "trapezoid", None) or np.trapz  # numpy 1.x fallback
     return trapezoid(curves, fractions, axis=1)
+
+
+def _rank_biserial(diff: np.ndarray) -> float:
+    """Matched-pairs rank-biserial correlation, the effect size of a Wilcoxon test."""
+    d = diff[(diff != 0) & ~np.isnan(diff)]
+    if len(d) == 0:
+        return 0.0
+    from scipy.stats import rankdata
+
+    r = rankdata(np.abs(d))
+    return float((r[d > 0].sum() - r[d < 0].sum()) / r.sum())
+
+
+def _holm(p: np.ndarray) -> np.ndarray:
+    """Holm-Bonferroni adjusted p-values."""
+    order = np.argsort(p)
+    m = len(p)
+    adj = np.empty(m)
+    running = 0.0
+    for rank, i in enumerate(order):
+        running = max(running, (m - rank) * p[i])
+        adj[i] = min(1.0, running)
+    return adj
+
+
+def paired_tests(metrics: pd.DataFrame, comparison: dict[str, dict]) -> pd.DataFrame:
+    """
+    Paired Wilcoxon signed-rank tests over the test series, Holm-corrected per dataset.
+
+    Reported per test: both means, the median of (a - b), the rank-biserial
+    effect size r (sign = direction: r < 0 means a < b) and raw / Holm p-values.
+
+    * energy coupling / low-frequency share: same path, time vs. frequency model
+    * faithfulness: explanation vs. deleting by input energy, per model, path
+      and replacement operator (lower = more faithful)
+    * domain vs. method: per series, agreement across training domains (same
+      path) vs. agreement across paths (same model)
+    """
+    import pandas as pd
+
+    def col(df: pd.DataFrame, domain: str, explainer: str, c: str) -> np.ndarray:
+        sel = df[(df.model_domain == domain) & (df.explainer == explainer)]
+        return sel[c].to_numpy(dtype=float)
+
+    def row(ds: str, test: str, a: str, b: str, x: np.ndarray, y: np.ndarray) -> dict:
+        diff = x - y
+        p = wilcoxon(x, y).pvalue if np.any(diff != 0) else 1.0
+        return {"dataset": ds, "test": test, "a": a, "b": b, "n": len(x),
+                "mean_a": np.nanmean(x), "mean_b": np.nanmean(y),
+                "median_diff": np.nanmedian(diff), "effect_r": _rank_biserial(diff), "p": p}
+
+    out = []
+    for ds, df in metrics.groupby("dataset", sort=False):
+        rows = []
+        paths = [p for p in df.explainer.unique() if p not in ("Energy |X|²", "Random", "IG_time")]
+        for p in paths:
+            for c, label in (("energy_rho", "energy coupling (ρ with |X|²)"),
+                             ("low_freq_share", "low-frequency share")):
+                rows.append(row(ds, label, f"time:{p}", f"freq:{p}",
+                                col(df, "time", p, c), col(df, "frequency", p, c)))
+        for dom in ("time", "frequency"):
+            for op in [c[len("dAUC_"):] for c in df.columns if c.startswith("dAUC_")]:
+                energy = col(df, dom, "Energy |X|²", f"dAUC_{op}")
+                for p in paths:
+                    rows.append(row(ds, f"faithfulness vs. energy order ({op})",
+                                    f"{dom[:4]}:{p}", f"{dom[:4]}:Energy",
+                                    col(df, dom, p, f"dAUC_{op}"), energy))
+        dom_agree, meth_agree = comparison[ds]["per_sample"]
+        rows.append(row(ds, "agreement: domain vs. method", "same path, other domain",
+                        "same model, other path", dom_agree, meth_agree))
+        table = pd.DataFrame(rows)
+        table["p_holm"] = _holm(table["p"].to_numpy())
+        table["significant_holm_5pct"] = table["p_holm"] < 0.05
+        out.append(table)
+    return pd.concat(out).round(4)

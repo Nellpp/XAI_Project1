@@ -1,15 +1,17 @@
 """
 End-to-end pipeline for Project 1, built on the XAI4TSC package API.
 
-Per dataset:
-  1. load the UCR series, split once, save the splits (time) and their rFFT
-     version (frequency) - both models see exactly the same samples
-  2. train and test an FCN on each domain
-  3. explain both models in the frequency domain (and the time model in time)
-  4. reduce every explanation to one relevance per rFFT bin and score it
-     (XAI4TSC metrics, MoRF deletion, agreement between explanations)
+Stages (the XAI4TSC "Framework Workflow"), per dataset:
+  Prepare   load the UCR series, split once, save the splits (time) and their
+            rFFT version (frequency) - both models see exactly the same samples
+  Train     an FCN on each domain, scored on the test split
+  Explain   every explanation path of the config on BOTH models; a model is
+            wrapped (interfaces.py) when a path reads the other input space
+  Evaluate  per-bin relevance -> deletion test (two replacement operators),
+            energy coupling, XAI4TSC metrics
+  Compare   same path across training domains vs. same model across paths
 Everything lands under ``results/<experiment>/`` together with a copy of the
-config and a log file.
+config and the log files.
 """
 
 from __future__ import annotations
@@ -24,17 +26,21 @@ import numpy as np
 import pandas as pd
 import torch
 import xai4tsc
+import yaml
 from xai4tsc import FCN, Domain, derive_seed, evaluate, generate_explanation, load_dataset
 from xai4tsc.data import class_names
 from xai4tsc.models.base import predict_probs
+from xai4tsc.utils.fourier_transforms import RFFTransform
 from xai4tsc.xai.explain import plot_exp
 
 from . import analysis, plots
-from .transforms import bin_relevance, check_roundtrip, to_frequency
+from .interfaces import as_input
+from .transforms import NORM, bin_relevance, check_roundtrip, to_frequency
 
 logger = logging.getLogger("freqxai")
 
 MODELS = {"FCN": FCN}
+SPACE = {"time": "time", "spectrum": "frequency"}  # path input -> data domain
 
 
 def _limit_dataloader_workers(n: int) -> None:
@@ -59,20 +65,25 @@ def run(config: dict, config_path: Path) -> Path:
     """Run the whole experiment described by *config* and return the result dir."""
     out = Path(config["results_dir"]) / config["experiment_name"]
     out.mkdir(parents=True, exist_ok=True)
-    shutil.copy(config_path, out / "config.yaml")
+    shutil.copy(config_path, out / "config_source.yaml")  # the file as written, with comments
+    with open(out / "config.yaml", "w", encoding="utf-8") as fh:  # what this run actually used
+        yaml.safe_dump(config, fh, sort_keys=False, allow_unicode=True)
     xai4tsc.enable_logging(out)  # console + <out>/xai4tsc.log
     logging.getLogger("freqxai").setLevel(logging.INFO)
     logging.getLogger("freqxai").addHandler(logging.FileHandler(out / "freqxai.log"))
     logger.info("xai4tsc %s, torch %s", xai4tsc.__version__, torch.__version__)
     _limit_dataloader_workers(config.get("dataloader_workers", 0))
 
-    model_rows, metric_rows, agreement_rows = [], [], []
+    model_rows, metric_rows, agreement_rows, comparison_rows = [], [], [], []
+    comparison = {}
     for ds_conf in config["datasets"]:
         name = ds_conf["name"]
         rows = run_dataset(name, config, out / name)
         model_rows += rows["models"]
         metric_rows += rows["metrics"]
         agreement_rows += rows["agreement"]
+        comparison_rows += rows["comparison"]
+        comparison[name] = {"per_sample": rows["per_sample_agreement"]}
 
     pd.DataFrame(model_rows).to_csv(out / "models.csv", index=False)
     metrics = pd.DataFrame(metric_rows)
@@ -85,8 +96,10 @@ def run(config: dict, config_path: Path) -> Path:
     summary.columns = [f"{a}_{b}" for a, b in summary.columns]
     summary.reset_index().to_csv(out / "metrics_summary.csv", index=False)
     pd.DataFrame(agreement_rows).to_csv(out / "agreement.csv", index=False)
-    analysis.paired_tests(metrics).to_csv(out / "tests.csv", index=False)
-    plots.summary_figures(out, metrics, pd.DataFrame(model_rows))
+    comparison_df = pd.DataFrame(comparison_rows).round(4)
+    comparison_df.to_csv(out / "domain_vs_method.csv", index=False)
+    analysis.paired_tests(metrics, comparison).to_csv(out / "tests.csv", index=False)
+    plots.summary_figures(out, metrics, comparison_df)
     logger.info("Done. Results in %s", out.resolve())
     return out
 
@@ -108,7 +121,12 @@ def _prepare_data(name: str, config: dict, out: Path, seed: int) -> dict:
 
     freq_dir = out / "frequency" / "splits"
     freq_dir.mkdir(parents=True, exist_ok=True)
-    data = {"encoder": encoder, "length": x_tr.shape[-1]}
+    data = {
+        "encoder": encoder,
+        "length": x_tr.shape[-1],
+        # mean training spectrum: the second replacement value of the deletion test
+        "train_mean_spectrum": np.fft.rfft(x_tr, axis=-1, norm=NORM).mean(axis=0, keepdims=True),
+    }
     for part, x, y in (("train", x_tr, y_tr), ("test", x_te, y_te), ("val", x_va, y_va)):
         xf = to_frequency(x)
         np.save(freq_dir / f"{part}_data.npy", xf)
@@ -145,40 +163,69 @@ def _train(domain: str, data: dict, config: dict, out: Path, seed: int) -> tuple
 
 def _explain(
     model: torch.nn.Module, domain: str, conf: dict, data: dict, config: dict,
-    out: Path, seed: int,
+    exp_dir: Path, seed: int,
 ) -> xai4tsc.Explanation:
-    """Run one XAI4TSC explainer on all test samples and save values + plots."""
-    x_te, y_te = data["test"][domain]
+    """Run one XAI4TSC explainer on all test samples, in the path's input space."""
+    space = SPACE[conf["input"]]
+    model_in = as_input(model, domain, space, data["length"])
+    x_te, y_te = data["test"][space]
     torch.manual_seed(derive_seed(seed, "explainer", domain, conf["id"]))
     exp = generate_explanation(
         method=conf["method"],
-        model=model,
+        model=model_in,
         data=x_te,
         labels=y_te,
         params=conf.get("params", {}),
         encoder=data["encoder"],
         indices=list(range(len(x_te))),
         device=config["device"],
-        data_domain=domain,
+        data_domain=space,
     )
-    exp_dir = out / "explanations" / conf["id"]
     exp_dir.mkdir(parents=True, exist_ok=True)
     np.save(exp_dir / "exp_values.npy", exp.exp_values)
     np.save(exp_dir / "explained_targets.npy", exp.explained_targets)
-    # The framework plots need a transform for frequency explanations, which a
-    # model trained on spectra does not have; those are plotted by plots.py.
-    n_plot = config["explain"].get("plot_samples", 0)
-    if n_plot and not (domain == "frequency"):
-        sub = dataclasses.replace(
+    return exp
+
+
+def _export_explanation(
+    exp: xai4tsc.Explanation, rel: np.ndarray | None, x_time: np.ndarray,
+    exp_dir: Path, n_plot: int,
+) -> None:
+    """
+    Write the "Method Explanations [.csv, .png]" outputs of the XAI4TSC workflow.
+
+    Time-domain explanations are exported per time step. Every frequency
+    explanation is exported as its per-bin relevance and plotted with XAI4TSC's
+    own frequency plot against the input's spectrum |rfft(x)|, so all paths and
+    both models are drawn on the same axes.
+    """
+    if rel is None:  # time-domain explanation
+        values, prefix = exp.exp_values[:, 0, :], "t"
+        plot = exp
+    else:
+        values, prefix = rel, "bin"
+        plot = dataclasses.replace(
             exp,
-            exp_values=exp.exp_values[:n_plot],
-            data=exp.data[:n_plot],
-            labels=exp.labels[:n_plot],
-            indices=exp.indices[:n_plot],
-            explained_targets=exp.explained_targets[:n_plot],
+            data=x_time,
+            exp_values=rel[:, None, :].astype(np.float32),
+            data_domain=Domain.TIME,
+            explanation_domain=Domain.FREQUENCY,
+            transform=RFFTransform(),
+        )
+    table = pd.DataFrame(values, columns=[f"{prefix}_{i}" for i in range(values.shape[1])])
+    table.insert(0, "explained_target", exp.explained_targets)
+    table.insert(0, "test_index", exp.indices)
+    table.to_csv(exp_dir / "explanation.csv", index=False, float_format="%.6g")
+    if n_plot:
+        sub = dataclasses.replace(
+            plot,
+            exp_values=plot.exp_values[:n_plot],
+            data=plot.data[:n_plot],
+            labels=plot.labels[:n_plot],
+            indices=plot.indices[:n_plot],
+            explained_targets=plot.explained_targets[:n_plot],
         )
         plot_exp(sub, save_path=exp_dir / "plots")
-    return exp
 
 
 def _framework_metric(
@@ -217,104 +264,137 @@ def _as_number(value: object) -> object:
         return value
 
 
+def _person(config: dict, dataset: str, domain: str) -> str:
+    """Who owns this dataset/domain pair in the group-work split of the config."""
+    for person in ("person_1", "person_2"):
+        if config.get("group", {}).get(person, {}).get(domain) == dataset:
+            return person.replace("_", " ").title()
+    return "unassigned"
+
+
+def _replacement(op: str, data: dict) -> np.ndarray | complex:
+    """Value a deleted rFFT bin is set to in the deletion test."""
+    if op == "zero":
+        return 0
+    if op == "train_mean":
+        return data["train_mean_spectrum"]
+    raise ValueError(f"Unknown deletion replacement {op!r}")
+
+
 def run_dataset(name: str, config: dict, out: Path) -> dict:
-    """Run steps 1-4 for one dataset and return its result rows."""
+    """Run Prepare -> Train -> Explain -> Evaluate -> Compare for one dataset."""
     seed = derive_seed(config["seed"], name)
+    logger.info("[Prepare] %s", name)
     data = _prepare_data(name, config, out, seed)
     length = data["length"]
     x_te_time, y_te = data["test"]["time"]
-    spectrum = np.fft.rfft(x_te_time, axis=-1, norm="ortho")  # (B, 1, F) complex
+    spectrum = np.fft.rfft(x_te_time, axis=-1, norm=NORM)  # (B, 1, F) complex
     spectrum_mag = np.abs(spectrum).sum(axis=1)
+    energy = (np.abs(spectrum) ** 2).sum(axis=1)
     eval_conf = config["evaluate"]
+    del_conf = eval_conf["deletion"]
+    steps = del_conf["bins_per_step"]
+    ops = del_conf.get("replacements", ["zero"])
+    n_plot = config["explain"].get("plot_samples", 0)
 
     rows = {"models": [], "metrics": [], "agreement": []}
     relevances: dict[str, np.ndarray] = {}
     deletion: dict[str, tuple] = {}
     explanation_store = {}
-    for domain, key in (("time", "time_model"), ("frequency", "frequency_model")):
+    for domain in ("time", "frequency"):
         dom_out = out / domain
+        prefix = domain[:4]
+        logger.info("[Train] %s: %s model (%s)", name, domain, _person(config, name, domain))
         model, results = _train(domain, data, config, dom_out, seed)
-        x_te = data["test"][domain][0]
-        preds = predict_probs(model, x_te).argmax(axis=1)
+        preds = predict_probs(model, data["test"][domain][0]).argmax(axis=1)
         rows["models"].append(
             {
                 "dataset": name,
                 "model_domain": domain,
-                "input_shape": str(tuple(x_te.shape[1:])),
+                "owner": _person(config, name, domain),
+                "input_shape": str(tuple(data["test"][domain][0].shape[1:])),
                 "best_epoch": model.best_epoch,
                 **{k: _as_number(v) for k, v in results.items() if np.isscalar(v)},
             }
         )
         logger.info("%s/%s: test accuracy %s", name, domain, results["accuracy"])
         predict = analysis.make_spectrum_predictor(model, domain, length)
-        # Random-order deletion for *this* model: the two models differ in how
-        # confident they are, so AUCs are compared relative to this reference.
-        steps = eval_conf["deletion"]["bins_per_step"]
-        rng = np.random.default_rng(derive_seed(seed, "random_order", domain))
-        random_curves = []
-        for _ in range(eval_conf["deletion"].get("random_repeats", 10)):
-            fr, curves = analysis.deletion_curve(
-                predict, spectrum, rng.random(spectrum_mag.shape), preds, steps
-            )
-            random_curves.append(curves)
-        random_curves = np.mean(random_curves, axis=0)
-        auc_random = analysis.curve_auc(fr, random_curves)
-        deletion[f"{domain[:4]}:RandomOrder"] = (fr, random_curves)
-        # Energy order: delete the strongest bins of the *input* first. No model
-        # is asked, so an explanation must beat this to show it adds something.
-        fr, energy_curves = analysis.deletion_curve(
-            predict, spectrum, spectrum_mag**2, preds, steps
-        )
-        deletion[f"{domain[:4]}:Energy"] = (fr, energy_curves)
-        energy_auc = analysis.curve_auc(fr, energy_curves)
-        for i in range(len(preds)):
-            rows["metrics"].append(
-                {
-                    "dataset": name,
-                    "model_domain": domain,
-                    "explainer": "Energy |X|²",
-                    "deletion_auc": energy_auc[i],
-                    "deletion_auc_minus_random": energy_auc[i] - auc_random[i],
-                }
-            )
 
-        for conf in config["explain"][key]:
-            exp = _explain(model, domain, conf, data, config, dom_out, seed)
-            label = f"{domain[:4]}:{conf['id']}"
+        # References per replacement operator: random deletion order (the two
+        # models differ in confidence, so AUCs are taken relative to it) and
+        # deleting by input energy (an explanation must beat this to add anything)
+        auc_random, energy_rows = {}, {}
+        for op in ops:
+            fill = _replacement(op, data)
+            rng = np.random.default_rng(derive_seed(seed, "random_order", domain, op))
+            random_curves = np.mean(
+                [analysis.deletion_curve(predict, spectrum, rng.random(energy.shape), preds, steps, fill)[1]
+                 for _ in range(del_conf.get("random_repeats", 10))],
+                axis=0,
+            )
+            fr, energy_curves = analysis.deletion_curve(predict, spectrum, energy, preds, steps, fill)
+            auc_random[op] = analysis.curve_auc(fr, random_curves)
+            deletion[f"{prefix}:RandomOrder:{op}"] = (fr, random_curves)
+            deletion[f"{prefix}:Energy:{op}"] = (fr, energy_curves)
+            e_auc = analysis.curve_auc(fr, energy_curves)
+            energy_rows[f"deletion_auc_{op}"] = e_auc
+            energy_rows[f"dAUC_{op}"] = e_auc - auc_random[op]
+        for i in range(len(preds)):
+            rows["metrics"].append({"dataset": name, "model_domain": domain, "explainer": "Energy |X|²",
+                                    **{k: float(v[i]) for k, v in energy_rows.items()}})
+
+        for conf in config["explain"]["paths"]:
+            logger.info("[Explain] %s/%s model: %s (%s, %s input)", name, domain, conf["id"],
+                        conf.get("output"), conf["input"])
+            exp_dir = dom_out / "explanations" / conf["id"]
+            exp = _explain(model, domain, conf, data, config, exp_dir, seed)
+            label = f"{prefix}:{conf['id']}"
             explanation_store[label] = exp
             if exp.explanation_domain == Domain.TIME:
-                continue  # time-domain explanation only plotted, not compared
-            rel = bin_relevance(exp.exp_values, stacked_reim=(domain == "frequency"))
+                # time-domain explanation: exported and plotted, not compared
+                _export_explanation(exp, None, x_te_time, exp_dir, n_plot)
+                continue
+            rel = bin_relevance(exp.exp_values, stacked_reim=(conf["input"] == "spectrum"))
             relevances[label] = rel
-            np.save(dom_out / "explanations" / conf["id"] / "bin_relevance.npy", rel)
+            np.save(exp_dir / "bin_relevance.npy", rel)
+            _export_explanation(exp, rel, x_te_time, exp_dir, n_plot)
 
+            logger.info("[Evaluate] %s/%s model: %s", name, domain, conf["id"])
             targets = exp.explained_targets
-            fr, curves = analysis.deletion_curve(predict, spectrum, rel, targets, steps)
-            deletion[label] = (fr, curves)
-            auc = analysis.curve_auc(fr, curves)
-            per_sample = {
-                "deletion_auc": auc,
+            per_sample = {}
+            for op in ops:
+                fr, curves = analysis.deletion_curve(predict, spectrum, rel, targets, steps,
+                                                     _replacement(op, data))
+                deletion[f"{label}:{op}"] = (fr, curves)
+                auc = analysis.curve_auc(fr, curves)
+                per_sample[f"deletion_auc_{op}"] = auc
                 # < 0: the explanation finds decisive bins faster than chance
-                "deletion_auc_minus_random": auc - auc_random,
-                "spectral_centroid": analysis.spectral_centroid(rel),
-                "low_freq_share_5": analysis.low_frequency_share(rel, 5),
-            }
+                per_sample[f"dAUC_{op}"] = auc - auc_random[op]
+            retest = config["explain"].get("retest", {}).get(conf["id"])
+            if retest:
+                # same model, same path, other random seed -> self-agreement ceiling
+                conf2 = {**conf, "params": {**conf.get("params", {}), **retest}}
+                exp2 = _explain(model, domain, conf2, data, config, exp_dir / "retest", seed)
+                rel2 = bin_relevance(exp2.exp_values, stacked_reim=(conf["input"] == "spectrum"))
+                per_sample["retest_rho"] = analysis.spearman_per_sample(rel, rel2)
+            per_sample["energy_rho"] = analysis.spearman_per_sample(rel, energy)
+            per_sample["low_freq_share"] = analysis.low_frequency_share(rel, eval_conf.get("low_bins", 5))
+            per_sample["spectral_centroid"] = analysis.spectral_centroid(rel)
             for metric in eval_conf["framework_metrics"]:
                 per_sample[metric.lower()] = _framework_metric(
                     metric, model, rel, spectrum_mag, exp, config,
                     derive_seed(seed, "metric", label, metric),
                 )
-            if domain == "time" and "frequency_perturbation" in eval_conf:
+            if exp.transform is not None and "frequency_perturbation" in eval_conf:
+                # XAI4TSC's frequency pixel-flipping on the time-input explanations
                 fp = evaluate(
-                    model=model,
+                    model=as_input(model, domain, "time", length),
                     metric="Frequency Perturbation",
                     explanation=exp,
                     data=exp.data,
                     labels=targets,
                     metric_class_params={
-                        "features_in_step": eval_conf["frequency_perturbation"][
-                            "features_in_step"
-                        ],
+                        "features_in_step": eval_conf["frequency_perturbation"]["features_in_step"],
                         "return_aoc_per_sample": True,
                     },
                     device=config["device"],
@@ -322,17 +402,28 @@ def run_dataset(name: str, config: dict, out: Path) -> dict:
                 per_sample["xai4tsc_freq_perturbation_aoc"] = np.asarray(fp, float)
             for i in range(len(rel)):
                 rows["metrics"].append(
-                    {
-                        "dataset": name,
-                        "model_domain": domain,
-                        "explainer": conf["id"],
-                        **{k: float(v[i]) for k, v in per_sample.items()},
-                    }
+                    {"dataset": name, "model_domain": domain, "explainer": conf["id"],
+                     **{k: float(v[i]) for k, v in per_sample.items()}}
                 )
 
+    # [Compare] the frequency explanations of both models on this dataset - one
+    # of the arrows x / y of the group-work diagram.
+    logger.info("[Compare] %s: time-domain vs. frequency-input model", name)
+    paths = [c["id"] for c in config["explain"]["paths"]
+             if f"time:{c['id']}" in relevances and c["id"] != "Random"]
+    comp_rows, dom_agree, meth_agree = analysis.domain_vs_method(relevances, paths, seed)
+    retest_rows = [m for m in rows["metrics"] if "retest_rho" in m]
+    for key in sorted({(m["model_domain"], m["explainer"]) for m in retest_rows}):
+        vals = np.array([m["retest_rho"] for m in retest_rows if (m["model_domain"], m["explainer"]) == key])
+        lo, hi = analysis.bootstrap_ci(vals, seed)
+        comp_rows.append({"kind": "same model, same path, other seed (test-retest)",
+                          "a": f"{key[0][:4]}:{key[1]}", "b": f"{key[0][:4]}:{key[1]} (seed 2)",
+                          "mean_spearman": float(np.nanmean(vals)), "ci_low": lo, "ci_high": hi})
+    for r in comp_rows:
+        r["dataset"] = name
     # Reference: the input's own power spectrum. If an explanation agrees with
     # it, it may say more about the data than about the model.
-    relevances["signal:|X|^2"] = (np.abs(spectrum) ** 2).sum(axis=1)
+    relevances["signal:|X|^2"] = energy
     names, rho, jac = analysis.agreement_matrix(relevances, eval_conf["top_fraction"])
     for i, a in enumerate(names):
         for j, b in enumerate(names):
@@ -340,11 +431,12 @@ def run_dataset(name: str, config: dict, out: Path) -> dict:
                 {"dataset": name, "a": a, "b": b, "spearman": rho[i, j], "topk_jaccard": jac[i, j]}
             )
 
-    # Per class: does each model attend to different bands for each class?
     plots.dataset_figures(
         out, name, data, spectrum, relevances, deletion, names, rho, jac,
-        explanation_store, y_te,
+        explanation_store, y_te, paths, ops, comp_rows,
     )
     with open(out / "class_names.json", "w") as fh:
         json.dump(class_names(data["encoder"]), fh)
+    rows["comparison"] = comp_rows
+    rows["per_sample_agreement"] = (dom_agree, meth_agree)
     return rows

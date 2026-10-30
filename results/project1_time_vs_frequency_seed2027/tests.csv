@@ -1,0 +1,51 @@
+dataset,test,a,b,n,mean_a,mean_b,median_diff,effect_r,p,p_holm,significant_holm_5pct
+GunPoint,energy coupling (ρ with |X|²),time:IG_fft,freq:IG_fft,40,0.338,0.6017,-0.254,-0.9049,0.0,0.0,True
+GunPoint,low-frequency share,time:IG_fft,freq:IG_fft,40,0.0723,0.3033,-0.2466,-0.9976,0.0,0.0,True
+GunPoint,energy coupling (ρ with |X|²),time:FreqRISE,freq:FreqRISE,40,0.1307,0.2649,-0.0758,-0.539,0.0024,0.0383,True
+GunPoint,low-frequency share,time:FreqRISE,freq:FreqRISE,40,0.2558,0.2995,-0.1207,-0.1707,0.3541,1.0,False
+GunPoint,energy coupling (ρ with |X|²),time:IG_spec,freq:IG_spec,40,0.8466,0.6782,0.1768,0.8951,0.0,0.0,True
+GunPoint,low-frequency share,time:IG_spec,freq:IG_spec,40,0.6704,0.8451,-0.1803,-0.9976,0.0,0.0,True
+GunPoint,energy coupling (ρ with |X|²),time:Occlusion_spec,freq:Occlusion_spec,40,0.6669,0.5716,0.0764,0.7976,0.0,0.0,True
+GunPoint,low-frequency share,time:Occlusion_spec,freq:Occlusion_spec,40,0.7329,0.6806,0.0558,0.4049,0.025,0.2997,False
+GunPoint,faithfulness vs. energy order (zero),time:IG_fft,time:Energy,40,0.0066,-0.1005,0.0173,0.4878,0.0064,0.0892,False
+GunPoint,faithfulness vs. energy order (zero),time:FreqRISE,time:Energy,40,-0.0932,-0.1005,-0.0,-0.5463,0.0021,0.035,True
+GunPoint,faithfulness vs. energy order (zero),time:IG_spec,time:Energy,40,-0.074,-0.1005,0.0,-0.2615,0.2528,1.0,False
+GunPoint,faithfulness vs. energy order (zero),time:Occlusion_spec,time:Energy,40,-0.0844,-0.1005,0.0,0.2194,0.3281,1.0,False
+GunPoint,faithfulness vs. energy order (train_mean),time:IG_fft,time:Energy,40,-0.0008,-0.1196,0.0108,0.4927,0.0058,0.0875,False
+GunPoint,faithfulness vs. energy order (train_mean),time:FreqRISE,time:Energy,40,-0.1117,-0.1196,-0.0,0.2683,0.1423,1.0,False
+GunPoint,faithfulness vs. energy order (train_mean),time:IG_spec,time:Energy,40,-0.1023,-0.1196,0.0,0.6513,0.0004,0.0071,True
+GunPoint,faithfulness vs. energy order (train_mean),time:Occlusion_spec,time:Energy,40,-0.1085,-0.1196,0.0,0.3463,0.0566,0.6224,False
+GunPoint,faithfulness vs. energy order (zero),freq:IG_fft,freq:Energy,40,-0.1316,-0.1253,0.0091,-0.0878,0.6368,1.0,False
+GunPoint,faithfulness vs. energy order (zero),freq:FreqRISE,freq:Energy,40,-0.3006,-0.1253,-0.0638,-0.8341,0.0,0.0,True
+GunPoint,faithfulness vs. energy order (zero),freq:IG_spec,freq:Energy,40,-0.1241,-0.1253,0.0005,0.1098,0.5537,1.0,False
+GunPoint,faithfulness vs. energy order (zero),freq:Occlusion_spec,freq:Energy,40,-0.155,-0.1253,-0.023,-0.6561,0.0002,0.003,True
+GunPoint,faithfulness vs. energy order (train_mean),freq:IG_fft,freq:Energy,40,-0.1464,-0.1773,0.0005,0.4171,0.0208,0.2698,False
+GunPoint,faithfulness vs. energy order (train_mean),freq:FreqRISE,freq:Energy,40,-0.1643,-0.1773,0.0015,0.1951,0.2887,1.0,False
+GunPoint,faithfulness vs. energy order (train_mean),freq:IG_spec,freq:Energy,40,-0.175,-0.1773,-0.0,-0.0634,0.7346,1.0,False
+GunPoint,faithfulness vs. energy order (train_mean),freq:Occlusion_spec,freq:Energy,40,-0.1719,-0.1773,-0.0,0.0341,0.8576,1.0,False
+GunPoint,agreement: domain vs. method,"same path, other domain","same model, other path",40,0.4937,0.4727,0.004,0.1268,0.4929,1.0,False
+ECG200,energy coupling (ρ with |X|²),time:IG_fft,freq:IG_fft,40,0.2103,0.322,-0.1308,-0.361,0.0466,0.5127,False
+ECG200,low-frequency share,time:IG_fft,freq:IG_fft,40,0.1393,0.2489,-0.1202,-0.9976,0.0,0.0,True
+ECG200,energy coupling (ρ with |X|²),time:FreqRISE,freq:FreqRISE,40,0.3045,0.3361,-0.0638,-0.1829,0.3203,1.0,False
+ECG200,low-frequency share,time:FreqRISE,freq:FreqRISE,40,0.2829,0.2706,0.0108,0.0585,0.7547,1.0,False
+ECG200,energy coupling (ρ with |X|²),time:IG_spec,freq:IG_spec,40,0.8825,0.916,-0.0265,-0.5854,0.0009,0.016,True
+ECG200,low-frequency share,time:IG_spec,freq:IG_spec,40,0.5176,0.5875,-0.075,-0.7341,0.0,0.0004,True
+ECG200,energy coupling (ρ with |X|²),time:Occlusion_spec,freq:Occlusion_spec,40,0.7025,0.7188,-0.0094,-0.1195,0.5185,1.0,False
+ECG200,low-frequency share,time:Occlusion_spec,freq:Occlusion_spec,40,0.3827,0.4657,-0.0528,-0.4512,0.012,0.1682,False
+ECG200,faithfulness vs. energy order (zero),time:IG_fft,time:Energy,40,-0.0094,-0.2916,0.4116,0.6927,0.0001,0.0012,True
+ECG200,faithfulness vs. energy order (zero),time:FreqRISE,time:Energy,40,-0.4528,-0.2916,0.0158,-0.0463,0.8057,1.0,False
+ECG200,faithfulness vs. energy order (zero),time:IG_spec,time:Energy,40,-0.2521,-0.2916,0.0436,0.3854,0.0332,0.3986,False
+ECG200,faithfulness vs. energy order (zero),time:Occlusion_spec,time:Energy,40,-0.1926,-0.2916,0.0528,0.478,0.0076,0.1138,False
+ECG200,faithfulness vs. energy order (train_mean),time:IG_fft,time:Energy,40,-0.0174,-0.0751,0.0511,0.6146,0.0005,0.009,True
+ECG200,faithfulness vs. energy order (train_mean),time:FreqRISE,time:Energy,40,-0.1661,-0.0751,-0.0585,-0.5488,0.002,0.0317,True
+ECG200,faithfulness vs. energy order (train_mean),time:IG_spec,time:Energy,40,-0.0692,-0.0751,0.008,0.2512,0.1701,1.0,False
+ECG200,faithfulness vs. energy order (train_mean),time:Occlusion_spec,time:Energy,40,-0.1077,-0.0751,-0.0049,-0.3415,0.0603,0.6027,False
+ECG200,faithfulness vs. energy order (zero),freq:IG_fft,freq:Energy,40,-0.0586,-0.1534,0.1005,0.5976,0.0007,0.0128,True
+ECG200,faithfulness vs. energy order (zero),freq:FreqRISE,freq:Energy,40,-0.2859,-0.1534,-0.0985,-0.7537,0.0,0.0002,True
+ECG200,faithfulness vs. energy order (zero),freq:IG_spec,freq:Energy,40,-0.154,-0.1534,-0.0007,-0.0171,0.9312,1.0,False
+ECG200,faithfulness vs. energy order (zero),freq:Occlusion_spec,freq:Energy,40,-0.1492,-0.1534,0.0035,0.1488,0.4202,1.0,False
+ECG200,faithfulness vs. energy order (train_mean),freq:IG_fft,freq:Energy,40,-0.0866,-0.1457,0.0751,0.5512,0.0019,0.0317,True
+ECG200,faithfulness vs. energy order (train_mean),freq:FreqRISE,freq:Energy,40,-0.193,-0.1457,-0.0385,-0.4122,0.0224,0.2907,False
+ECG200,faithfulness vs. energy order (train_mean),freq:IG_spec,freq:Energy,40,-0.1483,-0.1457,-0.0068,-0.1732,0.3472,1.0,False
+ECG200,faithfulness vs. energy order (train_mean),freq:Occlusion_spec,freq:Energy,40,-0.1622,-0.1457,-0.0246,-0.2805,0.1247,1.0,False
+ECG200,agreement: domain vs. method,"same path, other domain","same model, other path",40,0.4758,0.3605,0.1262,0.8049,0.0,0.0,True
