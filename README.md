@@ -218,6 +218,8 @@ results/
     <dataset>/
       <domain>/splits/, FCN checkpoint, training curve, ROC, confusion matrix
       <domain>/explanations/<path>/explanation.csv, plots/, exp_values.npy
+                                plots/i<index>_c<class>[_freq].png: XAI4TSC relevance plots,
+                                renamed to keep paths below the Windows 260-character limit
       figures/research_question_test<i>_class_<c>.png   one series along every path, both models
       figures/domain_vs_method, agreement_matrix, deletion_curves, mean_relevance_per_bin
   seeds_summary/

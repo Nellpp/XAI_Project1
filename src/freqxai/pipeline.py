@@ -19,6 +19,7 @@ from __future__ import annotations
 import dataclasses
 import json
 import logging
+import re
 import shutil
 from pathlib import Path
 
@@ -226,6 +227,20 @@ def _export_explanation(
             explained_targets=plot.explained_targets[:n_plot],
         )
         plot_exp(sub, save_path=exp_dir / "plots")
+        shorten_plot_names(exp_dir / "plots")
+
+
+_PLOT_NAME = re.compile(r"relevance_index_(\d+)_class_(.+?)(_frequency)?_points\.png")
+
+
+def shorten_plot_names(plot_dir: Path) -> None:
+    """XAI4TSC names plots 'relevance_index_0_class_1_frequency_points.png'. Together with
+    the result folders that exceeds the 260-character path limit of Windows when the
+    submission is unpacked in a deep folder, so rename to 'i0_c1_freq.png'."""
+    for f in plot_dir.glob("relevance_index_*.png"):
+        m = _PLOT_NAME.fullmatch(f.name)
+        if m:
+            f.replace(f.with_name(f"i{m[1]}_c{m[2]}{'_freq' if m[3] else ''}.png"))
 
 
 def _framework_metric(
