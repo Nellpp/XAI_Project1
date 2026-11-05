@@ -1,0 +1,13 @@
+dataset,model,explainer,metric,target,samples,seed,status,score,detail
+GunPoint,FCN,Integrated_Gradients,Sparseness,,40,907978936,ok,0.5425293327726406,
+GunPoint,FCN,Integrated_Gradients,Complexity,,40,776869341,ok,4.500946998596191,
+GunPoint,FCN,Integrated_Gradients,Frequency Perturbation,,,3218257591,skipped-domain,,"requires ['Frequency'], explanation is Time"
+GunPoint,FCN,FREQUENCY-Integrated_Gradients,Sparseness,,40,3701072707,ok,0.44066291753363895,
+GunPoint,FCN,FREQUENCY-Integrated_Gradients,Complexity,,40,2200334889,ok,4.006005764007568,
+GunPoint,FCN,FREQUENCY-Integrated_Gradients,Frequency Perturbation,,40,1229926900,ok,0.5946070877418222,
+GunPoint,FCN,FreqRISE,Sparseness,,40,1608064741,ok,0.341962578163331,
+GunPoint,FCN,FreqRISE,Complexity,,40,82084456,ok,3.912964344024658,
+GunPoint,FCN,FreqRISE,Frequency Perturbation,,40,4099297900,ok,0.5329610323598263,
+GunPoint,FCN,Random_Frequency,Sparseness,,40,170157302,ok,0.3255629741290099,
+GunPoint,FCN,Random_Frequency,Complexity,,40,3764572368,ok,4.1423020362854,
+GunPoint,FCN,Random_Frequency,Frequency Perturbation,,40,2836012983,ok,0.6275580452366101,

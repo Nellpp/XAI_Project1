@@ -109,6 +109,11 @@ def research_question_figure(
     from XAI4TSC's ``add_relevance``, the most relevant 3-bin region shaded
     orange. Column = model, row = explanation path; cells of the slide diagram
     are marked, the others are the controls.
+
+    Points sit on the curve, so on a spectrum they vanish wherever the amplitude
+    is close to zero - relevance on high bins would look absent. Every panel
+    therefore also gets XAI4TSC's "bar" strip below the curve, which shows the
+    relevance independently of the amplitude.
     """
     from xai4tsc.utils.plot import add_relevance
 
@@ -123,8 +128,9 @@ def research_question_figure(
             ax.plot(sig, color="black", linewidth=1.1)
             rel = time_rels.get(model)
             if rel is not None:
-                add_relevance(ax, sig, np.abs(rel) / (np.abs(rel).max() + 1e-12), "points",
-                              cmap=cmap, point_size=16)
+                r_abs = np.abs(rel) / (np.abs(rel).max() + 1e-12)
+                add_relevance(ax, sig, r_abs, "points", cmap=cmap, point_size=16)
+                add_relevance(ax, sig, r_abs, "bar", cmap=cmap, bar_height=0.12)
             tag = "diagram" if "IG_time" in NATIVE[model] else "control"
             ax.set_title(f"{MODEL_NAMES[model].upper()}\ntime-domain explanation (IG) · {tag}",
                          loc="left", fontsize=9.5, color=MODEL_COLORS[model])
@@ -135,11 +141,12 @@ def research_question_figure(
                 c = _best_window(r)
                 ax.axvspan(c - 1.5, c + 1.5, color="#F9C98F", alpha=0.8, zorder=-1, linewidth=0)
                 ax.plot(mag, color="black", linewidth=1.1)
+                ax.set_ylim(-0.05, 1.1)
                 add_relevance(ax, mag, r / (r.max() + 1e-12), "points", cmap=cmap, point_size=16)
+                add_relevance(ax, mag, r / (r.max() + 1e-12), "bar", cmap=cmap, bar_height=0.12)
                 tag = "diagram" if pid in NATIVE[model] else "control"
                 ax.set_title(f"frequency-domain explanation: {PATH_NAMES[pid]} · {tag}",
                              loc="left", fontsize=9.5)
-                ax.set_ylim(-0.05, 1.1)
                 ax.margins(x=0.01)
                 if k == len(freq_rels[model]) - 1:
                     ax.set_xlabel("Frequency bin k (cycles per series)", fontsize=8.5)
@@ -403,3 +410,33 @@ def seed_figures(out: Path, metrics: pd.DataFrame, comparison: pd.DataFrame) -> 
     fig.legend(handles=legend, loc="lower center", ncol=4, fontsize=8)
     fig.savefig(out / "seeds_domain_vs_method.png")
     plt.close(fig)
+
+
+def redraw_research_question(run_dir: Path, paths: tuple[str, ...] = (
+        "IG_fft", "FreqRISE", "IG_spec", "Occlusion_spec")) -> None:
+    """Redraw the research-question figures of a finished run from its CSV files,
+    so a change of the figure does not need a new training run."""
+    import json
+
+    for ds_dir in sorted(p for p in Path(run_dir).iterdir() if (p / "class_names.json").exists()):
+        classes = json.loads((ds_dir / "class_names.json").read_text())
+        x_te = np.load(ds_dir / "time/splits/test_data.npy")
+        labels = [d["label"] for d in json.loads((ds_dir / "time/splits/test_labels.json").read_text())]
+        y_te = np.array([classes.index(str(lab)) for lab in labels])
+        spectrum = np.fft.rfft(x_te, norm="ortho")
+
+        def rel(model: str, pid: str) -> np.ndarray:
+            folder = "time" if model == "time" else "frequency"
+            df = pd.read_csv(ds_dir / folder / "explanations" / pid / "explanation.csv")
+            return df.iloc[:, 2:].to_numpy(float)
+
+        rels = {(m, p): rel(m, p) for m in ("time", "freq") for p in ("IG_time", *paths)}
+        for c in range(len(classes)):
+            i = int(np.flatnonzero(y_te == c)[0])
+            research_question_figure(
+                ds_dir / "figures" / f"research_question_test{i}_class_{classes[c]}.png",
+                f"{ds_dir.name} - test series {i}, class '{classes[c]}'",
+                x_te[i, 0], spectrum[i, 0],
+                {m: rels[(m, "IG_time")][i] for m in ("time", "freq")},
+                {m: [(p, rels[(m, p)][i]) for p in paths] for m in ("time", "freq")},
+            )

@@ -1,0 +1,800 @@
+﻿2026-11-05 21:18:06,335, INFO: --- Starting setup ---
+2026-11-05 21:18:06,338, INFO: Creating results directory: ..\results\runner\runner_part2_frequency
+2026-11-05 21:18:06,350, INFO: Now also logging to file: ..\results\runner\runner_part2_frequency\experiment.log
+2026-11-05 21:18:06,401, INFO: Resolved configuration:
+experiment_name: runner_part2_frequency
+results_rel_path: ..\results\runner\runner_part2_frequency
+cache_path: ./cache/
+general:
+  reproducible: true
+  seed: 2026
+  device: cpu
+  allow_external_code: false
+  allow_kwargs: false
+data_config:
+  default_settings:
+    train_split: 0.8
+    val_split: 0.1
+    encode: label
+    encode_params: {}
+    format: numpy
+    layout: auto
+    data_domain: frequency
+    download: true
+    path: null
+    is_presplit: true
+    stratify: true
+    use_predefined_splits: false
+    skip_dataset: false
+    skip_models: false
+    skip_explainers: false
+    skip_metrics: false
+    allow_padding: false
+    allow_imputation: false
+    max_samples: null
+    sample_strategy: random
+    max_series_length: null
+    series_position: first
+  datasets:
+  - dataset: GunPoint
+    path: ../results/project1_time_vs_frequency/GunPoint/frequency/splits
+    train_split: 0.8
+    val_split: 0.1
+    encode: label
+    encode_params: {}
+    format: numpy
+    layout: auto
+    data_domain: frequency
+    download: true
+    is_presplit: true
+    stratify: true
+    use_predefined_splits: false
+    skip_dataset: false
+    skip_models: false
+    skip_explainers: false
+    skip_metrics: false
+    allow_padding: false
+    allow_imputation: false
+    max_samples: null
+    sample_strategy: random
+    max_series_length: null
+    series_position: first
+  - dataset: ECG200
+    path: ../results/project1_time_vs_frequency/ECG200/frequency/splits
+    train_split: 0.8
+    val_split: 0.1
+    encode: label
+    encode_params: {}
+    format: numpy
+    layout: auto
+    data_domain: frequency
+    download: true
+    is_presplit: true
+    stratify: true
+    use_predefined_splits: false
+    skip_dataset: false
+    skip_models: false
+    skip_explainers: false
+    skip_metrics: false
+    allow_padding: false
+    allow_imputation: false
+    max_samples: null
+    sample_strategy: random
+    max_series_length: null
+    series_position: first
+train_config:
+  default_settings:
+    hyperparams:
+      epochs: 150
+      batchsize: 16
+      loss_func: crossentropy
+      loss_params: {}
+      optimizer: adam
+      optimizer_params: {}
+      learn_rate: 0.001
+      patience: 15
+      save_best: true
+    train: true
+  models:
+  - model: FCN
+    hyperparams:
+      epochs: 150
+      batchsize: 16
+      loss_func: crossentropy
+      loss_params: {}
+      optimizer: adam
+      optimizer_params: {}
+      learn_rate: 0.001
+      patience: 15
+      save_best: true
+    train: true
+explanation_config:
+  default_settings:
+    target: predicted
+    threshold: 0.5
+    visualization_type:
+    - points
+    samples:
+      type: all
+      indices:
+      - 0
+      count: 5
+    save_exp_values: false
+  explainers:
+  - method: Integrated_Gradients
+    n_steps: 64
+    target: predicted
+    threshold: 0.5
+    visualization_type:
+    - points
+    samples:
+      type: all
+      indices:
+      - 0
+      count: 5
+    save_exp_values: false
+  - method: Occlusion
+    window_shape:
+    - 2
+    - 3
+    strides: 1
+    baseline: 0
+    target: predicted
+    threshold: 0.5
+    visualization_type:
+    - points
+    samples:
+      type: all
+      indices:
+      - 0
+      count: 5
+    save_exp_values: false
+evaluation_config:
+  default_settings:
+    metric_class_params:
+      normalise: true
+      abs: true
+      disable_warnings: true
+      return_aggregate: true
+      display_progressbar: true
+    metric_call_params:
+      softmax: true
+      channel_first: true
+  metrics:
+  - metric: Sparseness
+    metric_class_params:
+      normalise: true
+      abs: true
+      disable_warnings: true
+      return_aggregate: true
+      display_progressbar: true
+    metric_call_params:
+      softmax: true
+      channel_first: true
+  - metric: Complexity
+    metric_class_params:
+      normalise: true
+      abs: true
+      disable_warnings: true
+      return_aggregate: true
+      display_progressbar: true
+    metric_call_params:
+      softmax: true
+      channel_first: true
+  - metric: Pixel-Flipping
+    metric_class_params:
+      normalise: true
+      abs: true
+      disable_warnings: true
+      return_aggregate: true
+      display_progressbar: true
+    metric_call_params:
+      softmax: true
+      channel_first: true
+
+2026-11-05 21:18:06,402, INFO: Running experiment on 2 dataset(s).
+2026-11-05 21:18:06,404, INFO: Run seed: 2026 (per-result seeds derive from it)
+2026-11-05 21:18:06,404, INFO: Using device cpu for computation
+2026-11-05 21:18:06,405, INFO: --- Starting Experiment: runner_part2_frequency ---
+2026-11-05 21:18:06,405, INFO: 1 / 2 dataset(s) not yet cached.
+2026-11-05 21:18:06,405, INFO: Downloading 1 individual dataset(s): ECG200
+2026-11-05 21:18:06,405, INFO: Downloading https://timeseriesclassification.com/aeon-toolkit/ECG200.zip
+..\.venv\Scripts\python.exe : 
+In Zeile:1 Zeichen:430
++ ... t=Get-Date; ..\.venv\Scripts\python.exe -m experiment_runner --conf . ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+_tmp_ECG200.zip: 0.00B [00:00, ?B/s]
+_tmp_ECG200.zip:   3%|▎         | 8.00k/292k [00:00<00:08, 34.2kB/s]
+_tmp_ECG200.zip: 304kB [00:00, 961kB/s]                             
+2026-11-05 21:18:06,730, INFO: Saved to cache\datasets\_tmp_ECG200.zip
+2026-11-05 21:18:06,747, INFO: Cached individual dataset 'ECG200'.
+2026-11-05 21:18:06,749, INFO: Seed for dataset 'GunPoint' (#1): 2372511444
+2026-11-05 21:18:06,750, INFO: Seed for split 'GunPoint' (#1): 2521426576
+2026-11-05 21:18:06,750, INFO: Seed for samples 'GunPoint' (#1): 1993431232
+2026-11-05 21:18:06,750, INFO: 1/2: Preparing data from dataset GunPoint
+2026-11-05 21:18:06,770, INFO: Label classes (index -> name): {0: '1', 1: '2'}
+2026-11-05 21:18:06,771, INFO: Auto-detected num_classes=2 for dataset 'GunPoint'
+2026-11-05 21:18:06,771, INFO: Auto-detected in_channels=2 for dataset 'GunPoint'
+2026-11-05 21:18:06,771, INFO: Auto-detected output_activation=softmax for dataset 'GunPoint'
+2026-11-05 21:18:06,772, INFO: Now also logging to file: ..\results\runner\runner_part2_frequency\GunPoint\FCN\GunPoint_FCN.log
+2026-11-05 21:18:06,773, INFO: Seed for model 'FCN' (#1): 2287343778
+2026-11-05 21:18:06,778, INFO: Built FCN from the MODELS registry (no checkpoint supplied).
+2026-11-05 21:18:06,778, INFO: 1/1: Training FCN model...
+2026-11-05 21:18:09,472, INFO: Epoch  1/150  loss: 0.6510  acc: 0.6167  val_loss: 0.6871
+2026-11-05 21:18:09,474, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\GunPoint\FCN\FCN_epoch_1.pt
+2026-11-05 21:18:09,715, INFO: Epoch  2/150  loss: 0.5558  acc: 0.7250  val_loss: 0.6285
+2026-11-05 21:18:09,717, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\GunPoint\FCN\FCN_epoch_2.pt
+2026-11-05 21:18:09,960, INFO: Epoch  3/150  loss: 0.4892  acc: 0.7750  val_loss: 0.5334
+2026-11-05 21:18:09,963, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\GunPoint\FCN\FCN_epoch_3.pt
+2026-11-05 21:18:10,205, INFO: Epoch  4/150  loss: 0.4387  acc: 0.8333  val_loss: 0.4280
+2026-11-05 21:18:10,208, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\GunPoint\FCN\FCN_epoch_4.pt
+2026-11-05 21:18:10,489, INFO: Epoch  5/150  loss: 0.3740  acc: 0.8667  val_loss: 0.4141
+2026-11-05 21:18:10,492, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\GunPoint\FCN\FCN_epoch_5.pt
+2026-11-05 21:18:10,794, INFO: Epoch  6/150  loss: 0.3590  acc: 0.8583  val_loss: 0.3994
+2026-11-05 21:18:10,798, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\GunPoint\FCN\FCN_epoch_6.pt
+2026-11-05 21:18:11,081, INFO: Epoch  7/150  loss: 0.3756  acc: 0.8750  val_loss: 0.4033
+2026-11-05 21:18:11,337, INFO: Epoch  8/150  loss: 0.2737  acc: 0.9667  val_loss: 0.3734
+2026-11-05 21:18:11,339, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\GunPoint\FCN\FCN_epoch_8.pt
+2026-11-05 21:18:11,592, INFO: Epoch  9/150  loss: 0.2273  acc: 0.9417  val_loss: 0.3588
+2026-11-05 21:18:11,596, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\GunPoint\FCN\FCN_epoch_9.pt
+2026-11-05 21:18:11,872, INFO: Epoch 10/150  loss: 0.2375  acc: 0.9000  val_loss: 0.2246
+2026-11-05 21:18:11,876, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\GunPoint\FCN\FCN_epoch_10.pt
+2026-11-05 21:18:12,167, INFO: Epoch 11/150  loss: 0.1681  acc: 0.9750  val_loss: 0.1990
+2026-11-05 21:18:12,171, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\GunPoint\FCN\FCN_epoch_11.pt
+2026-11-05 21:18:12,425, INFO: Epoch 12/150  loss: 0.1030  acc: 0.9917  val_loss: 0.1714
+2026-11-05 21:18:12,429, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\GunPoint\FCN\FCN_epoch_12.pt
+2026-11-05 21:18:12,663, INFO: Epoch 13/150  loss: 0.0755  acc: 0.9917  val_loss: 0.2342
+2026-11-05 21:18:12,921, INFO: Epoch 14/150  loss: 0.0621  acc: 0.9833  val_loss: 0.3946
+2026-11-05 21:18:13,197, INFO: Epoch 15/150  loss: 0.0797  acc: 0.9750  val_loss: 0.5837
+2026-11-05 21:18:13,472, INFO: Epoch 16/150  loss: 0.0887  acc: 0.9917  val_loss: 0.3686
+2026-11-05 21:18:13,705, INFO: Epoch 17/150  loss: 0.0717  acc: 0.9917  val_loss: 0.2813
+2026-11-05 21:18:13,936, INFO: Epoch 18/150  loss: 0.0384  acc: 0.9917  val_loss: 0.2747
+2026-11-05 21:18:14,187, INFO: Epoch 19/150  loss: 0.0419  acc: 0.9917  val_loss: 0.1330
+2026-11-05 21:18:14,190, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\GunPoint\FCN\FCN_epoch_19.pt
+2026-11-05 21:18:14,481, INFO: Epoch 20/150  loss: 0.0268  acc: 1.0000  val_loss: 0.1515
+2026-11-05 21:18:14,755, INFO: Epoch 21/150  loss: 0.0204  acc: 1.0000  val_loss: 0.2567
+2026-11-05 21:18:15,001, INFO: Epoch 22/150  loss: 0.0169  acc: 1.0000  val_loss: 0.1730
+2026-11-05 21:18:15,250, INFO: Epoch 23/150  loss: 0.0143  acc: 1.0000  val_loss: 0.2047
+2026-11-05 21:18:15,484, INFO: Epoch 24/150  loss: 0.0123  acc: 1.0000  val_loss: 0.1491
+2026-11-05 21:18:15,748, INFO: Epoch 25/150  loss: 0.0111  acc: 1.0000  val_loss: 0.1596
+2026-11-05 21:18:16,031, INFO: Epoch 26/150  loss: 0.0099  acc: 1.0000  val_loss: 0.1576
+2026-11-05 21:18:16,271, INFO: Epoch 27/150  loss: 0.0091  acc: 1.0000  val_loss: 0.1508
+2026-11-05 21:18:16,513, INFO: Epoch 28/150  loss: 0.0084  acc: 1.0000  val_loss: 0.1518
+2026-11-05 21:18:16,750, INFO: Epoch 29/150  loss: 0.0077  acc: 1.0000  val_loss: 0.1428
+2026-11-05 21:18:17,021, INFO: Epoch 30/150  loss: 0.0072  acc: 1.0000  val_loss: 0.1445
+2026-11-05 21:18:17,296, INFO: Epoch 31/150  loss: 0.0067  acc: 1.0000  val_loss: 0.1333
+2026-11-05 21:18:17,553, INFO: Epoch 32/150  loss: 0.0062  acc: 1.0000  val_loss: 0.1291
+2026-11-05 21:18:17,803, INFO: Epoch 33/150  loss: 0.0059  acc: 1.0000  val_loss: 0.1240
+2026-11-05 21:18:17,805, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\GunPoint\FCN\FCN_epoch_33.pt
+2026-11-05 21:18:18,051, INFO: Epoch 34/150  loss: 0.0055  acc: 1.0000  val_loss: 0.1181
+2026-11-05 21:18:18,054, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\GunPoint\FCN\FCN_epoch_34.pt
+2026-11-05 21:18:18,336, INFO: Epoch 35/150  loss: 0.0052  acc: 1.0000  val_loss: 0.1176
+2026-11-05 21:18:18,608, INFO: Epoch 36/150  loss: 0.0049  acc: 1.0000  val_loss: 0.1094
+2026-11-05 21:18:18,611, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\GunPoint\FCN\FCN_epoch_36.pt
+2026-11-05 21:18:18,869, INFO: Epoch 37/150  loss: 0.0047  acc: 1.0000  val_loss: 0.1049
+2026-11-05 21:18:19,094, INFO: Epoch 38/150  loss: 0.0044  acc: 1.0000  val_loss: 0.1026
+2026-11-05 21:18:19,098, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\GunPoint\FCN\FCN_epoch_38.pt
+2026-11-05 21:18:19,342, INFO: Epoch 39/150  loss: 0.0042  acc: 1.0000  val_loss: 0.0982
+2026-11-05 21:18:19,603, INFO: Epoch 40/150  loss: 0.0040  acc: 1.0000  val_loss: 0.0962
+2026-11-05 21:18:19,607, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\GunPoint\FCN\FCN_epoch_40.pt
+2026-11-05 21:18:19,898, INFO: Epoch 41/150  loss: 0.0038  acc: 1.0000  val_loss: 0.0911
+2026-11-05 21:18:19,902, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\GunPoint\FCN\FCN_epoch_41.pt
+2026-11-05 21:18:20,151, INFO: Epoch 42/150  loss: 0.0037  acc: 1.0000  val_loss: 0.0856
+2026-11-05 21:18:20,154, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\GunPoint\FCN\FCN_epoch_42.pt
+2026-11-05 21:18:20,395, INFO: Epoch 43/150  loss: 0.0035  acc: 1.0000  val_loss: 0.0855
+2026-11-05 21:18:20,655, INFO: Epoch 44/150  loss: 0.0034  acc: 1.0000  val_loss: 0.0798
+2026-11-05 21:18:20,658, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\GunPoint\FCN\FCN_epoch_44.pt
+2026-11-05 21:18:20,946, INFO: Epoch 45/150  loss: 0.0032  acc: 1.0000  val_loss: 0.0776
+2026-11-05 21:18:21,241, INFO: Epoch 46/150  loss: 0.0031  acc: 1.0000  val_loss: 0.0765
+2026-11-05 21:18:21,492, INFO: Epoch 47/150  loss: 0.0030  acc: 1.0000  val_loss: 0.0706
+2026-11-05 21:18:21,495, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\GunPoint\FCN\FCN_epoch_47.pt
+2026-11-05 21:18:21,738, INFO: Epoch 48/150  loss: 0.0029  acc: 1.0000  val_loss: 0.0688
+2026-11-05 21:18:21,959, INFO: Epoch 49/150  loss: 0.0028  acc: 1.0000  val_loss: 0.0679
+2026-11-05 21:18:22,242, INFO: Epoch 50/150  loss: 0.0027  acc: 1.0000  val_loss: 0.0661
+2026-11-05 21:18:22,529, INFO: Epoch 51/150  loss: 0.0026  acc: 1.0000  val_loss: 0.0605
+2026-11-05 21:18:22,532, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\GunPoint\FCN\FCN_epoch_51.pt
+2026-11-05 21:18:22,787, INFO: Epoch 52/150  loss: 0.0025  acc: 1.0000  val_loss: 0.0609
+2026-11-05 21:18:23,027, INFO: Epoch 53/150  loss: 0.0024  acc: 1.0000  val_loss: 0.0614
+2026-11-05 21:18:23,256, INFO: Epoch 54/150  loss: 0.0023  acc: 1.0000  val_loss: 0.0580
+2026-11-05 21:18:23,513, INFO: Epoch 55/150  loss: 0.0022  acc: 1.0000  val_loss: 0.0556
+2026-11-05 21:18:23,794, INFO: Epoch 56/150  loss: 0.0022  acc: 1.0000  val_loss: 0.0571
+2026-11-05 21:18:24,063, INFO: Epoch 57/150  loss: 0.0021  acc: 1.0000  val_loss: 0.0587
+2026-11-05 21:18:24,302, INFO: Epoch 58/150  loss: 0.0020  acc: 1.0000  val_loss: 0.0543
+2026-11-05 21:18:24,305, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\GunPoint\FCN\FCN_epoch_58.pt
+2026-11-05 21:18:24,535, INFO: Epoch 59/150  loss: 0.0020  acc: 1.0000  val_loss: 0.0535
+2026-11-05 21:18:24,775, INFO: Epoch 60/150  loss: 0.0019  acc: 1.0000  val_loss: 0.0569
+2026-11-05 21:18:25,043, INFO: Epoch 61/150  loss: 0.0019  acc: 1.0000  val_loss: 0.0541
+2026-11-05 21:18:25,316, INFO: Epoch 62/150  loss: 0.0018  acc: 1.0000  val_loss: 0.0541
+2026-11-05 21:18:25,566, INFO: Epoch 63/150  loss: 0.0018  acc: 1.0000  val_loss: 0.0570
+2026-11-05 21:18:25,822, INFO: Epoch 64/150  loss: 0.0017  acc: 1.0000  val_loss: 0.0558
+2026-11-05 21:18:26,072, INFO: Epoch 65/150  loss: 0.0017  acc: 1.0000  val_loss: 0.0539
+2026-11-05 21:18:26,359, INFO: Epoch 66/150  loss: 0.0016  acc: 1.0000  val_loss: 0.0570
+2026-11-05 21:18:26,635, INFO: Epoch 67/150  loss: 0.0016  acc: 1.0000  val_loss: 0.0563
+2026-11-05 21:18:26,877, INFO: Epoch 68/150  loss: 0.0015  acc: 1.0000  val_loss: 0.0568
+2026-11-05 21:18:27,115, INFO: Epoch 69/150  loss: 0.0015  acc: 1.0000  val_loss: 0.0544
+2026-11-05 21:18:27,339, INFO: Epoch 70/150  loss: 0.0014  acc: 1.0000  val_loss: 0.0544
+2026-11-05 21:18:27,603, INFO: Epoch 71/150  loss: 0.0014  acc: 1.0000  val_loss: 0.0589
+2026-11-05 21:18:27,876, INFO: Epoch 72/150  loss: 0.0014  acc: 1.0000  val_loss: 0.0602
+2026-11-05 21:18:28,113, INFO: Epoch 73/150  loss: 0.0013  acc: 1.0000  val_loss: 0.0571
+2026-11-05 21:18:28,113, INFO: Early stopping at epoch 73 (patience=15, tol=0.0050)
+2026-11-05 21:18:29,131, INFO: Training curve saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\GunPoint\FCN\FCN_training_curve.png
+2026-11-05 21:18:36,029, INFO: ROC curve saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\GunPoint\FCN\FCN_e58_roc.png
+2026-11-05 21:18:36,650, INFO: Confusion matrix saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\GunPoint\FCN\FCN_e58_confusion_matrix.png
+2026-11-05 21:18:36,679, INFO: Test set results saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\GunPoint\FCN\FCN_e58_test_results.csv
+2026-11-05 21:18:36,682, INFO: Per-class test results saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\GunPoint\FCN\FCN_e58_test_per_class.csv
+2026-11-05 21:18:36,683, INFO: Test results Epoch 58: samples=40 pos=20 neg=20 | acc=0.9750 sens=0.9500 spec=1.0000 auc=1.0000 f1=0.9744 mcc=0.9512 | TP=19 TN=20 FP=0 FN=1
+2026-11-05 21:18:36,683, INFO: Seed for explainer 'Integrated_Gradients' (#1): 2170495253
+2026-11-05 21:18:36,687, INFO: 1/2: Generating Integrated_Gradients explanations...
+2026-11-05 21:18:41,111, INFO: Saved Time explanation for sample with index 0 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_0_class_1_points.png
+2026-11-05 21:18:42,009, INFO: Saved Time explanation for sample with index 1 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_1_class_1_points.png
+2026-11-05 21:18:42,792, INFO: Saved Time explanation for sample with index 2 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_2_class_1_points.png
+2026-11-05 21:18:43,663, INFO: Saved Time explanation for sample with index 3 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_3_class_2_points.png
+2026-11-05 21:18:44,413, INFO: Saved Time explanation for sample with index 4 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_4_class_1_points.png
+2026-11-05 21:18:45,050, INFO: Saved Time explanation for sample with index 5 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_5_class_2_points.png
+2026-11-05 21:18:45,753, INFO: Saved Time explanation for sample with index 6 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_6_class_2_points.png
+2026-11-05 21:18:46,674, INFO: Saved Time explanation for sample with index 7 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_7_class_1_points.png
+2026-11-05 21:18:47,562, INFO: Saved Time explanation for sample with index 8 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_8_class_2_points.png
+2026-11-05 21:18:48,382, INFO: Saved Time explanation for sample with index 9 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_9_class_2_points.png
+2026-11-05 21:18:49,081, INFO: Saved Time explanation for sample with index 10 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_10_class_1_points.png
+2026-11-05 21:18:49,764, INFO: Saved Time explanation for sample with index 11 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_11_class_1_points.png
+2026-11-05 21:18:50,351, INFO: Saved Time explanation for sample with index 12 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_12_class_1_points.png
+2026-11-05 21:18:51,040, INFO: Saved Time explanation for sample with index 13 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_13_class_1_points.png
+2026-11-05 21:18:51,604, INFO: Saved Time explanation for sample with index 14 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_14_class_2_points.png
+2026-11-05 21:18:52,201, INFO: Saved Time explanation for sample with index 15 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_15_class_1_points.png
+2026-11-05 21:18:52,801, INFO: Saved Time explanation for sample with index 16 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_16_class_2_points.png
+2026-11-05 21:18:53,403, INFO: Saved Time explanation for sample with index 17 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_17_class_1_points.png
+2026-11-05 21:18:53,998, INFO: Saved Time explanation for sample with index 18 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_18_class_2_points.png
+2026-11-05 21:18:54,606, INFO: Saved Time explanation for sample with index 19 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_19_class_2_points.png
+2026-11-05 21:18:55,212, INFO: Saved Time explanation for sample with index 20 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_20_class_2_points.png
+2026-11-05 21:18:55,815, INFO: Saved Time explanation for sample with index 21 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_21_class_1_points.png
+2026-11-05 21:18:56,426, INFO: Saved Time explanation for sample with index 22 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_22_class_2_points.png
+2026-11-05 21:18:57,014, INFO: Saved Time explanation for sample with index 23 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_23_class_1_points.png
+2026-11-05 21:18:57,608, INFO: Saved Time explanation for sample with index 24 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_24_class_2_points.png
+2026-11-05 21:18:58,085, INFO: Saved Time explanation for sample with index 25 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_25_class_1_points.png
+2026-11-05 21:18:58,669, INFO: Saved Time explanation for sample with index 26 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_26_class_1_points.png
+2026-11-05 21:18:59,220, INFO: Saved Time explanation for sample with index 27 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_27_class_1_points.png
+2026-11-05 21:18:59,745, INFO: Saved Time explanation for sample with index 28 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_28_class_1_points.png
+2026-11-05 21:19:00,329, INFO: Saved Time explanation for sample with index 29 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_29_class_1_points.png
+2026-11-05 21:19:00,917, INFO: Saved Time explanation for sample with index 30 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_30_class_2_points.png
+2026-11-05 21:19:01,542, INFO: Saved Time explanation for sample with index 31 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_31_class_1_points.png
+2026-11-05 21:19:02,159, INFO: Saved Time explanation for sample with index 32 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_32_class_2_points.png
+2026-11-05 21:19:02,787, INFO: Saved Time explanation for sample with index 33 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_33_class_2_points.png
+2026-11-05 21:19:03,472, INFO: Saved Time explanation for sample with index 34 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_34_class_1_points.png
+2026-11-05 21:19:04,397, INFO: Saved Time explanation for sample with index 35 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_35_class_1_points.png
+2026-11-05 21:19:04,990, INFO: Saved Time explanation for sample with index 36 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_36_class_2_points.png
+2026-11-05 21:19:05,583, INFO: Saved Time explanation for sample with index 37 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_37_class_2_points.png
+2026-11-05 21:19:06,181, INFO: Saved Time explanation for sample with index 38 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_38_class_2_points.png
+2026-11-05 21:19:06,818, INFO: Saved Time explanation for sample with index 39 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_39_class_2_points.png
+2026-11-05 21:19:06,818, INFO: Finished generating Integrated_Gradients explanations!
+2026-11-05 21:19:06,818, INFO: Starting to evaluate method Integrated_Gradients
+2026-11-05 21:19:06,819, INFO: 1/3: Evaluating Sparseness...
+2026-11-05 21:19:06,819, INFO: Seed for metric 'Sparseness' (#1): 907978936
+
+  0%|          | 0/1.0 [00:00<?, ?it/s]
+40it [00:00, ?it/s]                    
+2026-11-05 21:19:06,824, INFO: Sparseness: [0.9551875234684349]
+2026-11-05 21:19:06,825, INFO: 2/3: Evaluating Complexity...
+2026-11-05 21:19:06,825, INFO: Seed for metric 'Complexity' (#1): 776869341
+
+  0%|          | 0/1.0 [00:00<?, ?it/s]
+40it [00:00, 39281.70it/s]             
+2026-11-05 21:19:06,830, INFO: Complexity: [1.9657955]
+2026-11-05 21:19:06,831, INFO: 3/3: Evaluating Pixel-Flipping...
+2026-11-05 21:19:06,831, INFO: Seed for metric 'Pixel-Flipping' (#1): 1356987345
+
+  0%|          | 0/1.0 [00:00<?, ?it/s]C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 
+1\xai4tsc_project1\.venv\Lib\site-packages\quantus\helpers\warn.py:257: UserWarning: The settings for perturbing input 
+e.g., 'perturb_func' didn't cause change in input. Reconsider the parameter settings.
+  warnings.warn(
+
+40it [00:03, 11.81it/s]                
+40it [00:03, 11.81it/s]
+2026-11-05 21:19:10,226, INFO: Pixel-Flipping: [0.5452141006988166]
+2026-11-05 21:19:10,440, INFO: Seed for explainer 'Occlusion' (#1): 4106498524
+2026-11-05 21:19:10,441, INFO: 2/2: Generating Occlusion explanations...
+2026-11-05 21:19:12,380, INFO: Saved Time explanation for sample with index 0 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_0_class_1_points.png
+2026-11-05 21:19:12,917, INFO: Saved Time explanation for sample with index 1 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_1_class_1_points.png
+2026-11-05 21:19:13,428, INFO: Saved Time explanation for sample with index 2 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_2_class_1_points.png
+2026-11-05 21:19:13,922, INFO: Saved Time explanation for sample with index 3 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_3_class_2_points.png
+2026-11-05 21:19:14,436, INFO: Saved Time explanation for sample with index 4 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_4_class_1_points.png
+2026-11-05 21:19:14,918, INFO: Saved Time explanation for sample with index 5 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_5_class_2_points.png
+2026-11-05 21:19:15,434, INFO: Saved Time explanation for sample with index 6 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_6_class_2_points.png
+2026-11-05 21:19:15,928, INFO: Saved Time explanation for sample with index 7 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_7_class_1_points.png
+2026-11-05 21:19:16,442, INFO: Saved Time explanation for sample with index 8 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_8_class_2_points.png
+2026-11-05 21:19:16,957, INFO: Saved Time explanation for sample with index 9 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_9_class_2_points.png
+2026-11-05 21:19:17,428, INFO: Saved Time explanation for sample with index 10 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_10_class_1_points.png
+2026-11-05 21:19:17,950, INFO: Saved Time explanation for sample with index 11 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_11_class_1_points.png
+2026-11-05 21:19:18,501, INFO: Saved Time explanation for sample with index 12 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_12_class_1_points.png
+2026-11-05 21:19:19,025, INFO: Saved Time explanation for sample with index 13 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_13_class_1_points.png
+2026-11-05 21:19:19,575, INFO: Saved Time explanation for sample with index 14 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_14_class_2_points.png
+2026-11-05 21:19:20,121, INFO: Saved Time explanation for sample with index 15 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_15_class_1_points.png
+2026-11-05 21:19:20,759, INFO: Saved Time explanation for sample with index 16 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_16_class_2_points.png
+2026-11-05 21:19:21,338, INFO: Saved Time explanation for sample with index 17 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_17_class_1_points.png
+2026-11-05 21:19:21,869, INFO: Saved Time explanation for sample with index 18 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_18_class_2_points.png
+2026-11-05 21:19:22,353, INFO: Saved Time explanation for sample with index 19 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_19_class_2_points.png
+2026-11-05 21:19:22,879, INFO: Saved Time explanation for sample with index 20 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_20_class_2_points.png
+2026-11-05 21:19:23,380, INFO: Saved Time explanation for sample with index 21 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_21_class_1_points.png
+2026-11-05 21:19:23,884, INFO: Saved Time explanation for sample with index 22 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_22_class_2_points.png
+2026-11-05 21:19:24,401, INFO: Saved Time explanation for sample with index 23 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_23_class_1_points.png
+2026-11-05 21:19:24,876, INFO: Saved Time explanation for sample with index 24 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_24_class_2_points.png
+2026-11-05 21:19:25,395, INFO: Saved Time explanation for sample with index 25 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_25_class_1_points.png
+2026-11-05 21:19:25,912, INFO: Saved Time explanation for sample with index 26 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_26_class_1_points.png
+2026-11-05 21:19:26,712, INFO: Saved Time explanation for sample with index 27 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_27_class_1_points.png
+2026-11-05 21:19:27,199, INFO: Saved Time explanation for sample with index 28 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_28_class_1_points.png
+2026-11-05 21:19:27,710, INFO: Saved Time explanation for sample with index 29 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_29_class_1_points.png
+2026-11-05 21:19:28,222, INFO: Saved Time explanation for sample with index 30 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_30_class_2_points.png
+2026-11-05 21:19:28,717, INFO: Saved Time explanation for sample with index 31 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_31_class_1_points.png
+2026-11-05 21:19:29,241, INFO: Saved Time explanation for sample with index 32 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_32_class_2_points.png
+2026-11-05 21:19:29,733, INFO: Saved Time explanation for sample with index 33 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_33_class_2_points.png
+2026-11-05 21:19:30,251, INFO: Saved Time explanation for sample with index 34 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_34_class_1_points.png
+2026-11-05 21:19:30,748, INFO: Saved Time explanation for sample with index 35 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_35_class_1_points.png
+2026-11-05 21:19:31,238, INFO: Saved Time explanation for sample with index 36 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_36_class_2_points.png
+2026-11-05 21:19:31,757, INFO: Saved Time explanation for sample with index 37 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_37_class_2_points.png
+2026-11-05 21:19:32,257, INFO: Saved Time explanation for sample with index 38 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_38_class_2_points.png
+2026-11-05 21:19:32,786, INFO: Saved Time explanation for sample with index 39 to:
+..\results\runner\runner_part2_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_39_class_2_points.png
+2026-11-05 21:19:32,786, INFO: Finished generating Occlusion explanations!
+2026-11-05 21:19:32,786, INFO: Starting to evaluate method Occlusion
+2026-11-05 21:19:32,786, INFO: 1/3: Evaluating Sparseness...
+2026-11-05 21:19:32,786, INFO: Seed for metric 'Sparseness' (#1): 4282026292
+
+  0%|          | 0/1.0 [00:00<?, ?it/s]
+40it [00:00, 39936.24it/s]             
+2026-11-05 21:19:32,792, INFO: Sparseness: [0.8573361656489877]
+2026-11-05 21:19:32,793, INFO: 2/3: Evaluating Complexity...
+2026-11-05 21:19:32,793, INFO: Seed for metric 'Complexity' (#1): 490439817
+
+  0%|          | 0/1.0 [00:00<?, ?it/s]
+40it [00:00, ?it/s]                    
+2026-11-05 21:19:32,798, INFO: Complexity: [3.121428]
+2026-11-05 21:19:32,799, INFO: 3/3: Evaluating Pixel-Flipping...
+2026-11-05 21:19:32,799, INFO: Seed for metric 'Pixel-Flipping' (#1): 2901201151
+
+  0%|          | 0/1.0 [00:00<?, ?it/s]
+40it [00:02, 13.46it/s]                
+40it [00:02, 13.46it/s]
+2026-11-05 21:19:35,775, INFO: Pixel-Flipping: [0.5206732680668537]
+2026-11-05 21:19:36,282, INFO: Seed for dataset 'ECG200' (#1): 795122150
+2026-11-05 21:19:36,283, INFO: Seed for split 'ECG200' (#1): 3121885709
+2026-11-05 21:19:36,283, INFO: Seed for samples 'ECG200' (#1): 4178478199
+2026-11-05 21:19:36,283, INFO: 2/2: Preparing data from dataset ECG200
+2026-11-05 21:19:36,307, INFO: Label classes (index -> name): {0: '-1', 1: '1'}
+2026-11-05 21:19:36,308, INFO: Auto-detected num_classes=2 for dataset 'ECG200'
+2026-11-05 21:19:36,308, INFO: Auto-detected in_channels=2 for dataset 'ECG200'
+2026-11-05 21:19:36,308, INFO: Auto-detected output_activation=softmax for dataset 'ECG200'
+2026-11-05 21:19:36,310, INFO: Now also logging to file: ..\results\runner\runner_part2_frequency\ECG200\FCN\ECG200_FCN.log
+2026-11-05 21:19:36,310, INFO: Seed for model 'FCN' (#1): 784574546
+2026-11-05 21:19:36,315, INFO: Built FCN from the MODELS registry (no checkpoint supplied).
+2026-11-05 21:19:36,315, INFO: 1/1: Training FCN model...
+2026-11-05 21:19:36,511, INFO: Epoch  1/150  loss: 0.5319  acc: 0.7500  val_loss: 0.6081
+2026-11-05 21:19:36,512, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\ECG200\FCN\FCN_epoch_1.pt
+2026-11-05 21:19:36,737, INFO: Epoch  2/150  loss: 0.3687  acc: 0.8583  val_loss: 0.4113
+2026-11-05 21:19:36,741, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\ECG200\FCN\FCN_epoch_2.pt
+2026-11-05 21:19:36,952, INFO: Epoch  3/150  loss: 0.2955  acc: 0.9000  val_loss: 0.3293
+2026-11-05 21:19:36,955, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\ECG200\FCN\FCN_epoch_3.pt
+2026-11-05 21:19:37,143, INFO: Epoch  4/150  loss: 0.2515  acc: 0.9083  val_loss: 0.3051
+2026-11-05 21:19:37,145, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\ECG200\FCN\FCN_epoch_4.pt
+2026-11-05 21:19:37,410, INFO: Epoch  5/150  loss: 0.2073  acc: 0.9250  val_loss: 0.3636
+2026-11-05 21:19:37,624, INFO: Epoch  6/150  loss: 0.1863  acc: 0.9417  val_loss: 0.4919
+2026-11-05 21:19:37,812, INFO: Epoch  7/150  loss: 0.1709  acc: 0.9500  val_loss: 0.3231
+2026-11-05 21:19:38,024, INFO: Epoch  8/150  loss: 0.1415  acc: 0.9667  val_loss: 0.3598
+2026-11-05 21:19:38,228, INFO: Epoch  9/150  loss: 0.1155  acc: 0.9750  val_loss: 0.5099
+2026-11-05 21:19:38,409, INFO: Epoch 10/150  loss: 0.1133  acc: 0.9583  val_loss: 0.7966
+2026-11-05 21:19:38,590, INFO: Epoch 11/150  loss: 0.1605  acc: 0.9583  val_loss: 0.3843
+2026-11-05 21:19:38,794, INFO: Epoch 12/150  loss: 0.1074  acc: 0.9750  val_loss: 0.8673
+2026-11-05 21:19:38,996, INFO: Epoch 13/150  loss: 0.1013  acc: 0.9667  val_loss: 0.3771
+2026-11-05 21:19:39,183, INFO: Epoch 14/150  loss: 0.0731  acc: 0.9917  val_loss: 0.6027
+2026-11-05 21:19:39,385, INFO: Epoch 15/150  loss: 0.0831  acc: 0.9667  val_loss: 0.4290
+2026-11-05 21:19:39,566, INFO: Epoch 16/150  loss: 0.0798  acc: 0.9833  val_loss: 0.6019
+2026-11-05 21:19:39,738, INFO: Epoch 17/150  loss: 0.0708  acc: 0.9833  val_loss: 0.3001
+2026-11-05 21:19:39,912, INFO: Epoch 18/150  loss: 0.0577  acc: 0.9917  val_loss: 0.7183
+2026-11-05 21:19:40,110, INFO: Epoch 19/150  loss: 0.0568  acc: 0.9833  val_loss: 0.4275
+2026-11-05 21:19:40,110, INFO: Early stopping at epoch 19 (patience=15, tol=0.0050)
+2026-11-05 21:19:40,899, INFO: Training curve saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\ECG200\FCN\FCN_training_curve.png
+2026-11-05 21:19:47,269, INFO: ROC curve saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\ECG200\FCN\FCN_e4_roc.png
+2026-11-05 21:19:47,797, INFO: Confusion matrix saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\ECG200\FCN\FCN_e4_confusion_matrix.png
+2026-11-05 21:19:47,815, INFO: Test set results saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\ECG200\FCN\FCN_e4_test_results.csv
+2026-11-05 21:19:47,817, INFO: Per-class test results saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\runner_part2_frequency\ECG200\FCN\FCN_e4_test_per_class.csv
+2026-11-05 21:19:47,817, INFO: Test results Epoch 4: samples=40 pos=26 neg=14 | acc=0.8500 sens=0.9231 spec=0.7143 auc=0.9313 f1=0.8889 mcc=0.6634 | TP=24 TN=10 FP=4 FN=2
+2026-11-05 21:19:47,818, INFO: Seed for explainer 'Integrated_Gradients' (#1): 918392861
+2026-11-05 21:19:47,819, INFO: 1/2: Generating Integrated_Gradients explanations...
+2026-11-05 21:19:50,596, INFO: Saved Time explanation for sample with index 0 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_0_class_1_points.png
+2026-11-05 21:19:51,136, INFO: Saved Time explanation for sample with index 1 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_1_class_1_points.png
+2026-11-05 21:19:51,636, INFO: Saved Time explanation for sample with index 2 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_2_class_1_points.png
+2026-11-05 21:19:52,117, INFO: Saved Time explanation for sample with index 3 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_3_class_1_points.png
+2026-11-05 21:19:52,613, INFO: Saved Time explanation for sample with index 4 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_4_class_1_points.png
+2026-11-05 21:19:53,074, INFO: Saved Time explanation for sample with index 5 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_5_class_1_points.png
+2026-11-05 21:19:53,589, INFO: Saved Time explanation for sample with index 6 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_6_class_1_points.png
+2026-11-05 21:19:54,076, INFO: Saved Time explanation for sample with index 7 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_7_class_-1_points.png
+2026-11-05 21:19:54,555, INFO: Saved Time explanation for sample with index 8 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_8_class_1_points.png
+2026-11-05 21:19:55,042, INFO: Saved Time explanation for sample with index 9 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_9_class_-1_points.png
+2026-11-05 21:19:55,521, INFO: Saved Time explanation for sample with index 10 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_10_class_1_points.png
+2026-11-05 21:19:56,032, INFO: Saved Time explanation for sample with index 11 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_11_class_1_points.png
+2026-11-05 21:19:56,582, INFO: Saved Time explanation for sample with index 12 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_12_class_-1_points.png
+2026-11-05 21:19:57,097, INFO: Saved Time explanation for sample with index 13 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_13_class_1_points.png
+2026-11-05 21:19:57,894, INFO: Saved Time explanation for sample with index 14 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_14_class_1_points.png
+2026-11-05 21:19:58,399, INFO: Saved Time explanation for sample with index 15 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_15_class_-1_points.png
+2026-11-05 21:19:58,890, INFO: Saved Time explanation for sample with index 16 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_16_class_1_points.png
+2026-11-05 21:19:59,368, INFO: Saved Time explanation for sample with index 17 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_17_class_1_points.png
+2026-11-05 21:19:59,856, INFO: Saved Time explanation for sample with index 18 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_18_class_1_points.png
+2026-11-05 21:20:00,359, INFO: Saved Time explanation for sample with index 19 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_19_class_1_points.png
+2026-11-05 21:20:00,846, INFO: Saved Time explanation for sample with index 20 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_20_class_1_points.png
+2026-11-05 21:20:01,334, INFO: Saved Time explanation for sample with index 21 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_21_class_1_points.png
+2026-11-05 21:20:01,811, INFO: Saved Time explanation for sample with index 22 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_22_class_1_points.png
+2026-11-05 21:20:02,293, INFO: Saved Time explanation for sample with index 23 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_23_class_-1_points.png
+2026-11-05 21:20:02,785, INFO: Saved Time explanation for sample with index 24 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_24_class_1_points.png
+2026-11-05 21:20:03,280, INFO: Saved Time explanation for sample with index 25 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_25_class_1_points.png
+2026-11-05 21:20:03,774, INFO: Saved Time explanation for sample with index 26 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_26_class_-1_points.png
+2026-11-05 21:20:04,237, INFO: Saved Time explanation for sample with index 27 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_27_class_-1_points.png
+2026-11-05 21:20:04,788, INFO: Saved Time explanation for sample with index 28 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_28_class_-1_points.png
+2026-11-05 21:20:05,300, INFO: Saved Time explanation for sample with index 29 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_29_class_-1_points.png
+2026-11-05 21:20:05,789, INFO: Saved Time explanation for sample with index 30 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_30_class_1_points.png
+2026-11-05 21:20:06,555, INFO: Saved Time explanation for sample with index 31 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_31_class_1_points.png
+2026-11-05 21:20:07,037, INFO: Saved Time explanation for sample with index 32 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_32_class_-1_points.png
+2026-11-05 21:20:07,533, INFO: Saved Time explanation for sample with index 33 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_33_class_1_points.png
+2026-11-05 21:20:08,025, INFO: Saved Time explanation for sample with index 34 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_34_class_1_points.png
+2026-11-05 21:20:08,518, INFO: Saved Time explanation for sample with index 35 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_35_class_-1_points.png
+2026-11-05 21:20:09,000, INFO: Saved Time explanation for sample with index 36 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_36_class_-1_points.png
+2026-11-05 21:20:09,499, INFO: Saved Time explanation for sample with index 37 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_37_class_1_points.png
+2026-11-05 21:20:09,986, INFO: Saved Time explanation for sample with index 38 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_38_class_1_points.png
+2026-11-05 21:20:10,464, INFO: Saved Time explanation for sample with index 39 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_39_class_1_points.png
+2026-11-05 21:20:10,464, INFO: Finished generating Integrated_Gradients explanations!
+2026-11-05 21:20:10,465, INFO: Starting to evaluate method Integrated_Gradients
+2026-11-05 21:20:10,465, INFO: 1/3: Evaluating Sparseness...
+2026-11-05 21:20:10,465, INFO: Seed for metric 'Sparseness' (#1): 563832754
+
+  0%|          | 0/1.0 [00:00<?, ?it/s]
+40it [00:00, ?it/s]                    
+2026-11-05 21:20:10,472, INFO: Sparseness: [0.8439594357945837]
+2026-11-05 21:20:10,472, INFO: 2/3: Evaluating Complexity...
+2026-11-05 21:20:10,472, INFO: Seed for metric 'Complexity' (#1): 897646909
+
+  0%|          | 0/1.0 [00:00<?, ?it/s]
+40it [00:00, 39917.24it/s]             
+2026-11-05 21:20:10,478, INFO: Complexity: [2.885907]
+2026-11-05 21:20:10,478, INFO: 3/3: Evaluating Pixel-Flipping...
+2026-11-05 21:20:10,478, INFO: Seed for metric 'Pixel-Flipping' (#1): 2252268823
+
+  0%|          | 0/1.0 [00:00<?, ?it/s]C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 
+1\xai4tsc_project1\.venv\Lib\site-packages\quantus\helpers\warn.py:257: UserWarning: The settings for perturbing input 
+e.g., 'perturb_func' didn't cause change in input. Reconsider the parameter settings.
+  warnings.warn(
+
+40it [00:01, 27.54it/s]                
+40it [00:01, 27.54it/s]
+2026-11-05 21:20:11,936, INFO: Pixel-Flipping: [0.6476199660659507]
+2026-11-05 21:20:12,124, INFO: Seed for explainer 'Occlusion' (#1): 3857091086
+2026-11-05 21:20:12,126, INFO: 2/2: Generating Occlusion explanations...
+2026-11-05 21:20:13,367, INFO: Saved Time explanation for sample with index 0 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_0_class_1_points.png
+2026-11-05 21:20:13,947, INFO: Saved Time explanation for sample with index 1 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_1_class_1_points.png
+2026-11-05 21:20:14,459, INFO: Saved Time explanation for sample with index 2 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_2_class_1_points.png
+2026-11-05 21:20:14,934, INFO: Saved Time explanation for sample with index 3 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_3_class_1_points.png
+2026-11-05 21:20:15,413, INFO: Saved Time explanation for sample with index 4 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_4_class_1_points.png
+2026-11-05 21:20:15,926, INFO: Saved Time explanation for sample with index 5 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_5_class_1_points.png
+2026-11-05 21:20:16,424, INFO: Saved Time explanation for sample with index 6 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_6_class_1_points.png
+2026-11-05 21:20:16,913, INFO: Saved Time explanation for sample with index 7 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_7_class_-1_points.png
+2026-11-05 21:20:17,403, INFO: Saved Time explanation for sample with index 8 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_8_class_1_points.png
+2026-11-05 21:20:17,880, INFO: Saved Time explanation for sample with index 9 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_9_class_-1_points.png
+2026-11-05 21:20:18,359, INFO: Saved Time explanation for sample with index 10 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_10_class_1_points.png
+2026-11-05 21:20:18,850, INFO: Saved Time explanation for sample with index 11 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_11_class_1_points.png
+2026-11-05 21:20:19,334, INFO: Saved Time explanation for sample with index 12 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_12_class_-1_points.png
+2026-11-05 21:20:19,813, INFO: Saved Time explanation for sample with index 13 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_13_class_1_points.png
+2026-11-05 21:20:20,297, INFO: Saved Time explanation for sample with index 14 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_14_class_1_points.png
+2026-11-05 21:20:20,827, INFO: Saved Time explanation for sample with index 15 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_15_class_-1_points.png
+2026-11-05 21:20:21,343, INFO: Saved Time explanation for sample with index 16 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_16_class_1_points.png
+2026-11-05 21:20:21,841, INFO: Saved Time explanation for sample with index 17 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_17_class_1_points.png
+2026-11-05 21:20:22,343, INFO: Saved Time explanation for sample with index 18 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_18_class_1_points.png
+2026-11-05 21:20:22,858, INFO: Saved Time explanation for sample with index 19 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_19_class_1_points.png
+2026-11-05 21:20:23,333, INFO: Saved Time explanation for sample with index 20 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_20_class_1_points.png
+2026-11-05 21:20:23,843, INFO: Saved Time explanation for sample with index 21 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_21_class_1_points.png
+2026-11-05 21:20:24,337, INFO: Saved Time explanation for sample with index 22 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_22_class_1_points.png
+2026-11-05 21:20:24,809, INFO: Saved Time explanation for sample with index 23 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_23_class_-1_points.png
+2026-11-05 21:20:25,298, INFO: Saved Time explanation for sample with index 24 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_24_class_1_points.png
+2026-11-05 21:20:25,809, INFO: Saved Time explanation for sample with index 25 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_25_class_1_points.png
+2026-11-05 21:20:26,360, INFO: Saved Time explanation for sample with index 26 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_26_class_-1_points.png
+2026-11-05 21:20:26,869, INFO: Saved Time explanation for sample with index 27 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_27_class_-1_points.png
+2026-11-05 21:20:27,366, INFO: Saved Time explanation for sample with index 28 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_28_class_-1_points.png
+2026-11-05 21:20:27,847, INFO: Saved Time explanation for sample with index 29 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_29_class_-1_points.png
+2026-11-05 21:20:28,324, INFO: Saved Time explanation for sample with index 30 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_30_class_1_points.png
+2026-11-05 21:20:28,822, INFO: Saved Time explanation for sample with index 31 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_31_class_1_points.png
+2026-11-05 21:20:29,309, INFO: Saved Time explanation for sample with index 32 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_32_class_-1_points.png
+2026-11-05 21:20:29,813, INFO: Saved Time explanation for sample with index 33 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_33_class_1_points.png
+2026-11-05 21:20:30,310, INFO: Saved Time explanation for sample with index 34 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_34_class_1_points.png
+2026-11-05 21:20:31,054, INFO: Saved Time explanation for sample with index 35 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_35_class_-1_points.png
+2026-11-05 21:20:31,561, INFO: Saved Time explanation for sample with index 36 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_36_class_-1_points.png
+2026-11-05 21:20:32,038, INFO: Saved Time explanation for sample with index 37 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_37_class_1_points.png
+2026-11-05 21:20:32,544, INFO: Saved Time explanation for sample with index 38 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_38_class_1_points.png
+2026-11-05 21:20:33,035, INFO: Saved Time explanation for sample with index 39 to:
+..\results\runner\runner_part2_frequency\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_39_class_1_points.png
+2026-11-05 21:20:33,036, INFO: Finished generating Occlusion explanations!
+2026-11-05 21:20:33,036, INFO: Starting to evaluate method Occlusion
+2026-11-05 21:20:33,036, INFO: 1/3: Evaluating Sparseness...
+2026-11-05 21:20:33,036, INFO: Seed for metric 'Sparseness' (#1): 286107171
+
+  0%|          | 0/1.0 [00:00<?, ?it/s]
+40it [00:00, 38773.32it/s]             
+2026-11-05 21:20:33,041, INFO: Sparseness: [0.7369638997276964]
+2026-11-05 21:20:33,042, INFO: 2/3: Evaluating Complexity...
+2026-11-05 21:20:33,042, INFO: Seed for metric 'Complexity' (#1): 1931038758
+
+  0%|          | 0/1.0 [00:00<?, ?it/s]
+40it [00:00, 40632.64it/s]             
+2026-11-05 21:20:33,046, INFO: Complexity: [3.4819877]
+2026-11-05 21:20:33,046, INFO: 3/3: Evaluating Pixel-Flipping...
+2026-11-05 21:20:33,046, INFO: Seed for metric 'Pixel-Flipping' (#1): 2769079842
+
+  0%|          | 0/1.0 [00:00<?, ?it/s]
+40it [00:01, 29.73it/s]                
+40it [00:01, 29.73it/s]
+2026-11-05 21:20:34,396, INFO: Pixel-Flipping: [0.6476142664588871]
+2026-11-05 21:20:34,849, INFO: Global metrics saved to ..\results\runner\runner_part2_frequency\metrics.csv
+2026-11-05 21:20:34,852, INFO: Dataset metrics saved to ..\results\runner\runner_part2_frequency\ECG200\ECG200_metrics.csv
+2026-11-05 21:20:34,856, INFO: Dataset metrics saved to ..\results\runner\runner_part2_frequency\GunPoint\GunPoint_metrics.csv
+2026-11-05 21:20:34,860, INFO: Model metrics saved to ..\results\runner\runner_part2_frequency\ECG200\FCN\ECG200_FCN_metrics.csv
+2026-11-05 21:20:34,861, INFO: Model metrics saved to ..\results\runner\runner_part2_frequency\GunPoint\FCN\GunPoint_FCN_metrics.csv
+2026-11-05 21:20:34,865, INFO: Model performance saved to ..\results\runner\runner_part2_frequency\models.csv
+2026-11-05 21:20:34,870, INFO: Dataset model performance saved to ..\results\runner\runner_part2_frequency\ECG200\ECG200_models.csv
+2026-11-05 21:20:34,873, INFO: Dataset model performance saved to ..\results\runner\runner_part2_frequency\GunPoint\GunPoint_models.csv
+2026-11-05 21:20:34,873, INFO: 
+--- Experiment Finished: 2/2 dataset(s) completed, 0 skipped, 0 failed ---

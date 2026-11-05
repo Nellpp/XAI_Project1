@@ -1,0 +1,2 @@
+dataset,model,epoch,status,detail,samples,pos,neg,accuracy,sensitivity,specificity,auc,f1,mcc,ppv,npv,tp,tn,fp,fn
+ECG200,FCN,16,ok,,40,26,14,0.8250,0.8846,0.7143,0.9286,0.8679,0.6099,0.8519,0.7692,23,10,4,3

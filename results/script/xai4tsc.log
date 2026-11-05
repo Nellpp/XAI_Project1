@@ -1,0 +1,63 @@
+2026-11-05 21:15:19,073, INFO: Now also logging to file: results\script\xai4tsc.log
+2026-11-05 21:15:19,080, INFO: Loading UCR/UEA dataset 'GunPoint' via sktime…
+2026-11-05 21:15:19,164, INFO: Loaded UCR dataset 'GunPoint' — 200 samples
+2026-11-05 21:15:19,167, INFO: Label classes (index -> name): {0: '1', 1: '2'}
+2026-11-05 21:15:19,173, INFO: Training data shape: (160, 1, 150)
+2026-11-05 21:15:19,173, INFO: Test data shape: (20, 1, 150)
+2026-11-05 21:15:19,173, INFO: Validation data shape: (20, 1, 150)
+2026-11-05 21:15:19,189, INFO: Splits saved to results\script\splits
+2026-11-05 21:15:24,997, INFO: Epoch  1/50  loss: 0.7070  acc: 0.4813  val_loss: 0.6798
+2026-11-05 21:15:24,999, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\script\FCN_epoch_1.pt
+2026-11-05 21:15:25,892, INFO: Epoch  2/50  loss: 0.6014  acc: 0.6625  val_loss: 0.7047
+2026-11-05 21:15:26,725, INFO: Epoch  3/50  loss: 0.5762  acc: 0.6937  val_loss: 0.6980
+2026-11-05 21:15:27,648, INFO: Epoch  4/50  loss: 0.5544  acc: 0.7000  val_loss: 0.6391
+2026-11-05 21:15:27,652, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\script\FCN_epoch_4.pt
+2026-11-05 21:15:28,485, INFO: Epoch  5/50  loss: 0.5284  acc: 0.7312  val_loss: 0.6058
+2026-11-05 21:15:28,489, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\script\FCN_epoch_5.pt
+2026-11-05 21:15:29,367, INFO: Epoch  6/50  loss: 0.5049  acc: 0.7562  val_loss: 0.5857
+2026-11-05 21:15:29,373, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\script\FCN_epoch_6.pt
+2026-11-05 21:15:30,219, INFO: Epoch  7/50  loss: 0.4828  acc: 0.7625  val_loss: 0.5892
+2026-11-05 21:15:31,315, INFO: Epoch  8/50  loss: 0.4605  acc: 0.7937  val_loss: 0.5703
+2026-11-05 21:15:31,319, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\script\FCN_epoch_8.pt
+2026-11-05 21:15:32,001, INFO: Epoch  9/50  loss: 0.4351  acc: 0.8125  val_loss: 0.5594
+2026-11-05 21:15:32,004, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\script\FCN_epoch_9.pt
+2026-11-05 21:15:32,574, INFO: Epoch 10/50  loss: 0.4011  acc: 0.8375  val_loss: 0.5507
+2026-11-05 21:15:32,577, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\script\FCN_epoch_10.pt
+2026-11-05 21:15:33,094, INFO: Epoch 11/50  loss: 0.3654  acc: 0.8750  val_loss: 0.5195
+2026-11-05 21:15:33,097, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\script\FCN_epoch_11.pt
+2026-11-05 21:15:33,633, INFO: Epoch 12/50  loss: 0.3317  acc: 0.9250  val_loss: 0.4524
+2026-11-05 21:15:33,636, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\script\FCN_epoch_12.pt
+2026-11-05 21:15:34,252, INFO: Epoch 13/50  loss: 0.2952  acc: 0.9625  val_loss: 0.4143
+2026-11-05 21:15:34,255, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\script\FCN_epoch_13.pt
+2026-11-05 21:15:34,868, INFO: Epoch 14/50  loss: 0.2659  acc: 0.9688  val_loss: 0.4114
+2026-11-05 21:15:35,445, INFO: Epoch 15/50  loss: 0.2345  acc: 0.9625  val_loss: 0.2870
+2026-11-05 21:15:35,448, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\script\FCN_epoch_15.pt
+2026-11-05 21:15:36,066, INFO: Epoch 16/50  loss: 0.2008  acc: 0.9688  val_loss: 0.2441
+2026-11-05 21:15:36,070, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\script\FCN_epoch_16.pt
+2026-11-05 21:15:36,783, INFO: Epoch 17/50  loss: 0.1613  acc: 0.9875  val_loss: 0.2536
+2026-11-05 21:15:37,508, INFO: Epoch 18/50  loss: 0.1413  acc: 0.9875  val_loss: 0.2281
+2026-11-05 21:15:37,514, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\script\FCN_epoch_18.pt
+2026-11-05 21:15:38,254, INFO: Epoch 19/50  loss: 0.1210  acc: 0.9875  val_loss: 0.2388
+2026-11-05 21:15:38,963, INFO: Epoch 20/50  loss: 0.0959  acc: 1.0000  val_loss: 0.1052
+2026-11-05 21:15:38,967, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\script\FCN_epoch_20.pt
+2026-11-05 21:15:39,672, INFO: Epoch 21/50  loss: 0.0782  acc: 1.0000  val_loss: 0.1094
+2026-11-05 21:15:40,424, INFO: Epoch 22/50  loss: 0.0660  acc: 1.0000  val_loss: 0.1447
+2026-11-05 21:15:41,137, INFO: Epoch 23/50  loss: 0.0572  acc: 1.0000  val_loss: 0.0793
+2026-11-05 21:15:41,140, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\script\FCN_epoch_23.pt
+2026-11-05 21:15:41,867, INFO: Epoch 24/50  loss: 0.0510  acc: 1.0000  val_loss: 0.0750
+2026-11-05 21:15:42,577, INFO: Epoch 25/50  loss: 0.0469  acc: 1.0000  val_loss: 0.0912
+2026-11-05 21:15:43,294, INFO: Epoch 26/50  loss: 0.0432  acc: 1.0000  val_loss: 0.0759
+2026-11-05 21:15:43,294, INFO: Early stopping at epoch 26 (patience=3, tol=0.0050)
+2026-11-05 21:15:44,864, INFO: Training curve saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\script\FCN_training_curve.png
+2026-11-05 21:16:03,606, INFO: ROC curve saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\script\FCN_e23_roc.png
+2026-11-05 21:16:04,599, INFO: Confusion matrix saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\script\FCN_e23_confusion_matrix.png
+2026-11-05 21:16:04,629, INFO: Test set results saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\script\FCN_e23_test_results.csv
+2026-11-05 21:16:04,633, INFO: Per-class test results saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\script\FCN_e23_test_per_class.csv
+2026-11-05 21:16:04,634, INFO: Test results Epoch 23: samples=20 pos=10 neg=10 | acc=1.0000 sens=1.0000 spec=1.0000 auc=1.0000 f1=1.0000 mcc=1.0000 | TP=10 TN=10 FP=0 FN=0
+2026-11-05 21:16:05,632, INFO: Saved Time explanation for sample with index 0 to:
+results\script\explanations\relevance_index_0_class_2_points.png
+2026-11-05 21:16:06,172, INFO: Saved Time explanation for sample with index 1 to:
+results\script\explanations\relevance_index_1_class_1_points.png
+2026-11-05 21:16:06,717, INFO: Saved Time explanation for sample with index 2 to:
+results\script\explanations\relevance_index_2_class_1_points.png
+2026-11-05 21:16:06,722, INFO: Sparseness: [0.5870103270485336, 0.49778954599166725, 0.465427231065113]

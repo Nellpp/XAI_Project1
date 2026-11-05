@@ -1,0 +1,69 @@
+# =============================================================================
+# Project 1, Part 2 (frequency domain) with the XAI4TSC experiment runner only.
+#
+# Native-framework counterpart of the lower half of the research-question
+# diagram: an FCN trained on the transformed data (rfft, norm="ortho", Re/Im as
+# two channels) and explained in its own input domain with IG and Occlusion.
+# The spectra are the splits written by run_project.py, loaded as a local dataset
+# with data_domain "frequency".
+#
+#     cd XAI4TSC
+#     python -m experiment_runner --conf ../configs/runner_part2_frequency.yaml
+# =============================================================================
+experiment_name: "runner_part2_frequency"
+results_rel_path: "../results/runner"
+cache_path: "./cache/"
+
+general:
+  reproducible: true
+  seed: 2026
+  device: "cpu"
+
+data_config:
+  default_settings:
+    is_presplit: true
+    data_domain: "frequency"
+  datasets:
+    - dataset: "GunPoint"     # dataset x - Person 2, frequency domain
+      path: "../results/project1_time_vs_frequency/GunPoint/frequency/splits"
+    - dataset: "ECG200"       # dataset y - Person 1, frequency domain
+      path: "../results/project1_time_vs_frequency/ECG200/frequency/splits"
+
+train_config:
+  default_settings:
+    hyperparams:
+      epochs: 150
+      batchsize: 16
+      learn_rate: 0.001
+      patience: 15
+      loss_func: "crossentropy"
+      optimizer: "adam"
+      save_best: true
+    train: true
+  models:
+    - model: "FCN"            # in_channels = 2 (Re, Im) is auto-detected
+
+explanation_config:
+  default_settings:
+    target: "predicted"
+    samples:
+      type: "all"
+  explainers:
+    - method: Integrated_Gradients      # frequency input (IG)
+      n_steps: 64
+    - method: Occlusion                 # frequency input (Occlusion): Re and Im of 3 bins
+      window_shape: [2, 3]
+      strides: 1
+      baseline: 0
+
+evaluation_config:
+  default_settings:
+    metric_class_params:
+      normalise: true
+      abs: true
+      disable_warnings: true
+      return_aggregate: true
+  metrics:
+    - metric: "Sparseness"
+    - metric: "Complexity"
+    - metric: "Pixel-Flipping"          # on this model's input = deleting frequency bins

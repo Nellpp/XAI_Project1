@@ -1,0 +1,7 @@
+dataset,model,explainer,metric,target,samples,seed,status,score,detail
+GunPoint,FCN,Integrated_Gradients,Sparseness,,40,907978936,ok,0.9551875234684349,
+GunPoint,FCN,Integrated_Gradients,Complexity,,40,776869341,ok,1.9657955169677734,
+GunPoint,FCN,Integrated_Gradients,Pixel-Flipping,,40,1356987345,ok,0.5452141006988166,
+GunPoint,FCN,Occlusion,Sparseness,,40,4282026292,ok,0.8573361656489877,
+GunPoint,FCN,Occlusion,Complexity,,40,490439817,ok,3.1214280128479004,
+GunPoint,FCN,Occlusion,Pixel-Flipping,,40,2901201151,ok,0.5206732680668537,

@@ -1,0 +1,13 @@
+dataset,model,explainer,metric,target,samples,seed,status,score,detail
+ECG200,FCN,Integrated_Gradients,Sparseness,,40,563832754,ok,0.651068817683913,
+ECG200,FCN,Integrated_Gradients,Complexity,,40,897646909,ok,3.7599785327911377,
+ECG200,FCN,Integrated_Gradients,Frequency Perturbation,,,684628040,skipped-domain,,"requires ['Frequency'], explanation is Time"
+ECG200,FCN,FREQUENCY-Integrated_Gradients,Sparseness,,40,3583701166,ok,0.3040514113255455,
+ECG200,FCN,FREQUENCY-Integrated_Gradients,Complexity,,40,860126543,ok,3.734027147293091,
+ECG200,FCN,FREQUENCY-Integrated_Gradients,Frequency Perturbation,,40,1320772389,ok,0.640167969171531,
+ECG200,FCN,FreqRISE,Sparseness,,40,3012304347,ok,0.32002914789217113,
+ECG200,FCN,FreqRISE,Complexity,,40,2972014853,ok,3.6821846961975098,
+ECG200,FCN,FreqRISE,Frequency Perturbation,,40,1593450644,ok,0.3895051211720644,
+ECG200,FCN,Random_Frequency,Sparseness,,40,1219128591,ok,0.33037409016227554,
+ECG200,FCN,Random_Frequency,Complexity,,40,2613005009,ok,3.698976993560791,
+ECG200,FCN,Random_Frequency,Frequency Perturbation,,40,998321112,ok,0.6208425739109001,

@@ -1,0 +1,7 @@
+dataset,model,explainer,metric,target,samples,seed,status,score,detail
+ECG200,FCN,Integrated_Gradients,Sparseness,,40,563832754,ok,0.8439594357945837,
+ECG200,FCN,Integrated_Gradients,Complexity,,40,897646909,ok,2.885906934738159,
+ECG200,FCN,Integrated_Gradients,Pixel-Flipping,,40,2252268823,ok,0.6476199660659507,
+ECG200,FCN,Occlusion,Sparseness,,40,286107171,ok,0.7369638997276964,
+ECG200,FCN,Occlusion,Complexity,,40,1931038758,ok,3.481987714767456,
+ECG200,FCN,Occlusion,Pixel-Flipping,,40,2769079842,ok,0.6476142664588871,

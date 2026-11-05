@@ -1,0 +1,2 @@
+samples,pos,neg,accuracy,sensitivity,specificity,auc,f1,mcc,ppv,npv,tp,tn,fp,fn
+20,10,10,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,10,10,0,0

@@ -1,0 +1,87 @@
+# =============================================================================
+# Project 1, Part 1 (time domain) with the XAI4TSC experiment runner only.
+#
+# Native-framework counterpart of the upper half of the research-question
+# diagram: an FCN on the raw series, explained in the time domain (IG), in the
+# frequency domain by transforming that explanation (Frequency wrapper around IG)
+# and directly (FreqRISE on rFFT bins). No code of this repository is involved,
+# so this run cross-checks run_project.py against the framework itself.
+#
+# Run it from the XAI4TSC clone (as in the course's getting_started.yaml):
+#     cd XAI4TSC
+#     python -m experiment_runner --conf ../configs/runner_part1_time.yaml
+# It reads the splits written by run_project.py (seed 2026), so both entry points
+# train on exactly the same series. Run run_project.py first.
+# =============================================================================
+experiment_name: "runner_part1_time"
+results_rel_path: "../results/runner"
+cache_path: "./cache/"
+
+general:
+  reproducible: true
+  seed: 2026
+  device: "cpu"
+
+data_config:
+  default_settings:
+    is_presplit: true
+    data_domain: "time"
+  datasets:
+    - dataset: "GunPoint"     # dataset x - Person 1, time domain
+      path: "../results/project1_time_vs_frequency/GunPoint/time/splits"
+    - dataset: "ECG200"       # dataset y - Person 2, time domain
+      path: "../results/project1_time_vs_frequency/ECG200/time/splits"
+
+train_config:
+  default_settings:
+    hyperparams:              # the same values as configs/project1.yaml
+      epochs: 150
+      batchsize: 16
+      learn_rate: 0.001
+      patience: 15
+      loss_func: "crossentropy"
+      optimizer: "adam"
+      save_best: true
+    train: true
+  models:
+    - model: "FCN"
+
+explanation_config:
+  default_settings:
+    target: "predicted"
+    samples:
+      type: "all"             # all 40 test series
+  explainers:
+    - method: Integrated_Gradients      # time-domain explanation
+      n_steps: 64
+    - method: Frequency                 # frequency-domain explanation, transformed
+      base:
+        method: Integrated_Gradients
+        n_steps: 64
+      transform:
+        name: rfft
+        params: {}
+    - method: FreqRISE                  # frequency-domain explanation, direct
+      domain: fft
+      num_batches: 200
+      batch_size: 10
+      num_cells: 16
+      probability_of_keep: 0.5
+    - method: Random_Frequency          # sanity baseline
+      transform:
+        name: rfft
+        params: {}
+
+evaluation_config:
+  default_settings:
+    metric_class_params:
+      normalise: true
+      abs: true
+      disable_warnings: true
+      return_aggregate: true
+  metrics:
+    - metric: "Sparseness"              # bonus metric 1 (Gini, Chalasani et al. 2020)
+    - metric: "Complexity"              # bonus metric 2 (entropy)
+    - metric: "Frequency Perturbation"  # faithfulness of the frequency explanations
+      metric_class_params:
+        features_in_step: 2

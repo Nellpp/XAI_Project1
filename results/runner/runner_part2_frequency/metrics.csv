@@ -1,0 +1,13 @@
+dataset,model,explainer,metric,target,samples,seed,status,score,detail
+GunPoint,FCN,Integrated_Gradients,Sparseness,,40,907978936,ok,0.9551875234684349,
+GunPoint,FCN,Integrated_Gradients,Complexity,,40,776869341,ok,1.9657955169677734,
+GunPoint,FCN,Integrated_Gradients,Pixel-Flipping,,40,1356987345,ok,0.5452141006988166,
+GunPoint,FCN,Occlusion,Sparseness,,40,4282026292,ok,0.8573361656489877,
+GunPoint,FCN,Occlusion,Complexity,,40,490439817,ok,3.1214280128479004,
+GunPoint,FCN,Occlusion,Pixel-Flipping,,40,2901201151,ok,0.5206732680668537,
+ECG200,FCN,Integrated_Gradients,Sparseness,,40,563832754,ok,0.8439594357945837,
+ECG200,FCN,Integrated_Gradients,Complexity,,40,897646909,ok,2.885906934738159,
+ECG200,FCN,Integrated_Gradients,Pixel-Flipping,,40,2252268823,ok,0.6476199660659507,
+ECG200,FCN,Occlusion,Sparseness,,40,286107171,ok,0.7369638997276964,
+ECG200,FCN,Occlusion,Complexity,,40,1931038758,ok,3.481987714767456,
+ECG200,FCN,Occlusion,Pixel-Flipping,,40,2769079842,ok,0.6476142664588871,

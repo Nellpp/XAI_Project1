@@ -1,0 +1,223 @@
+2026-11-05 21:16:26,525, INFO: Now also logging to file: ..\results\config\getting_started\experiment.log
+2026-11-05 21:16:26,579, INFO: Resolved configuration:
+experiment_name: getting_started
+results_rel_path: ..\results\config\getting_started
+cache_path: ./cache/
+general:
+  reproducible: true
+  seed: 3735928559
+  device: cpu
+  allow_external_code: false
+  allow_kwargs: false
+data_config:
+  default_settings:
+    train_split: 0.8
+    val_split: 0.1
+    encode: label
+    encode_params: {}
+    format: numpy
+    layout: auto
+    data_domain: time
+    download: true
+    path: null
+    is_presplit: false
+    stratify: true
+    use_predefined_splits: false
+    skip_dataset: false
+    skip_models: false
+    skip_explainers: false
+    skip_metrics: false
+    allow_padding: false
+    allow_imputation: false
+    max_samples: null
+    sample_strategy: random
+    max_series_length: null
+    series_position: first
+  datasets:
+  - dataset: GunPoint
+    train_split: 0.8
+    val_split: 0.1
+    encode: label
+    encode_params: {}
+    format: numpy
+    layout: auto
+    data_domain: time
+    download: true
+    path: null
+    is_presplit: false
+    stratify: true
+    use_predefined_splits: false
+    skip_dataset: false
+    skip_models: false
+    skip_explainers: false
+    skip_metrics: false
+    allow_padding: false
+    allow_imputation: false
+    max_samples: null
+    sample_strategy: random
+    max_series_length: null
+    series_position: first
+train_config:
+  default_settings:
+    hyperparams:
+      epochs: 50
+      batchsize: 32
+      loss_func: crossentropy
+      loss_params: {}
+      optimizer: adam
+      optimizer_params: {}
+      learn_rate: 0.001
+      patience: 3
+      save_best: true
+    train: true
+  models:
+  - model: FCN
+    hyperparams:
+      epochs: 50
+      batchsize: 32
+      loss_func: crossentropy
+      loss_params: {}
+      optimizer: adam
+      optimizer_params: {}
+      learn_rate: 0.001
+      patience: 3
+      save_best: true
+    train: true
+explanation_config:
+  default_settings:
+    target: predicted
+    threshold: 0.5
+    visualization_type:
+    - points
+    samples:
+      type: index
+      indices:
+      - 0
+      - 1
+      - 2
+      count: 5
+    save_exp_values: false
+  explainers:
+  - method: Integrated_Gradients
+    target: predicted
+    threshold: 0.5
+    visualization_type:
+    - points
+    samples:
+      type: index
+      indices:
+      - 0
+      - 1
+      - 2
+      count: 5
+    save_exp_values: false
+evaluation_config:
+  default_settings:
+    metric_class_params:
+      normalise: true
+      abs: true
+      disable_warnings: true
+      return_aggregate: false
+      display_progressbar: true
+    metric_call_params:
+      softmax: true
+      channel_first: true
+  metrics:
+  - metric: Sparseness
+    metric_class_params:
+      normalise: true
+      abs: true
+      disable_warnings: true
+      return_aggregate: false
+      display_progressbar: true
+    metric_call_params:
+      softmax: true
+      channel_first: true
+
+2026-11-05 21:16:26,580, INFO: Running experiment on 1 dataset(s).
+2026-11-05 21:16:26,587, INFO: Run seed: 3735928559 (per-result seeds derive from it)
+2026-11-05 21:16:26,588, INFO: Using device cpu for computation
+2026-11-05 21:16:26,588, INFO: --- Starting Experiment: getting_started ---
+2026-11-05 21:16:26,588, INFO: 1 / 1 dataset(s) not yet cached.
+2026-11-05 21:16:26,589, INFO: Downloading 1 individual dataset(s): GunPoint
+2026-11-05 21:16:26,589, INFO: Downloading https://timeseriesclassification.com/aeon-toolkit/GunPoint.zip
+2026-11-05 21:16:26,994, INFO: Saved to cache\datasets\_tmp_GunPoint.zip
+2026-11-05 21:16:27,029, INFO: Cached individual dataset 'GunPoint'.
+2026-11-05 21:16:27,030, INFO: Seed for dataset 'GunPoint' (#1): 1744756013
+2026-11-05 21:16:27,031, INFO: Seed for split 'GunPoint' (#1): 2713064726
+2026-11-05 21:16:27,031, INFO: Seed for samples 'GunPoint' (#1): 107742238
+2026-11-05 21:16:27,031, INFO: 1/1: Preparing data from dataset GunPoint
+2026-11-05 21:16:27,032, INFO: Loading UCR/UEA dataset 'GunPoint' via sktime…
+2026-11-05 21:16:27,064, INFO: Loaded UCR dataset 'GunPoint' — 200 samples
+2026-11-05 21:16:27,065, INFO: Label classes (index -> name): {0: '1', 1: '2'}
+2026-11-05 21:16:27,068, INFO: Training data shape: (160, 1, 150)
+2026-11-05 21:16:27,068, INFO: Test data shape: (20, 1, 150)
+2026-11-05 21:16:27,068, INFO: Validation data shape: (20, 1, 150)
+2026-11-05 21:16:27,068, INFO: Saving splits to cache: cache\splits\GunPoint_tr0.8_v0.1_s2713064726_label_strat
+2026-11-05 21:16:27,080, INFO: Splits saved to cache\splits\GunPoint_tr0.8_v0.1_s2713064726_label_strat\splits
+2026-11-05 21:16:27,080, INFO: Auto-detected num_classes=2 for dataset 'GunPoint'
+2026-11-05 21:16:27,080, INFO: Auto-detected in_channels=1 for dataset 'GunPoint'
+2026-11-05 21:16:27,080, INFO: Auto-detected output_activation=softmax for dataset 'GunPoint'
+2026-11-05 21:16:27,082, INFO: Now also logging to file: ..\results\config\getting_started\GunPoint\FCN\GunPoint_FCN.log
+2026-11-05 21:16:27,082, INFO: Seed for model 'FCN' (#1): 1110677019
+2026-11-05 21:16:27,090, INFO: Built FCN from the MODELS registry (no checkpoint supplied).
+2026-11-05 21:16:27,091, INFO: 1/1: Training FCN model...
+2026-11-05 21:16:30,819, INFO: Epoch  1/50  loss: 0.6459  acc: 0.5625  val_loss: 0.6877
+2026-11-05 21:16:30,821, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\config\getting_started\GunPoint\FCN\FCN_epoch_1.pt
+2026-11-05 21:16:31,458, INFO: Epoch  2/50  loss: 0.6120  acc: 0.6875  val_loss: 0.6802
+2026-11-05 21:16:31,461, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\config\getting_started\GunPoint\FCN\FCN_epoch_2.pt
+2026-11-05 21:16:32,041, INFO: Epoch  3/50  loss: 0.5763  acc: 0.7125  val_loss: 0.6526
+2026-11-05 21:16:32,044, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\config\getting_started\GunPoint\FCN\FCN_epoch_3.pt
+2026-11-05 21:16:32,654, INFO: Epoch  4/50  loss: 0.5447  acc: 0.7250  val_loss: 0.6169
+2026-11-05 21:16:32,658, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\config\getting_started\GunPoint\FCN\FCN_epoch_4.pt
+2026-11-05 21:16:33,355, INFO: Epoch  5/50  loss: 0.5226  acc: 0.7500  val_loss: 0.5933
+2026-11-05 21:16:33,360, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\config\getting_started\GunPoint\FCN\FCN_epoch_5.pt
+2026-11-05 21:16:34,116, INFO: Epoch  6/50  loss: 0.4970  acc: 0.7688  val_loss: 0.5631
+2026-11-05 21:16:34,120, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\config\getting_started\GunPoint\FCN\FCN_epoch_6.pt
+2026-11-05 21:16:34,857, INFO: Epoch  7/50  loss: 0.4738  acc: 0.7875  val_loss: 0.5364
+2026-11-05 21:16:34,861, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\config\getting_started\GunPoint\FCN\FCN_epoch_7.pt
+2026-11-05 21:16:35,541, INFO: Epoch  8/50  loss: 0.4430  acc: 0.7937  val_loss: 0.4940
+2026-11-05 21:16:35,546, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\config\getting_started\GunPoint\FCN\FCN_epoch_8.pt
+2026-11-05 21:16:36,159, INFO: Epoch  9/50  loss: 0.4108  acc: 0.8438  val_loss: 0.4673
+2026-11-05 21:16:36,164, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\config\getting_started\GunPoint\FCN\FCN_epoch_9.pt
+2026-11-05 21:16:36,836, INFO: Epoch 10/50  loss: 0.3844  acc: 0.8375  val_loss: 0.4431
+2026-11-05 21:16:36,840, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\config\getting_started\GunPoint\FCN\FCN_epoch_10.pt
+2026-11-05 21:16:37,472, INFO: Epoch 11/50  loss: 0.3765  acc: 0.8375  val_loss: 0.4260
+2026-11-05 21:16:37,475, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\config\getting_started\GunPoint\FCN\FCN_epoch_11.pt
+2026-11-05 21:16:38,069, INFO: Epoch 12/50  loss: 0.3361  acc: 0.8812  val_loss: 0.4415
+2026-11-05 21:16:38,599, INFO: Epoch 13/50  loss: 0.2977  acc: 0.9375  val_loss: 0.4243
+2026-11-05 21:16:39,053, INFO: Epoch 14/50  loss: 0.2850  acc: 0.9187  val_loss: 0.3508
+2026-11-05 21:16:39,055, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\config\getting_started\GunPoint\FCN\FCN_epoch_14.pt
+2026-11-05 21:16:39,572, INFO: Epoch 15/50  loss: 0.2834  acc: 0.9313  val_loss: 0.5198
+2026-11-05 21:16:40,082, INFO: Epoch 16/50  loss: 0.2378  acc: 0.9688  val_loss: 0.2083
+2026-11-05 21:16:40,085, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\config\getting_started\GunPoint\FCN\FCN_epoch_16.pt
+2026-11-05 21:16:40,568, INFO: Epoch 17/50  loss: 0.1960  acc: 0.9812  val_loss: 0.2540
+2026-11-05 21:16:41,111, INFO: Epoch 18/50  loss: 0.2408  acc: 0.9250  val_loss: 0.4727
+2026-11-05 21:16:41,569, INFO: Epoch 19/50  loss: 0.2646  acc: 0.9375  val_loss: 0.2872
+2026-11-05 21:16:41,569, INFO: Early stopping at epoch 19 (patience=3, tol=0.0050)
+2026-11-05 21:16:42,538, INFO: Training curve saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\config\getting_started\GunPoint\FCN\FCN_training_curve.png
+2026-11-05 21:16:49,248, INFO: ROC curve saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\config\getting_started\GunPoint\FCN\FCN_e16_roc.png
+2026-11-05 21:16:49,736, INFO: Confusion matrix saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\config\getting_started\GunPoint\FCN\FCN_e16_confusion_matrix.png
+2026-11-05 21:16:49,756, INFO: Test set results saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\config\getting_started\GunPoint\FCN\FCN_e16_test_results.csv
+2026-11-05 21:16:49,758, INFO: Per-class test results saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\config\getting_started\GunPoint\FCN\FCN_e16_test_per_class.csv
+2026-11-05 21:16:49,758, INFO: Test results Epoch 16: samples=20 pos=10 neg=10 | acc=0.9500 sens=1.0000 spec=0.9000 auc=0.9900 f1=0.9524 mcc=0.9045 | TP=10 TN=9 FP=1 FN=0
+2026-11-05 21:16:49,759, INFO: Seed for explainer 'Integrated_Gradients' (#1): 3099526601
+2026-11-05 21:16:49,762, INFO: 1/1: Generating Integrated_Gradients explanations...
+2026-11-05 21:16:50,620, INFO: Saved Time explanation for sample with index 0 to:
+..\results\config\getting_started\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_0_class_2_points.png
+2026-11-05 21:16:51,053, INFO: Saved Time explanation for sample with index 1 to:
+..\results\config\getting_started\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_1_class_2_points.png
+2026-11-05 21:16:51,542, INFO: Saved Time explanation for sample with index 2 to:
+..\results\config\getting_started\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_2_class_1_points.png
+2026-11-05 21:16:51,543, INFO: Finished generating Integrated_Gradients explanations!
+2026-11-05 21:16:51,543, INFO: Starting to evaluate method Integrated_Gradients
+2026-11-05 21:16:51,543, INFO: 1/1: Evaluating Sparseness...
+2026-11-05 21:16:51,543, INFO: Seed for metric 'Sparseness' (#1): 157549690
+2026-11-05 21:16:51,548, INFO: Sparseness: [0.43902123897479967, 0.49167146183458643, 0.4643668023998611]
+2026-11-05 21:16:51,934, INFO: Global metrics saved to ..\results\config\getting_started\metrics.csv
+2026-11-05 21:16:51,936, INFO: Dataset metrics saved to ..\results\config\getting_started\GunPoint\GunPoint_metrics.csv
+2026-11-05 21:16:51,940, INFO: Model metrics saved to ..\results\config\getting_started\GunPoint\FCN\GunPoint_FCN_metrics.csv
+2026-11-05 21:16:51,942, INFO: Model performance saved to ..\results\config\getting_started\models.csv
+2026-11-05 21:16:51,946, INFO: Dataset model performance saved to ..\results\config\getting_started\GunPoint\GunPoint_models.csv
+2026-11-05 21:16:51,946, INFO: 
+--- Experiment Finished: 1/1 dataset(s) completed, 0 skipped, 0 failed ---

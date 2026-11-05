@@ -201,6 +201,15 @@ All random numbers derive from `seed` in the config. One run takes about 20 minu
 on a laptop CPU (the UCR download is cached in `cache/`). On Windows the DataLoader
 workers are limited by `dataloader_workers` in the config.
 
+### XAI4TSC setup, getting started and experiment runner
+
+[`framework_demo/README.md`](framework_demo/README.md) walks through the course
+material step by step: the documentation build, the course's `getting_started.py`
+and `getting_started.yaml`, the shipped runner examples, and the project rebuilt
+with the experiment runner alone (`configs/runner_part1_time.yaml`,
+`configs/runner_part2_frequency.yaml`) as a cross-check of `run_project.py`. On
+Windows run the runner with `PYTHONUTF8=1`.
+
 ## Output
 
 ```

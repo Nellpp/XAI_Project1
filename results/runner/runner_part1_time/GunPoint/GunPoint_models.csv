@@ -1,0 +1,2 @@
+dataset,model,epoch,status,detail,samples,pos,neg,accuracy,sensitivity,specificity,auc,f1,mcc,ppv,npv,tp,tn,fp,fn
+GunPoint,FCN,44,ok,,40,20,20,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,1.0000,20,20,0,0
