@@ -1,7 +1,8 @@
-﻿"""All five XAI4TSC overlay styles for one GunPoint test series, to pick one.
+"""All five XAI4TSC overlay styles for one GunPoint test series, to pick one.
 
-    python framework_demo/visualization_types.py results/project1_time_vs_frequency framework_demo/visualization_types.png
+python framework_demo/visualization_types.py results/project1_time_vs_frequency framework_demo/visualization_types.png
 """
+
 import sys
 from pathlib import Path
 
@@ -17,15 +18,28 @@ i = 0
 x = np.load(res / "time/splits/test_data.npy")[i, 0]
 mag = np.abs(np.fft.rfft(x, norm="ortho"))
 rows = {
-    "IG, time model (time domain)": (x, pd.read_csv(res / "time/explanations/IG_time/explanation.csv").iloc[i, 2:].to_numpy(float)),
-    "IG â†’ FFT, time model": (mag, pd.read_csv(res / "time/explanations/IG_fft/explanation.csv").iloc[i, 2:].to_numpy(float)),
-    "IG, frequency model": (mag, pd.read_csv(res / "frequency/explanations/IG_spec/explanation.csv").iloc[i, 2:].to_numpy(float)),
+    "IG, time model (time domain)": (
+        x,
+        pd.read_csv(res / "time/explanations/IG_time/explanation.csv").iloc[i, 2:].to_numpy(float),
+    ),
+    "IG â†’ FFT, time model": (
+        mag,
+        pd.read_csv(res / "time/explanations/IG_fft/explanation.csv").iloc[i, 2:].to_numpy(float),
+    ),
+    "IG, frequency model": (
+        mag,
+        pd.read_csv(res / "frequency/explanations/IG_spec/explanation.csv").iloc[i, 2:].to_numpy(float),
+    ),
 }
 types = ["points", "background", "intensity", "graph", "bar"]
 fig, axes = plt.subplots(len(types), len(rows), figsize=(15, 13))
 for c, (name, (sig, rel)) in enumerate(rows.items()):
     r_ = rel / np.abs(rel).max()
-    cmap = "bwr" if r_.min() < 0 else plt.matplotlib.colors.LinearSegmentedColormap.from_list("wr", ["#ffffff", "#ff0000"])
+    cmap = (
+        "bwr"
+        if r_.min() < 0
+        else plt.matplotlib.colors.LinearSegmentedColormap.from_list("wr", ["#ffffff", "#ff0000"])
+    )
     for r, t in enumerate(types):
         ax = axes[r, c]
         ax.plot(sig, color="black", lw=1.2, zorder=2)
