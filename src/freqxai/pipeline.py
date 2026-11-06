@@ -4,7 +4,7 @@ End-to-end pipeline for Project 1, built on the XAI4TSC package API.
 Stages (the XAI4TSC "Framework Workflow"), per dataset:
   Prepare   load the UCR series, split once, save the splits (time) and their
             rFFT version (frequency) - both models see exactly the same samples
-  Train     an FCN on each domain, scored on the test split
+  Train     the same architecture (FCN by default) on each domain, scored on the test split
   Explain   every explanation path of the config on BOTH models; a model is
             wrapped (interfaces.py) when a path reads the other input space
   Evaluate  per-bin relevance -> deletion test (two replacement operators),
@@ -28,8 +28,9 @@ import pandas as pd
 import torch
 import xai4tsc
 import yaml
-from xai4tsc import FCN, Domain, derive_seed, evaluate, generate_explanation, load_dataset
+from xai4tsc import Domain, derive_seed, evaluate, generate_explanation, load_dataset
 from xai4tsc.data import class_names
+from xai4tsc.models import MODELS  # the framework's model registry (fcn, resnet, lenet, ...)
 from xai4tsc.models.base import predict_probs
 from xai4tsc.utils.fourier_transforms import RFFTransform
 from xai4tsc.xai.explain import plot_exp
@@ -40,7 +41,6 @@ from .transforms import NORM, bin_relevance, check_roundtrip, to_frequency
 
 logger = logging.getLogger("freqxai")
 
-MODELS = {"FCN": FCN}
 SPACE = {"time": "time", "spectrum": "frequency"}  # path input -> data domain
 
 
@@ -71,11 +71,13 @@ def run(config: dict, config_path: Path) -> Path:
         yaml.safe_dump(config, fh, sort_keys=False, allow_unicode=True)
     xai4tsc.enable_logging(out)  # console + <out>/xai4tsc.log
     logging.getLogger("freqxai").setLevel(logging.INFO)
-    logging.getLogger("freqxai").addHandler(logging.FileHandler(out / "freqxai.log"))
+    handler = logging.FileHandler(out / "freqxai.log", mode="w", encoding="utf-8")
+    handler.setFormatter(logging.Formatter("%(asctime)s %(message)s", "%Y-%m-%d %H:%M:%S"))
+    logging.getLogger("freqxai").addHandler(handler)
     logger.info("xai4tsc %s, torch %s", xai4tsc.__version__, torch.__version__)
     _limit_dataloader_workers(config.get("dataloader_workers", 0))
 
-    model_rows, metric_rows, agreement_rows, comparison_rows = [], [], [], []
+    model_rows, metric_rows, agreement_rows, comparison_rows, per_sample_rows = [], [], [], [], []
     comparison = {}
     for ds_conf in config["datasets"]:
         name = ds_conf["name"]
@@ -84,22 +86,26 @@ def run(config: dict, config_path: Path) -> Path:
         metric_rows += rows["metrics"]
         agreement_rows += rows["agreement"]
         comparison_rows += rows["comparison"]
+        per_sample_rows += rows["agreement_per_sample"]
         comparison[name] = {"per_sample": rows["per_sample_agreement"]}
 
     pd.DataFrame(model_rows).to_csv(out / "models.csv", index=False)
     metrics = pd.DataFrame(metric_rows)
     metrics.to_csv(out / "metrics_per_sample.csv", index=False)
     summary = (
-        metrics.groupby(["dataset", "model_domain", "explainer"], sort=False)
+        metrics.drop(columns="test_index")
+        .groupby(["dataset", "model_domain", "explainer"], sort=False)
         .agg(["mean", "std"])
         .round(4)
     )
     summary.columns = [f"{a}_{b}" for a, b in summary.columns]
     summary.reset_index().to_csv(out / "metrics_summary.csv", index=False)
     pd.DataFrame(agreement_rows).to_csv(out / "agreement.csv", index=False)
+    pd.DataFrame(per_sample_rows).round(4).to_csv(out / "agreement_per_sample.csv", index=False)
     comparison_df = pd.DataFrame(comparison_rows).round(4)
     comparison_df.to_csv(out / "domain_vs_method.csv", index=False)
-    analysis.paired_tests(metrics, comparison).to_csv(out / "tests.csv", index=False)
+    sensitivity = {c["id"] for c in config["explain"]["paths"] if c.get("sensitivity")}
+    analysis.paired_tests(metrics, comparison, sensitivity).to_csv(out / "tests.csv", index=False)
     plots.summary_figures(out, metrics, comparison_df)
     logger.info("Done. Results in %s", out.resolve())
     return out
@@ -148,7 +154,7 @@ def _train(domain: str, data: dict, config: dict, out: Path, seed: int) -> tuple
     x_te, y_te = data["test"][domain]
     torch.manual_seed(derive_seed(seed, "model", domain))
     model_conf = config["model"]
-    model = MODELS[model_conf["name"]](
+    model = MODELS[model_conf["name"].lower()](
         in_channels=x_tr.shape[1],
         num_classes=len(data["encoder"].classes_),
         **model_conf.get("init_params", {}),
@@ -162,11 +168,36 @@ def _train(domain: str, data: dict, config: dict, out: Path, seed: int) -> tuple
     return model, results
 
 
+def _randomized_model(domain: str, data: dict, config: dict, seed: int) -> torch.nn.Module:
+    """
+    The same architecture with fresh random weights, never trained.
+
+    Model-randomisation sanity check (Adebayo et al. 2018): an explanation that
+    hardly changes when the trained weights are replaced by random ones describes
+    the input, not what the model has learned.
+    """
+    x_tr = data["train"][domain][0]
+    torch.manual_seed(derive_seed(seed, "randomized_model", domain))
+    model_conf = config["model"]
+    model = MODELS[model_conf["name"].lower()](
+        in_channels=x_tr.shape[1],
+        num_classes=len(data["encoder"].classes_),
+        **model_conf.get("init_params", {}),
+    )
+    return model.eval()
+
+
 def _explain(
     model: torch.nn.Module, domain: str, conf: dict, data: dict, config: dict,
-    exp_dir: Path, seed: int,
+    exp_dir: Path, seed: int, targets: np.ndarray | None = None,
 ) -> xai4tsc.Explanation:
-    """Run one XAI4TSC explainer on all test samples, in the path's input space."""
+    """
+    Run one XAI4TSC explainer on all test samples, in the path's input space.
+
+    By default each sample is explained for the model's predicted class. With
+    *targets* the given classes are explained instead (used to explain a
+    randomised model for the same classes as the trained one).
+    """
     space = SPACE[conf["input"]]
     model_in = as_input(model, domain, space, data["length"])
     x_te, y_te = data["test"][space]
@@ -175,8 +206,9 @@ def _explain(
         method=conf["method"],
         model=model_in,
         data=x_te,
-        labels=y_te,
-        params=conf.get("params", {}),
+        labels=y_te if targets is None else targets,
+        targets="predicted" if targets is None else "label",
+        params=_resolve_baselines(conf.get("params", {}), data["train"][space][0]),
         encoder=data["encoder"],
         indices=list(range(len(x_te))),
         device=config["device"],
@@ -186,6 +218,24 @@ def _explain(
     np.save(exp_dir / "exp_values.npy", exp.exp_values)
     np.save(exp_dir / "explained_targets.npy", exp.explained_targets)
     return exp
+
+
+def _resolve_baselines(params: dict, x_train: np.ndarray) -> dict:
+    """
+    Replace the config value "train_mean" of a baseline parameter by the mean
+    training input of the path's input space, recursively (a wrapper's base
+    explainer takes its own params). IG calls it ``baselines``, Occlusion
+    ``baseline``; both pass it on to Captum, which broadcasts a (1, C, L) tensor.
+    """
+    out = {}
+    for key, value in params.items():
+        if isinstance(value, dict):
+            out[key] = _resolve_baselines(value, x_train)
+        elif key in ("baselines", "baseline") and value == "train_mean":
+            out[key] = torch.tensor(x_train.mean(axis=0, keepdims=True), dtype=torch.float32)
+        else:
+            out[key] = value
+    return out
 
 
 def _export_explanation(
@@ -316,12 +366,14 @@ def run_dataset(name: str, config: dict, out: Path) -> dict:
     relevances: dict[str, np.ndarray] = {}
     deletion: dict[str, tuple] = {}
     explanation_store = {}
+    correct = {}
     for domain in ("time", "frequency"):
         dom_out = out / domain
         prefix = domain[:4]
         logger.info("[Train] %s: %s model (%s)", name, domain, _person(config, name, domain))
         model, results = _train(domain, data, config, dom_out, seed)
         preds = predict_probs(model, data["test"][domain][0]).argmax(axis=1)
+        correct[domain] = preds == y_te
         rows["models"].append(
             {
                 "dataset": name,
@@ -334,6 +386,7 @@ def run_dataset(name: str, config: dict, out: Path) -> dict:
         )
         logger.info("%s/%s: test accuracy %s", name, domain, results["accuracy"])
         predict = analysis.make_spectrum_predictor(model, domain, length)
+        randomized = _randomized_model(domain, data, config, seed)
 
         # References per replacement operator: random deletion order (the two
         # models differ in confidence, so AUCs are taken relative to it) and
@@ -356,7 +409,7 @@ def run_dataset(name: str, config: dict, out: Path) -> dict:
             energy_rows[f"dAUC_{op}"] = e_auc - auc_random[op]
         for i in range(len(preds)):
             rows["metrics"].append({"dataset": name, "model_domain": domain, "explainer": "Energy |X|²",
-                                    **{k: float(v[i]) for k, v in energy_rows.items()}})
+                                    "test_index": i, **{k: float(v[i]) for k, v in energy_rows.items()}})
 
         for conf in config["explain"]["paths"]:
             logger.info("[Explain] %s/%s model: %s (%s, %s input)", name, domain, conf["id"],
@@ -392,6 +445,13 @@ def run_dataset(name: str, config: dict, out: Path) -> dict:
                 exp2 = _explain(model, domain, conf2, data, config, exp_dir / "retest", seed)
                 rel2 = bin_relevance(exp2.exp_values, stacked_reim=(conf["input"] == "spectrum"))
                 per_sample["retest_rho"] = analysis.spearman_per_sample(rel, rel2)
+            if config["explain"].get("model_randomization") and conf["id"] != "Random":
+                # same path, same classes, but a model with random weights
+                exp_r = _explain(randomized, domain, conf, data, config, exp_dir / "randomized", seed,
+                                 targets=targets)
+                rel_r = bin_relevance(exp_r.exp_values, stacked_reim=(conf["input"] == "spectrum"))
+                per_sample["randomization_rho"] = analysis.spearman_per_sample(rel, rel_r)
+                per_sample["randomized_energy_rho"] = analysis.spearman_per_sample(rel_r, energy)
             per_sample["energy_rho"] = analysis.spearman_per_sample(rel, energy)
             per_sample["low_freq_share"] = analysis.low_frequency_share(rel, eval_conf.get("low_bins", 5))
             per_sample["spectral_centroid"] = analysis.spectral_centroid(rel)
@@ -418,15 +478,36 @@ def run_dataset(name: str, config: dict, out: Path) -> dict:
             for i in range(len(rel)):
                 rows["metrics"].append(
                     {"dataset": name, "model_domain": domain, "explainer": conf["id"],
-                     **{k: float(v[i]) for k, v in per_sample.items()}}
+                     "test_index": i, **{k: float(v[i]) for k, v in per_sample.items()}}
                 )
+
+    # Series that both models classify correctly: the two models are not equally
+    # accurate, so every comparison is also reported on this subset (aggregate_seeds.py)
+    both_correct = correct["time"] & correct["frequency"]
+    for m in rows["metrics"]:
+        m["both_correct"] = bool(both_correct[m["test_index"]])
 
     # [Compare] the frequency explanations of both models on this dataset - one
     # of the arrows x / y of the group-work diagram.
     logger.info("[Compare] %s: time-domain vs. frequency-input model", name)
-    paths = [c["id"] for c in config["explain"]["paths"]
-             if f"time:{c['id']}" in relevances and c["id"] != "Random"]
+    compared = [c for c in config["explain"]["paths"]
+                if f"time:{c['id']}" in relevances and c["id"] != "Random"]
+    # sensitivity variants (e.g. another baseline) are compared across domains, but
+    # kept out of the method-effect pool so that pool stays the diagram's methods
+    paths = [c["id"] for c in compared if not c.get("sensitivity")]
     comp_rows, dom_agree, meth_agree = analysis.domain_vs_method(relevances, paths, seed)
+    rows["agreement_per_sample"] = []
+    for c in compared:
+        r = analysis.spearman_per_sample(relevances[f"time:{c['id']}"], relevances[f"freq:{c['id']}"])
+        if c.get("sensitivity"):
+            lo, hi = analysis.bootstrap_ci(r, seed)
+            comp_rows.append({"kind": "same path, different training domain", "a": f"time:{c['id']}",
+                              "b": f"freq:{c['id']}", "mean_spearman": float(np.nanmean(r)),
+                              "ci_low": lo, "ci_high": hi})
+        rows["agreement_per_sample"] += [
+            {"dataset": name, "test_index": i, "path": c["id"], "rho_time_vs_freq": float(r[i]),
+             "both_correct": bool(both_correct[i])} for i in range(len(r))
+        ]
     retest_rows = [m for m in rows["metrics"] if "retest_rho" in m]
     for key in sorted({(m["model_domain"], m["explainer"]) for m in retest_rows}):
         vals = np.array([m["retest_rho"] for m in retest_rows if (m["model_domain"], m["explainer"]) == key])

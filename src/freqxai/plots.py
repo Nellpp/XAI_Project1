@@ -30,6 +30,10 @@ PATH_COLORS = {
     "Random": "#9a9893",
     "Energy": "#0b0b0b",
     "RandomOrder": "#9a9893",
+    # baseline sensitivity: same method, mean training input as reference
+    "IG_fft_mean": "#a59ae8",
+    "IG_spec_mean": "#f0a3a2",
+    "Occlusion_spec_mean": "#66b566",
 }
 # Wording of the research-question diagram in the Project 1 slides
 PATH_NAMES = {
@@ -41,6 +45,9 @@ PATH_NAMES = {
     "Random": "random baseline",
     "Energy": "energy order |X|²",
     "RandomOrder": "random order",
+    "IG_fft_mean": "transformed (IG → FFT), mean baseline",
+    "IG_spec_mean": "frequency input (IG), mean baseline",
+    "Occlusion_spec_mean": "frequency input (Occlusion), mean baseline",
 }
 # Two-line tick labels for crowded bar charts
 SHORT_NAMES = {
@@ -50,6 +57,9 @@ SHORT_NAMES = {
     "Occlusion_spec": "freq. input\nOcclusion",
     "Random": "random\nbaseline",
     "Energy": "energy\norder |X|²",
+    "IG_fft_mean": "IG → FFT\nmean base.",
+    "IG_spec_mean": "freq. IG\nmean base.",
+    "Occlusion_spec_mean": "freq. Occl.\nmean base.",
 }
 # Cells that exist in the slide diagram; the others are the controls
 NATIVE = {"time": {"IG_time", "IG_fft", "FreqRISE"}, "freq": {"IG_spec", "Occlusion_spec"}}
@@ -279,8 +289,8 @@ def _domain_vs_method_axes(comp_rows: list[dict], name: str, path: Path) -> None
                 ms=6, color=MODEL_COLORS[m], alpha=0.8)
     ax.axhline(0, color=MUTED, linewidth=0.8)
     ax.set_xticks([*range(len(dom)), x0 + 0.45],
-                  [PATH_NAMES[r["a"].split(":")[1]].replace(" (", "\n(") for r in dom]
-                  + ["same model,\nother path\n(blue: time, orange: freq.)"], fontsize=8)
+                  [SHORT_NAMES[r["a"].split(":")[1]] for r in dom]
+                  + ["same model,\nother path\n(blue: time, orange: freq.)"], fontsize=7.5)
     ax.set_ylabel("Mean Spearman ρ between explanations")
     ax.set_ylim(-0.4, 1.0)
     ax.set_title(f"{name}: same path on both models (left) vs. same model, other path (right)",
@@ -344,18 +354,24 @@ def seed_figures(out: Path, metrics: pd.DataFrame, comparison: pd.DataFrame) -> 
     """Figures over several seeds: bar = mean of the per-seed means, dots = the seeds."""
     out.mkdir(exist_ok=True)
     datasets = list(metrics["dataset"].unique())
-    order = ["IG_fft", "FreqRISE", "IG_spec", "Occlusion_spec", "Random", "Energy |X|²"]
-    for key, title in SEED_TITLES.items():
+    main_order = ["IG_fft", "FreqRISE", "IG_spec", "Occlusion_spec", "Random", "Energy |X|²"]
+    # zero vs. mean-training-input baseline, side by side per method
+    baseline_order = ["IG_fft", "IG_fft_mean", "IG_spec", "IG_spec_mean", "Occlusion_spec", "Occlusion_spec_mean"]
+    figures = [(key, title, main_order, f"seeds_{key}.png") for key, title in SEED_TITLES.items()]
+    if "IG_spec_mean" in set(metrics.explainer):
+        figures += [(key, SEED_TITLES[key], baseline_order, f"seeds_baseline_{key}.png")
+                    for key in ("energy_rho", "low_freq_share", "dAUC_zero", "dAUC_train_mean")]
+    for key, title, order, filename in figures:
         col = f"{key}_mean"
         if col not in metrics:
             continue
         fig, axes = plt.subplots(1, len(datasets), figsize=(4.5 * len(datasets), 2.9), squeeze=False)
-        for ax, ds in zip(axes[0], datasets):
+        for ax, ds in zip(axes[0], datasets, strict=True):
             df = metrics[(metrics.dataset == ds) & metrics[col].notna()]
             present = [p for p in order if p in set(df.explainer)]
             for j, model in enumerate(("time", "frequency")):
                 xs = np.arange(len(present)) + (j - 0.5) * 0.38
-                for x, p in zip(xs, present):
+                for x, p in zip(xs, present, strict=True):
                     v = df[(df.model_domain == model) & (df.explainer == p)][col]
                     ax.bar(x, v.mean(), 0.36, color=MODEL_COLORS[model[:4]],
                            label=MODEL_NAMES[model[:4]] if p == present[0] else None)
@@ -371,13 +387,13 @@ def seed_figures(out: Path, metrics: pd.DataFrame, comparison: pd.DataFrame) -> 
         fig.tight_layout(rect=(0, 0.09, 1, 1))
         fig.legend(handles + [plt.Line2D([], [], marker="o", ls="", color=INK, ms=3.5)],
                    labels + ["one seed (split + training)"], loc="lower center", ncol=3, fontsize=8)
-        fig.savefig(out / f"seeds_{key}.png")
+        fig.savefig(out / filename)
         plt.close(fig)
 
     # domain vs. method with the test-retest ceiling, every seed as one dot
     fig, axes = plt.subplots(1, len(datasets), figsize=(5.6 * len(datasets), 3.6), squeeze=False, sharey=True)
     paths = ["IG_fft", "FreqRISE", "IG_spec", "Occlusion_spec"]
-    for ax, ds in zip(axes[0], datasets):
+    for ax, ds in zip(axes[0], datasets, strict=True):
         c = comparison[comparison.dataset == ds]
         meth = c[c.kind == "same model, different path"].groupby("run")["mean_spearman"].mean()
         ax.axhspan(meth.min(), meth.max(), color=GRID, zorder=0)
@@ -425,12 +441,11 @@ def redraw_research_question(run_dir: Path, paths: tuple[str, ...] = (
         y_te = np.array([classes.index(str(lab)) for lab in labels])
         spectrum = np.fft.rfft(x_te, norm="ortho")
 
-        def rel(model: str, pid: str) -> np.ndarray:
-            folder = "time" if model == "time" else "frequency"
-            df = pd.read_csv(ds_dir / folder / "explanations" / pid / "explanation.csv")
-            return df.iloc[:, 2:].to_numpy(float)
-
-        rels = {(m, p): rel(m, p) for m in ("time", "freq") for p in ("IG_time", *paths)}
+        rels = {
+            (m, p): pd.read_csv(ds_dir / ("time" if m == "time" else "frequency") / "explanations" / p
+                                / "explanation.csv").iloc[:, 2:].to_numpy(float)
+            for m in ("time", "freq") for p in ("IG_time", *paths)
+        }
         for c in range(len(classes)):
             i = int(np.flatnonzero(y_te == c)[0])
             research_question_figure(

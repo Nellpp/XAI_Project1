@@ -100,6 +100,34 @@ explain:
       input: "spectrum"
       method: "occlusion"
       params: {window_shape: [2, 3], strides: 1, baseline: 0}
+    # Baseline sensitivity. IG and Occlusion compare the input with a reference
+    # (0 above). On a spectrum, "input minus 0" is the spectrum itself, which can
+    # make an explanation follow the signal energy whatever the model does. The
+    # same methods with the mean training input as reference test whether the
+    # energy coupling comes from the zero baseline. "train_mean" is resolved per
+    # input space (mean series for time input, mean [Re, Im] spectrum for spectrum
+    # input). `sensitivity: true` keeps these variants out of the method-effect
+    # pool and gives them their own Holm family.
+    - id: "IG_fft_mean"
+      output: "transformed, mean baseline"
+      input: "time"
+      method: "frequency"
+      sensitivity: true
+      params:
+        base: {method: "integrated_gradients", n_steps: 64, baselines: "train_mean"}
+        transform: {name: "rfft", params: {}}
+    - id: "IG_spec_mean"
+      output: "frequency input (IG), mean baseline"
+      input: "spectrum"
+      method: "integrated_gradients"
+      sensitivity: true
+      params: {n_steps: 64, baselines: "train_mean"}
+    - id: "Occlusion_spec_mean"
+      output: "frequency input (Occlusion), mean baseline"
+      input: "spectrum"
+      method: "occlusion"
+      sensitivity: true
+      params: {window_shape: [2, 3], strides: 1, baseline: "train_mean"}
     - id: "Random"          # uniform random relevance - sanity floor for all metrics
       output: "random baseline"
       input: "time"
@@ -112,6 +140,11 @@ explain:
   # agree with itself.
   retest:
     FreqRISE: {seed: 12345}
+  # Model-randomisation sanity check (Adebayo et al. 2018): every path is run once
+  # more on an untrained copy of the model (random weights), explaining the same
+  # classes. If an explanation barely changes, it describes the input rather than
+  # what the model learned -> column randomization_rho (1 = unchanged).
+  model_randomization: true
 
 evaluate:
   # Attribution-only XAI4TSC/Quantus metrics, scored on the harmonised per-bin
