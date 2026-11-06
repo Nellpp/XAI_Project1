@@ -81,6 +81,8 @@ def agreement_matrix(
 def bootstrap_ci(values: np.ndarray, seed: int, n_boot: int = 2000) -> tuple[float, float]:
     """95 % percentile bootstrap interval of the mean (NaNs dropped)."""
     v = values[~np.isnan(values)]
+    if len(v) == 0:
+        return float("nan"), float("nan")
     rng = np.random.default_rng(seed)
     means = rng.choice(v, size=(n_boot, len(v)), replace=True).mean(axis=1)
     return float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5))
@@ -214,53 +216,68 @@ def _holm(p: np.ndarray) -> np.ndarray:
     return adj
 
 
-def paired_tests(metrics: pd.DataFrame, comparison: dict[str, dict]) -> pd.DataFrame:
+def paired_tests(
+    metrics: pd.DataFrame, comparison: dict[str, dict], sensitivity: set[str] = frozenset()
+) -> pd.DataFrame:
     """
-    Paired Wilcoxon signed-rank tests over the test series, Holm-corrected per dataset.
+    Paired Wilcoxon signed-rank tests over the test series, Holm-corrected per
+    dataset and family.
 
     Reported per test: both means, the median of (a - b), the rank-biserial
     effect size r (sign = direction: r < 0 means a < b) and raw / Holm p-values.
+    Pairs with a missing value (e.g. a flat explanation has no Spearman rho) are
+    dropped from that test; ``n`` is the number of pairs actually used.
 
     * energy coupling / low-frequency share: same path, time vs. frequency model
     * faithfulness: explanation vs. deleting by input energy, per model, path
       and replacement operator (lower = more faithful)
     * domain vs. method: per series, agreement across training domains (same
       path) vs. agreement across paths (same model)
+
+    Paths in *sensitivity* (variants such as another baseline) form their own
+    Holm family, so adding them does not change the correction of the main tests.
     """
     import pandas as pd
 
     def col(df: pd.DataFrame, domain: str, explainer: str, c: str) -> np.ndarray:
         sel = df[(df.model_domain == domain) & (df.explainer == explainer)]
+        if "test_index" in sel:  # pair the two sides by test series, not by row order
+            sel = sel.sort_values("test_index")
         return sel[c].to_numpy(dtype=float)
 
-    def row(ds: str, test: str, a: str, b: str, x: np.ndarray, y: np.ndarray) -> dict:
+    def row(ds: str, test: str, a: str, b: str, x: np.ndarray, y: np.ndarray, family: str) -> dict:
+        keep = ~(np.isnan(x) | np.isnan(y))
+        x, y = x[keep], y[keep]
         diff = x - y
         p = wilcoxon(x, y).pvalue if np.any(diff != 0) else 1.0
-        return {"dataset": ds, "test": test, "a": a, "b": b, "n": len(x),
-                "mean_a": np.nanmean(x), "mean_b": np.nanmean(y),
-                "median_diff": np.nanmedian(diff), "effect_r": _rank_biserial(diff), "p": p}
+        return {"dataset": ds, "family": family, "test": test, "a": a, "b": b, "n": len(x),
+                "mean_a": np.mean(x), "mean_b": np.mean(y),
+                "median_diff": np.median(diff), "effect_r": _rank_biserial(diff), "p": p}
 
     out = []
     for ds, df in metrics.groupby("dataset", sort=False):
         rows = []
         paths = [p for p in df.explainer.unique() if p not in ("Energy |X|²", "Random", "IG_time")]
+        fam = {p: "sensitivity" if p in sensitivity else "main" for p in paths}
         for p in paths:
             for c, label in (("energy_rho", "energy coupling (ρ with |X|²)"),
                              ("low_freq_share", "low-frequency share")):
                 rows.append(row(ds, label, f"time:{p}", f"freq:{p}",
-                                col(df, "time", p, c), col(df, "frequency", p, c)))
+                                col(df, "time", p, c), col(df, "frequency", p, c), fam[p]))
         for dom in ("time", "frequency"):
             for op in [c[len("dAUC_"):] for c in df.columns if c.startswith("dAUC_")]:
                 energy = col(df, dom, "Energy |X|²", f"dAUC_{op}")
                 for p in paths:
                     rows.append(row(ds, f"faithfulness vs. energy order ({op})",
                                     f"{dom[:4]}:{p}", f"{dom[:4]}:Energy",
-                                    col(df, dom, p, f"dAUC_{op}"), energy))
+                                    col(df, dom, p, f"dAUC_{op}"), energy, fam[p]))
         dom_agree, meth_agree = comparison[ds]["per_sample"]
         rows.append(row(ds, "agreement: domain vs. method", "same path, other domain",
-                        "same model, other path", dom_agree, meth_agree))
+                        "same model, other path", dom_agree, meth_agree, "main"))
         table = pd.DataFrame(rows)
-        table["p_holm"] = _holm(table["p"].to_numpy())
+        table["p_holm"] = np.nan
+        for _, idx in table.groupby("family").groups.items():
+            table.loc[idx, "p_holm"] = _holm(table.loc[idx, "p"].to_numpy())
         table["significant_holm_5pct"] = table["p_holm"] < 0.05
         out.append(table)
     return pd.concat(out).round(4)
