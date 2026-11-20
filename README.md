@@ -8,11 +8,15 @@ Built on the [XAI4TSC](https://github.com/TimeXAIgroup/XAI4TSC) package API
 `4495671`.
 
 **Short answer (FCN: 5 seeds, ResNet: 3 seeds, 2 datasets, 40 test series each):**
-yes, for the explanation paths that start in the time domain, but the choice of the
-explanation *method* changes the explanation at least as much as the training domain.
-The spectrum-based methods largely describe the input spectrum rather than the model:
-they change little when the trained weights are replaced by random ones. The details
-and the robustness of each claim are in [Results](#results).
+yes. The explanations of a time and a frequency model differ more than those of two
+models of the same domain with another initialisation (all four paths with the FCN;
+with the ResNet on ECG200; on GunPoint only FreqRISE in every seed). The effect is large for the
+paths that start in the time domain and small for the spectrum-based methods, which
+largely describe the input spectrum rather than the model: they change little when
+the trained weights are replaced by random ones. Changing the explanation *method*
+changes the explanation about as much as changing the domain (clearly so only for the
+ResNet). The details and how consistent each claim is across seeds are in
+[Results](#results).
 
 ## Design
 
@@ -108,9 +112,14 @@ The log marks every stage (`[Prepare]`, `[Train]`, `[Explain]`, `[Evaluate]`, `[
 
 Paired Wilcoxon tests over the 40 test series, Holm-corrected per dataset (main paths
 and baseline variants as separate families), with direction and rank-biserial effect
-size *r* (`tests.csv`). A finding is called **robust** below only if it is
-Holm-significant in the same direction in every seed
-(`results/seeds_summary*/tests_across_seeds.csv`).
+size *r* (`tests.csv`). These tests treat the 40 test series as the sample, so they
+say whether an effect holds for *that* pair of trained models. The models themselves
+are the unit we want to generalise over, and with 5 (FCN) or 3 (ResNet) seeds that is
+descriptive only: even 5 of 5 seeds in the same direction corresponds to a sign test
+with p = 0.0625, and the seeds draw their splits from the same 200 series. A finding is
+called **robust** below only if it is Holm-significant in the same direction in every
+seed (`results/seeds_summary*/tests_across_seeds.csv`); this is a consistency
+criterion, not a test across seeds.
 
 ## Results
 
@@ -142,8 +151,36 @@ same path, compared with two references:
 * The paths that **start in time** (IG → FFT, FreqRISE) change much more between the
   two models than the paths that start on the spectrum. This holds for both
   architectures.
-* FreqRISE is noisy, but its cross-model ρ stays below its own test-retest value
-  everywhere, so its domain difference is not just estimator noise.
+* **Is this more than training noise?** (`model_variance.py`, added after an internal
+  review) For every seed we trained a second model per domain on the same split with
+  another initialisation and explained it with the same paths (FreqRISE with the same
+  masks). Per test series, the same-domain value is the mean of the time pair and the
+  frequency pair. Mean ρ over seeds, cross-domain vs. same domain / other
+  initialisation:
+
+  | | FCN GunPoint | FCN ECG200 | ResNet GunPoint | ResNet ECG200 |
+  |---|---|---|---|---|
+  | IG → FFT | 0.36 vs. 0.70 (5/5) | 0.10 vs. 0.57 (5/5) | 0.50 vs. 0.64 (2/3) | 0.36 vs. 0.71 (3/3) |
+  | FreqRISE | 0.17 vs. 0.93 (5/5) | 0.33 vs. 0.75 (5/5) | 0.25 vs. 0.87 (3/3) | 0.35 vs. 0.70 (3/3) |
+  | IG spectrum | 0.67 vs. 0.87 (5/5) | 0.78 vs. 0.87 (5/5) | 0.83 vs. 0.84 (1/3) | 0.84 vs. 0.88 (3/3) |
+  | Occlusion spectrum | 0.68 vs. 0.84 (5/5) | 0.68 vs. 0.81 (5/5) | 0.70 vs. 0.76 (1/3) | 0.72 vs. 0.81 (3/3) |
+
+  In brackets: seeds in which the cross-domain ρ is Holm-significantly lower
+  (`seeds_summary*/model_variance_across_seeds.csv`). Two models of the same domain
+  agree clearly more than a time and a frequency model, so the domain effect is not
+  just training noise. The exception is the ResNet on GunPoint: there only FreqRISE
+  shows the effect in every seed; for IG → FFT (2/3) and the spectrum methods (1/3)
+  the gap is small and not consistent, and in seed 2026 IG on the spectrum even
+  agrees significantly more across domains.
+  Up to 22.5 % of the series (0 % in several runs; most in ResNet seed 2026, ECG200)
+  are explained for another class by the second model than by the first; this lowers the
+  same-domain ρ, so the comparison is, if anything, conservative.
+* **FreqRISE noise.** FreqRISE is a random-mask estimator: with *other* masks it
+  agrees with itself at only 0.39 – 0.87 (retest row above). All model comparisons
+  in this README use the *same* masks for both models (fixed default seed of
+  XAI4TSC), so the fair reference for its cross-domain ρ is the same-domain value
+  with the same masks: 0.70 – 0.93 (mean over seeds; single seeds 0.50 – 0.97).
+* No pair was dropped: every explanation in this table has a defined Spearman ρ.
 * **Method before domain:** averaged over all paths, changing the method changes the
   explanation at least as much as changing the training domain. Robust for ResNet on
   both datasets (3/3 seeds); significant in 4/5 seeds for FCN on ECG200 and in only
@@ -172,16 +209,27 @@ same path, compared with two references:
   supported: even the deviation from the mean spectrum is largest where the energy is.
 * **Domain effect in where the relevance sits:** with the FCN, IG → FFT puts much more
   relevance on bins 0–5 for the frequency model (GunPoint 0.35 vs. 0.08, ECG200 0.32
-  vs. 0.14; 5/5 seeds, *r* ≈ −1). **This does not replicate with the ResNet** (no
-  consistent direction), so it is a property of the FCN, not a general result.
+  vs. 0.14; 5/5 seeds, *r* ≈ −1; the same with the cut at bin 3 or bin 8, `framework_demo/low_freq_cutoff.csv`). **This does
+  not replicate with the ResNet** (no consistent direction), so it is a property of
+  the FCN, not a general result.
+* **Limits of these two checks:** the randomisation is the full (not cascading)
+  variant of Adebayo et al. Our data are z-normalised, so the mean training spectrum
+  is small in many bins and the mean baseline is not far from zero there; a baseline
+  further away (e.g. the spectrum of a series of the other class) was not tested.
 
 ### 3. Faithfulness (`seeds_dAUC_zero.png`, `seeds_dAUC_train_mean.png`)
 
 Deleting bins in the order of the signal energy is a strong, model-free reference
 (FCN Δ-AUC with fill 0: −0.09 / −0.12 on GunPoint, −0.21 / −0.16 on ECG200 for time /
-frequency model).
+frequency model). Being only as good as this reference does not make an explanation
+unfaithful; it means it adds nothing a look at the input spectrum would not give.
 
-* **FreqRISE** is the only path that clearly beats the energy order. Robust on the FCN
+**The result depends on the replacement value.** FreqRISE scores frequencies by
+masking them to zero, and the zero-fill test deletes the same way, so the zero-fill
+numbers favour FreqRISE and also use inputs the model never saw. With the
+training-mean replacement most of the advantages below disappear (last point).
+
+* **FreqRISE** is the only path that beats the energy order under fill 0. Robust on the FCN
   frequency models (GunPoint −0.27, ECG200 −0.27, 5/5 seeds each) and on the ResNet
   GunPoint frequency model (3/3). On the FCN time models it is better on average only
   on ECG200 (−0.39 vs. −0.21, significant in 2/5 seeds); on GunPoint it is as good as
@@ -218,6 +266,13 @@ concentrated where the energy is, not a better one.
   gives the same probabilities as the original in the other input space (max.
   difference 1.1·10⁻⁶); every path explains the predicted class; bin relevances,
   energy ρ and deletion AUCs are reproduced (max. difference < 10⁻⁸).
+* **Integrated Gradients** (`framework_demo/ig_completeness.py`, seed 2026, IG on
+  the spectrum, all four models): IG
+  explains the logit of the explained class. With 64 steps the completeness error
+  (sum of attributions vs. f(x) − f(baseline)) is below 0.5 % of the output difference
+  (median), and 256 steps give the same ranking (ρ ≥ 0.998). The imaginary parts of
+  bin 0 and of the Nyquist bin carry no information (they are always 0 for a real
+  series), so they always get zero relevance.
 * **Fairer deletion reference:** with train-mean replacement, deleting bins in order of
   their deviation from the mean spectrum \|X − X̄\|² instead of \|X\|² lowers the
   reference AUC on ECG200 by 0.01 on average (at most 0.03) and leaves GunPoint
@@ -234,6 +289,29 @@ concentrated where the energy is, not a better one.
   (0.48) although the model does react to the masks; the cause is open (possibly the
   coarse 16-cell mask grid).
 
+### How the analysis grew (planned vs. added after seeing results)
+
+Several analyses were added after the first results, to test our own explanations
+of them. They are therefore checks, not confirmations planned in advance. Every
+analysis that was run is either reported or listed below as computed but not
+discussed, including the results that went against us. The commit history shows the
+order (several of the November additions are in one commit, `71c5a92`).
+
+| Step | Planned or added | Outcome |
+|---|---|---|
+| First version (26.10., commit `883e5c8`): one seed, a different explainer for each model, spectral centroid as the main measure; answer "yes, strongly" | first design | **replaced**: with different explainers per model, method and domain cannot be separated, so that answer was not supported |
+| All paths on both models, deletion test, energy reference, FCN, 3 seeds (30.10., `36981ed`) | controlled design | basis of sections 1–3 |
+| Mean baseline for IG / Occlusion | added: our hypothesis was that the zero baseline causes the energy coupling | **hypothesis refuted** (section 2) |
+| Model randomisation (Adebayo et al.) | added | spectrum methods fail, FreqRISE passes (section 2) |
+| Both-correct subset | added: accuracy differences as a possible confound | little change (section 1) |
+| Seeds 2029–2030, ResNet with 3 seeds | added: robustness | one FCN finding does **not** replicate (section 2) |
+| FreqRISE mask budget and mask sensitivity | added: FreqRISE was noisy | more masks barely help (section 5) |
+| Deviation-from-mean deletion reference, IG completeness, low-frequency cut-off | added after an internal review | no conclusion changes (sections 2, 5) |
+| Second model per domain with another initialisation | added after an internal review: is the domain effect larger than training noise? | section 1 |
+
+Measures that are computed but not discussed (spectral centroid, top-k Jaccard) are in
+the CSVs (`metrics_summary.csv`, `agreement.csv`).
+
 ### Limitations
 
 * Two small binary datasets, 40 test series per seed; FCN with 5 and ResNet with 3
@@ -243,6 +321,16 @@ concentrated where the energy is, not a better one.
 * FreqRISE is noisy on GunPoint (retest ≈ 0.5), which limits how precisely its domain
   difference can be measured there.
 * Frequency in cycles per series: neither dataset documents a sampling rate.
+* The frequency model reads real and imaginary parts as two channels. A model on
+  magnitude and phase would be a different model and may learn a different strategy;
+  the lossless wrappers only show that each model is the same *function* in both
+  input spaces, not that the two models use the same evidence.
+* The deletion test only deletes most-relevant-first; insertion or least-relevant-first
+  curves and replacement values closer to the data (e.g. spectra of other training
+  series) were not tested.
+* `IG_time` (the time-domain explanation in the slide diagram) is exported and
+  plotted but not compared, because the research question is about frequency
+  explanations.
 
 ## Reproduce
 
@@ -258,6 +346,8 @@ python run_project.py --conf configs/project1.yaml     # seed 2026
 python run_project.py --conf configs/project1.yaml --seed 2027   # ... up to 2030
 python aggregate_seeds.py results/project1_time_vs_frequency results/project1_time_vs_frequency_seed2027 results/project1_time_vs_frequency_seed2028 results/project1_time_vs_frequency_seed2029 results/project1_time_vs_frequency_seed2030 --out results/seeds_summary
 python run_project.py --conf configs/project1_resnet.yaml        # ResNet, also --seed 2027 / 2028
+python model_variance.py results/project1_time_vs_frequency      # + the other runs; ~20 min per FCN run
+python model_variance.py <all FCN runs> --summary results/seeds_summary
 ```
 
 All random numbers derive from `seed` in the config. One FCN run takes about 25
