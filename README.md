@@ -162,7 +162,7 @@ same path, compared with two references:
   |---|---|---|---|---|
   | IG → FFT | 0.36 vs. 0.70 (5/5) | 0.10 vs. 0.57 (5/5) | 0.50 vs. 0.64 (2/3) | 0.36 vs. 0.71 (3/3) |
   | FreqRISE | 0.17 vs. 0.93 (5/5) | 0.33 vs. 0.75 (5/5) | 0.25 vs. 0.87 (3/3) | 0.35 vs. 0.70 (3/3) |
-  | IG spectrum | 0.67 vs. 0.87 (5/5) | 0.78 vs. 0.87 (5/5) | 0.83 vs. 0.84 (1/3) | 0.84 vs. 0.88 (3/3) |
+  | IG spectrum | 0.67 vs. 0.86 (5/5) | 0.78 vs. 0.87 (5/5) | 0.83 vs. 0.84 (1/3) | 0.84 vs. 0.88 (3/3) |
   | Occlusion spectrum | 0.68 vs. 0.84 (5/5) | 0.68 vs. 0.81 (5/5) | 0.70 vs. 0.76 (1/3) | 0.72 vs. 0.81 (3/3) |
 
   In brackets: seeds in which the cross-domain ρ is Holm-significantly lower
@@ -232,8 +232,9 @@ training-mean replacement most of the advantages below disappear (last point).
 * **FreqRISE** is the only path that beats the energy order under fill 0. Robust on the FCN
   frequency models (GunPoint −0.27, ECG200 −0.27, 5/5 seeds each) and on the ResNet
   GunPoint frequency model (3/3). On the FCN time models it is better on average only
-  on ECG200 (−0.39 vs. −0.21, significant in 2/5 seeds); on GunPoint it is as good as
-  the energy order (−0.09 vs. −0.09).
+  on ECG200 (−0.39 vs. −0.21, significant in 2/5 seeds); on GunPoint its mean is the
+  same as that of the energy order (−0.09 vs. −0.09), although the paired test
+  (based on ranks) finds it better in 2/5 seeds.
 * **Spectrum methods (IG, Occlusion)** are about as faithful as the energy order, which
   fits section 2. The one robust exception is Occlusion on the GunPoint FCN frequency
   model (5/5, small gap).
