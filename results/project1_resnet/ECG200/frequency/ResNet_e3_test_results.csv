@@ -1,0 +1,2 @@
+samples,pos,neg,accuracy,sensitivity,specificity,auc,f1,mcc,ppv,npv,tp,tn,fp,fn
+40,26,14,0.8500,1.0000,0.5714,0.9423,0.8966,0.6814,0.8125,1.0000,26,8,6,0

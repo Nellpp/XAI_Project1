@@ -1,0 +1,953 @@
+2026-11-06 12:19:31,836, INFO: Now also logging to file: results\project1_resnet\xai4tsc.log
+2026-11-06 12:19:31,839, INFO: Loading UCR/UEA dataset 'GunPoint' via sktime…
+2026-11-06 12:19:31,880, INFO: Loaded UCR dataset 'GunPoint' — 200 samples
+2026-11-06 12:19:31,883, INFO: Label classes (index -> name): {0: '1', 1: '2'}
+2026-11-06 12:19:31,888, INFO: Training data shape: (120, 1, 150)
+2026-11-06 12:19:31,889, INFO: Test data shape: (40, 1, 150)
+2026-11-06 12:19:31,889, INFO: Validation data shape: (40, 1, 150)
+2026-11-06 12:19:31,904, INFO: Splits saved to results\project1_resnet\GunPoint\time\splits
+2026-11-06 12:19:35,843, INFO: Epoch  1/150  loss: 0.6882  acc: 0.6500  val_loss: 0.6941
+2026-11-06 12:19:35,845, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\GunPoint\time\ResNet_epoch_1.pt
+2026-11-06 12:19:36,499, INFO: Epoch  2/150  loss: 0.5063  acc: 0.7667  val_loss: 0.6649
+2026-11-06 12:19:36,502, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\GunPoint\time\ResNet_epoch_2.pt
+2026-11-06 12:19:37,386, INFO: Epoch  3/150  loss: 0.3731  acc: 0.8417  val_loss: 0.6173
+2026-11-06 12:19:37,388, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\GunPoint\time\ResNet_epoch_3.pt
+2026-11-06 12:19:38,102, INFO: Epoch  4/150  loss: 0.2886  acc: 0.9000  val_loss: 0.6114
+2026-11-06 12:19:38,105, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\GunPoint\time\ResNet_epoch_4.pt
+2026-11-06 12:19:38,929, INFO: Epoch  5/150  loss: 0.2228  acc: 0.9333  val_loss: 0.3409
+2026-11-06 12:19:38,932, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\GunPoint\time\ResNet_epoch_5.pt
+2026-11-06 12:19:39,683, INFO: Epoch  6/150  loss: 0.1860  acc: 0.9583  val_loss: 0.3129
+2026-11-06 12:19:39,686, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\GunPoint\time\ResNet_epoch_6.pt
+2026-11-06 12:19:40,479, INFO: Epoch  7/150  loss: 0.1332  acc: 0.9583  val_loss: 0.2400
+2026-11-06 12:19:40,481, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\GunPoint\time\ResNet_epoch_7.pt
+2026-11-06 12:19:41,261, INFO: Epoch  8/150  loss: 0.0902  acc: 0.9750  val_loss: 0.8835
+2026-11-06 12:19:41,948, INFO: Epoch  9/150  loss: 0.0842  acc: 0.9833  val_loss: 0.3264
+2026-11-06 12:19:42,789, INFO: Epoch 10/150  loss: 0.1159  acc: 0.9667  val_loss: 0.1147
+2026-11-06 12:19:42,793, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\GunPoint\time\ResNet_epoch_10.pt
+2026-11-06 12:19:43,738, INFO: Epoch 11/150  loss: 0.0806  acc: 0.9917  val_loss: 0.0700
+2026-11-06 12:19:43,741, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\GunPoint\time\ResNet_epoch_11.pt
+2026-11-06 12:19:44,553, INFO: Epoch 12/150  loss: 0.0418  acc: 1.0000  val_loss: 0.0568
+2026-11-06 12:19:44,556, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\GunPoint\time\ResNet_epoch_12.pt
+2026-11-06 12:19:45,372, INFO: Epoch 13/150  loss: 0.0301  acc: 1.0000  val_loss: 0.0237
+2026-11-06 12:19:45,375, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\GunPoint\time\ResNet_epoch_13.pt
+2026-11-06 12:19:46,120, INFO: Epoch 14/150  loss: 0.0221  acc: 1.0000  val_loss: 0.0068
+2026-11-06 12:19:46,123, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\GunPoint\time\ResNet_epoch_14.pt
+2026-11-06 12:19:46,922, INFO: Epoch 15/150  loss: 0.0164  acc: 1.0000  val_loss: 0.0089
+2026-11-06 12:19:47,658, INFO: Epoch 16/150  loss: 0.0138  acc: 1.0000  val_loss: 0.0067
+2026-11-06 12:19:48,471, INFO: Epoch 17/150  loss: 0.0099  acc: 1.0000  val_loss: 0.0088
+2026-11-06 12:19:49,316, INFO: Epoch 18/150  loss: 0.0081  acc: 1.0000  val_loss: 0.0122
+2026-11-06 12:19:50,025, INFO: Epoch 19/150  loss: 0.0062  acc: 1.0000  val_loss: 0.0059
+2026-11-06 12:19:50,861, INFO: Epoch 20/150  loss: 0.0051  acc: 1.0000  val_loss: 0.0063
+2026-11-06 12:19:51,645, INFO: Epoch 21/150  loss: 0.0042  acc: 1.0000  val_loss: 0.0059
+2026-11-06 12:19:52,390, INFO: Epoch 22/150  loss: 0.0038  acc: 1.0000  val_loss: 0.0053
+2026-11-06 12:19:53,215, INFO: Epoch 23/150  loss: 0.0033  acc: 1.0000  val_loss: 0.0042
+2026-11-06 12:19:54,004, INFO: Epoch 24/150  loss: 0.0030  acc: 1.0000  val_loss: 0.0037
+2026-11-06 12:19:54,806, INFO: Epoch 25/150  loss: 0.0028  acc: 1.0000  val_loss: 0.0035
+2026-11-06 12:19:55,521, INFO: Epoch 26/150  loss: 0.0026  acc: 1.0000  val_loss: 0.0036
+2026-11-06 12:19:56,188, INFO: Epoch 27/150  loss: 0.0024  acc: 1.0000  val_loss: 0.0036
+2026-11-06 12:19:56,945, INFO: Epoch 28/150  loss: 0.0023  acc: 1.0000  val_loss: 0.0034
+2026-11-06 12:19:57,626, INFO: Epoch 29/150  loss: 0.0021  acc: 1.0000  val_loss: 0.0032
+2026-11-06 12:19:57,626, INFO: Early stopping at epoch 29 (patience=15, tol=0.0050)
+2026-11-06 12:19:58,237, INFO: Training curve saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\GunPoint\time\ResNet_training_curve.png
+2026-11-06 12:19:58,626, INFO: ROC curve saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\GunPoint\time\ResNet_e14_roc.png
+2026-11-06 12:19:58,901, INFO: Confusion matrix saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\GunPoint\time\ResNet_e14_confusion_matrix.png
+2026-11-06 12:19:58,906, INFO: Test set results saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\GunPoint\time\ResNet_e14_test_results.csv
+2026-11-06 12:19:58,907, INFO: Per-class test results saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\GunPoint\time\ResNet_e14_test_per_class.csv
+2026-11-06 12:19:58,907, INFO: Test results Epoch 14: samples=40 pos=20 neg=20 | acc=1.0000 sens=1.0000 spec=1.0000 auc=1.0000 f1=1.0000 mcc=1.0000 | TP=20 TN=20 FP=0 FN=0
+2026-11-06 12:21:07,171, INFO: Saved Time explanation for sample with index 0 to:
+results\project1_resnet\GunPoint\time\explanations\IG_time\plots\relevance_index_0_class_1_points.png
+2026-11-06 12:21:07,619, INFO: Saved Time explanation for sample with index 1 to:
+results\project1_resnet\GunPoint\time\explanations\IG_time\plots\relevance_index_1_class_1_points.png
+2026-11-06 12:21:08,047, INFO: Saved Time explanation for sample with index 2 to:
+results\project1_resnet\GunPoint\time\explanations\IG_time\plots\relevance_index_2_class_1_points.png
+2026-11-06 12:21:20,322, INFO: Saved Frequency explanation for sample with index 0 to:
+results\project1_resnet\GunPoint\time\explanations\IG_fft\plots\relevance_index_0_class_1_frequency_points.png
+2026-11-06 12:21:20,623, INFO: Saved Frequency explanation for sample with index 1 to:
+results\project1_resnet\GunPoint\time\explanations\IG_fft\plots\relevance_index_1_class_1_frequency_points.png
+2026-11-06 12:21:20,900, INFO: Saved Frequency explanation for sample with index 2 to:
+results\project1_resnet\GunPoint\time\explanations\IG_fft\plots\relevance_index_2_class_1_frequency_points.png
+2026-11-06 12:21:36,638, INFO: Sparseness: [0.5786649255970607, 0.6025495610807083, 0.5819814270720163, 0.603310538961326, 0.5910672151042161, 0.6704390069732712, 0.5799833944438161, 0.630957325015958, 0.31077171641879253, 0.5555820018499841, 0.5791922594024944, 0.5518653676644538, 0.5807311252088412, 0.3514890098213734, 0.6476354607378674, 0.5774167528739812, 0.5873567221423653, 0.5959225776935152, 0.630178340276429, 0.5722202203312925, 0.5354922541731645, 0.5742603935363814, 0.5869302203663075, 0.5803027347365148, 0.6534160946481209, 0.6055352686780441, 0.5839254656170862, 0.5711473292196398, 0.5538219526017907, 0.5458709955081401, 0.5902751515768411, 0.5941294238255643, 0.55405878299379, 0.590187019297561, 0.6021418378497767, 0.5787104160717068, 0.5418090621299698, 0.6068895966457969, 0.5791146219418977, 0.31497396249712917]
+2026-11-06 12:21:36,642, INFO: Complexity: [3.7463758, 3.6879027, 3.739394, 3.6878994, 3.6996427, 3.5026484, 3.725672, 3.6017318, 4.117537, 3.703301, 3.7317202, 3.795177, 3.746012, 4.0701895, 3.570149, 3.7459683, 3.7160068, 3.6924286, 3.607007, 3.7462626, 3.8140037, 3.7548087, 3.7011747, 3.7216976, 3.5519536, 3.6752715, 3.7233183, 3.7652295, 3.790038, 3.8076503, 3.6994884, 3.696695, 3.7678154, 3.7116828, 3.6963618, 3.7292325, 3.8105981, 3.6746204, 3.7231297, 4.1140757]
+2026-11-06 12:21:39,145, INFO: Frequency Perturbation: [0.003974713777240901, 3.4934596011559904e-05, 0.0007486845317640212, 0.9211320437883076, 0.0016603971782483962, 0.8794348114415219, 0.9601779266407615, 0.00026170830977589876, 0.9774470721420488, 0.9079506397247314, 1.9475033408711262e-05, 1.6864977384845048e-05, 6.705836245890495e-05, 0.8717331886291504, 0.8037515690452174, 1.2749119808752596e-05, 0.9134732171108848, 1.9475033408711262e-05, 0.921235624112581, 0.912545266904329, 0.9568838979068556, 5.4008082339684904e-05, 0.963081557499735, 0.00022426404451070248, 0.9123771692577162, 1.1946025647580072e-05, 4.015470805973642e-06, 2.108122173105631e-05, 0.0004559567100123063, 3.794619911590136e-05, 0.9604917796034562, 3.473382247121126e-05, 0.9833545559330991, 0.9161594478707564, 6.123592979034864e-05, 2.4293598375857428e-05, 0.960788513484754, 0.941523131571318, 0.9174580950486033, 0.9507527320008529]
+2026-11-06 12:21:39,213, INFO: FreqRISE: explaining sample 1 / 40
+2026-11-06 12:21:42,648, INFO: FreqRISE: explaining sample 2 / 40
+2026-11-06 12:21:46,159, INFO: FreqRISE: explaining sample 3 / 40
+2026-11-06 12:21:49,572, INFO: FreqRISE: explaining sample 4 / 40
+2026-11-06 12:21:53,437, INFO: FreqRISE: explaining sample 5 / 40
+2026-11-06 12:21:57,604, INFO: FreqRISE: explaining sample 6 / 40
+2026-11-06 12:22:03,290, INFO: FreqRISE: explaining sample 7 / 40
+2026-11-06 12:22:08,593, INFO: FreqRISE: explaining sample 8 / 40
+2026-11-06 12:22:13,328, INFO: FreqRISE: explaining sample 9 / 40
+2026-11-06 12:22:17,438, INFO: FreqRISE: explaining sample 10 / 40
+2026-11-06 12:22:21,189, INFO: FreqRISE: explaining sample 11 / 40
+2026-11-06 12:22:25,293, INFO: FreqRISE: explaining sample 12 / 40
+2026-11-06 12:22:31,394, INFO: FreqRISE: explaining sample 13 / 40
+2026-11-06 12:22:35,180, INFO: FreqRISE: explaining sample 14 / 40
+2026-11-06 12:22:39,010, INFO: FreqRISE: explaining sample 15 / 40
+2026-11-06 12:22:42,680, INFO: FreqRISE: explaining sample 16 / 40
+2026-11-06 12:22:46,376, INFO: FreqRISE: explaining sample 17 / 40
+2026-11-06 12:22:50,053, INFO: FreqRISE: explaining sample 18 / 40
+2026-11-06 12:22:54,065, INFO: FreqRISE: explaining sample 19 / 40
+2026-11-06 12:22:58,013, INFO: FreqRISE: explaining sample 20 / 40
+2026-11-06 12:23:01,809, INFO: FreqRISE: explaining sample 21 / 40
+2026-11-06 12:23:06,334, INFO: FreqRISE: explaining sample 22 / 40
+2026-11-06 12:23:10,484, INFO: FreqRISE: explaining sample 23 / 40
+2026-11-06 12:23:14,987, INFO: FreqRISE: explaining sample 24 / 40
+2026-11-06 12:23:18,592, INFO: FreqRISE: explaining sample 25 / 40
+2026-11-06 12:23:22,088, INFO: FreqRISE: explaining sample 26 / 40
+2026-11-06 12:23:25,119, INFO: FreqRISE: explaining sample 27 / 40
+2026-11-06 12:23:29,379, INFO: FreqRISE: explaining sample 28 / 40
+2026-11-06 12:23:33,644, INFO: FreqRISE: explaining sample 29 / 40
+2026-11-06 12:23:38,326, INFO: FreqRISE: explaining sample 30 / 40
+2026-11-06 12:23:42,913, INFO: FreqRISE: explaining sample 31 / 40
+2026-11-06 12:23:47,675, INFO: FreqRISE: explaining sample 32 / 40
+2026-11-06 12:23:51,486, INFO: FreqRISE: explaining sample 33 / 40
+2026-11-06 12:23:55,279, INFO: FreqRISE: explaining sample 34 / 40
+2026-11-06 12:23:59,133, INFO: FreqRISE: explaining sample 35 / 40
+2026-11-06 12:24:03,730, INFO: FreqRISE: explaining sample 36 / 40
+2026-11-06 12:24:07,730, INFO: FreqRISE: explaining sample 37 / 40
+2026-11-06 12:24:12,430, INFO: FreqRISE: explaining sample 38 / 40
+2026-11-06 12:24:16,976, INFO: FreqRISE: explaining sample 39 / 40
+2026-11-06 12:24:21,581, INFO: FreqRISE: explaining sample 40 / 40
+2026-11-06 12:24:26,076, INFO: Saved Frequency explanation for sample with index 0 to:
+results\project1_resnet\GunPoint\time\explanations\FreqRISE\plots\relevance_index_0_class_1_frequency_points.png
+2026-11-06 12:24:26,650, INFO: Saved Frequency explanation for sample with index 1 to:
+results\project1_resnet\GunPoint\time\explanations\FreqRISE\plots\relevance_index_1_class_1_frequency_points.png
+2026-11-06 12:24:26,944, INFO: Saved Frequency explanation for sample with index 2 to:
+results\project1_resnet\GunPoint\time\explanations\FreqRISE\plots\relevance_index_2_class_1_frequency_points.png
+2026-11-06 12:24:33,406, INFO: FreqRISE: explaining sample 1 / 40
+2026-11-06 12:24:37,088, INFO: FreqRISE: explaining sample 2 / 40
+2026-11-06 12:24:40,973, INFO: FreqRISE: explaining sample 3 / 40
+2026-11-06 12:24:45,405, INFO: FreqRISE: explaining sample 4 / 40
+2026-11-06 12:24:49,140, INFO: FreqRISE: explaining sample 5 / 40
+2026-11-06 12:24:52,586, INFO: FreqRISE: explaining sample 6 / 40
+2026-11-06 12:24:55,567, INFO: FreqRISE: explaining sample 7 / 40
+2026-11-06 12:24:58,519, INFO: FreqRISE: explaining sample 8 / 40
+2026-11-06 12:25:01,460, INFO: FreqRISE: explaining sample 9 / 40
+2026-11-06 12:25:04,581, INFO: FreqRISE: explaining sample 10 / 40
+2026-11-06 12:25:07,947, INFO: FreqRISE: explaining sample 11 / 40
+2026-11-06 12:25:12,941, INFO: FreqRISE: explaining sample 12 / 40
+2026-11-06 12:25:16,422, INFO: FreqRISE: explaining sample 13 / 40
+2026-11-06 12:25:19,659, INFO: FreqRISE: explaining sample 14 / 40
+2026-11-06 12:25:22,986, INFO: FreqRISE: explaining sample 15 / 40
+2026-11-06 12:25:26,395, INFO: FreqRISE: explaining sample 16 / 40
+2026-11-06 12:25:29,892, INFO: FreqRISE: explaining sample 17 / 40
+2026-11-06 12:25:33,074, INFO: FreqRISE: explaining sample 18 / 40
+2026-11-06 12:25:36,724, INFO: FreqRISE: explaining sample 19 / 40
+2026-11-06 12:25:40,227, INFO: FreqRISE: explaining sample 20 / 40
+2026-11-06 12:25:43,882, INFO: FreqRISE: explaining sample 21 / 40
+2026-11-06 12:25:47,544, INFO: FreqRISE: explaining sample 22 / 40
+2026-11-06 12:25:50,695, INFO: FreqRISE: explaining sample 23 / 40
+2026-11-06 12:25:53,665, INFO: FreqRISE: explaining sample 24 / 40
+2026-11-06 12:25:57,013, INFO: FreqRISE: explaining sample 25 / 40
+2026-11-06 12:26:01,482, INFO: FreqRISE: explaining sample 26 / 40
+2026-11-06 12:26:06,926, INFO: FreqRISE: explaining sample 27 / 40
+2026-11-06 12:26:12,118, INFO: FreqRISE: explaining sample 28 / 40
+2026-11-06 12:26:16,793, INFO: FreqRISE: explaining sample 29 / 40
+2026-11-06 12:26:21,426, INFO: FreqRISE: explaining sample 30 / 40
+2026-11-06 12:26:25,404, INFO: FreqRISE: explaining sample 31 / 40
+2026-11-06 12:26:29,176, INFO: FreqRISE: explaining sample 32 / 40
+2026-11-06 12:26:33,020, INFO: FreqRISE: explaining sample 33 / 40
+2026-11-06 12:26:36,751, INFO: FreqRISE: explaining sample 34 / 40
+2026-11-06 12:26:40,510, INFO: FreqRISE: explaining sample 35 / 40
+2026-11-06 12:26:44,821, INFO: FreqRISE: explaining sample 36 / 40
+2026-11-06 12:26:48,342, INFO: FreqRISE: explaining sample 37 / 40
+2026-11-06 12:26:52,777, INFO: FreqRISE: explaining sample 38 / 40
+2026-11-06 12:26:56,770, INFO: FreqRISE: explaining sample 39 / 40
+2026-11-06 12:27:00,485, INFO: FreqRISE: explaining sample 40 / 40
+2026-11-06 12:27:04,470, INFO: FreqRISE: explaining sample 1 / 40
+2026-11-06 12:27:07,826, INFO: FreqRISE: explaining sample 2 / 40
+2026-11-06 12:27:11,109, INFO: FreqRISE: explaining sample 3 / 40
+2026-11-06 12:27:14,525, INFO: FreqRISE: explaining sample 4 / 40
+2026-11-06 12:27:17,795, INFO: FreqRISE: explaining sample 5 / 40
+2026-11-06 12:27:21,415, INFO: FreqRISE: explaining sample 6 / 40
+2026-11-06 12:27:24,968, INFO: FreqRISE: explaining sample 7 / 40
+2026-11-06 12:27:28,776, INFO: FreqRISE: explaining sample 8 / 40
+2026-11-06 12:27:32,745, INFO: FreqRISE: explaining sample 9 / 40
+2026-11-06 12:27:36,858, INFO: FreqRISE: explaining sample 10 / 40
+2026-11-06 12:27:40,324, INFO: FreqRISE: explaining sample 11 / 40
+2026-11-06 12:27:43,986, INFO: FreqRISE: explaining sample 12 / 40
+2026-11-06 12:27:47,651, INFO: FreqRISE: explaining sample 13 / 40
+2026-11-06 12:27:51,532, INFO: FreqRISE: explaining sample 14 / 40
+2026-11-06 12:27:55,905, INFO: FreqRISE: explaining sample 15 / 40
+2026-11-06 12:28:00,147, INFO: FreqRISE: explaining sample 16 / 40
+2026-11-06 12:28:04,519, INFO: FreqRISE: explaining sample 17 / 40
+2026-11-06 12:28:08,107, INFO: FreqRISE: explaining sample 18 / 40
+2026-11-06 12:28:11,765, INFO: FreqRISE: explaining sample 19 / 40
+2026-11-06 12:28:15,840, INFO: FreqRISE: explaining sample 20 / 40
+2026-11-06 12:28:19,765, INFO: FreqRISE: explaining sample 21 / 40
+2026-11-06 12:28:23,910, INFO: FreqRISE: explaining sample 22 / 40
+2026-11-06 12:28:28,360, INFO: FreqRISE: explaining sample 23 / 40
+2026-11-06 12:28:32,645, INFO: FreqRISE: explaining sample 24 / 40
+2026-11-06 12:28:36,361, INFO: FreqRISE: explaining sample 25 / 40
+2026-11-06 12:28:40,291, INFO: FreqRISE: explaining sample 26 / 40
+2026-11-06 12:28:44,392, INFO: FreqRISE: explaining sample 27 / 40
+2026-11-06 12:28:47,965, INFO: FreqRISE: explaining sample 28 / 40
+2026-11-06 12:28:51,610, INFO: FreqRISE: explaining sample 29 / 40
+2026-11-06 12:28:55,232, INFO: FreqRISE: explaining sample 30 / 40
+2026-11-06 12:28:59,143, INFO: FreqRISE: explaining sample 31 / 40
+2026-11-06 12:29:02,935, INFO: FreqRISE: explaining sample 32 / 40
+2026-11-06 12:29:06,440, INFO: FreqRISE: explaining sample 33 / 40
+2026-11-06 12:29:10,023, INFO: FreqRISE: explaining sample 34 / 40
+2026-11-06 12:29:13,547, INFO: FreqRISE: explaining sample 35 / 40
+2026-11-06 12:29:17,008, INFO: FreqRISE: explaining sample 36 / 40
+2026-11-06 12:29:20,635, INFO: FreqRISE: explaining sample 37 / 40
+2026-11-06 12:29:24,476, INFO: FreqRISE: explaining sample 38 / 40
+2026-11-06 12:29:28,812, INFO: FreqRISE: explaining sample 39 / 40
+2026-11-06 12:29:33,144, INFO: FreqRISE: explaining sample 40 / 40
+2026-11-06 12:29:38,087, INFO: Sparseness: [0.07255096861597464, 0.07583060279748782, 0.08682414353500736, 0.5705901436371952, 0.08405263369331237, 0.5648130633276935, 0.5679462848573709, 0.0852721674325162, 0.6316266457451077, 0.681151364320932, 0.07547872543897267, 0.08192075457753784, 0.08134990554638973, 0.5522691159313974, 0.6264807462505145, 0.08480485124969822, 0.6575182389358312, 0.08836685466662228, 0.6167023992030151, 0.5823410225604491, 0.5935294269793534, 0.07446594223881997, 0.6458559210951478, 0.08246900426862014, 0.57919398648312, 0.07757612004521125, 0.07951447345798243, 0.07819017119574796, 0.08181461229331936, 0.08183117740236376, 0.5475725173673269, 0.0760583498523546, 0.5615127509810297, 0.6621907265595313, 0.08807919145074435, 0.0903181100943437, 0.5868140575318185, 0.6392176878631869, 0.5773563632192575, 0.6103910835905181]
+2026-11-06 12:29:38,091, INFO: Complexity: [4.2813516, 4.283822, 4.2794595, 3.6023004, 4.2795796, 3.6272328, 3.648111, 4.2804823, 3.4785295, 3.2717729, 4.2827005, 4.2816267, 4.282011, 3.6721363, 3.4292746, 4.2815585, 3.367147, 4.28059, 3.500587, 3.6024942, 3.5850823, 4.282148, 3.3417175, 4.2806683, 3.6164966, 4.2829127, 4.282804, 4.28198, 4.282388, 4.281399, 3.578826, 4.282825, 3.5924814, 3.4258285, 4.277455, 4.281628, 3.5141923, 3.4332943, 3.6361804, 3.4331586]
+2026-11-06 12:29:41,035, INFO: Frequency Perturbation: [0.020844208566766054, 0.0003083881578946901, 0.01614269457365336, 0.986882104685432, 0.026353434512489726, 0.9868384380089609, 0.986989280895183, 0.006763859799033711, 0.9868369322074088, 0.9867836064413974, 0.0004209217272306276, 0.00017718264931121386, 0.0006870470548930863, 0.9867837742755288, 0.9868322830451163, 0.00022085089432566374, 0.9868504491291548, 7.589239823191374e-05, 0.9868976003245303, 0.9869002158704557, 0.9868603387945577, 0.0014976702238383988, 0.9874036492485749, 0.002829300729851991, 0.9868752125062441, 0.0003262570029810563, 4.0957802220353834e-05, 0.0003109982139185563, 0.0030972330193770325, 0.001459924798262735, 0.9869225825134077, 6.826300370066374e-05, 0.986928539056527, 0.9870711572860417, 0.0006486993086965986, 0.00012297379343129133, 0.9869667691619772, 0.9872060159319326, 0.9868733184902292, 0.9868318109135878]
+2026-11-06 12:29:55,509, INFO: Saved Frequency explanation for sample with index 0 to:
+results\project1_resnet\GunPoint\time\explanations\IG_spec\plots\relevance_index_0_class_1_frequency_points.png
+2026-11-06 12:29:55,883, INFO: Saved Frequency explanation for sample with index 1 to:
+results\project1_resnet\GunPoint\time\explanations\IG_spec\plots\relevance_index_1_class_1_frequency_points.png
+2026-11-06 12:29:56,214, INFO: Saved Frequency explanation for sample with index 2 to:
+results\project1_resnet\GunPoint\time\explanations\IG_spec\plots\relevance_index_2_class_1_frequency_points.png
+2026-11-06 12:30:15,642, INFO: Sparseness: [0.9520770560642866, 0.9554344845487084, 0.9447931467297045, 0.9492629295258117, 0.9562724510618004, 0.9454376829554135, 0.9504590114332233, 0.9569197438530391, 0.8884843180540023, 0.9478780724402345, 0.9507930301006319, 0.9520293429189066, 0.9488383144753858, 0.8847931262482441, 0.9473111421760052, 0.9438150492976867, 0.9496427301473229, 0.9485005921138183, 0.9456833415863652, 0.9468822418097714, 0.9510307913936283, 0.9488465766111059, 0.9521708265735345, 0.9572746654219095, 0.9524637862405154, 0.9493752495968795, 0.9390478269121779, 0.9531874918962937, 0.9569243152670682, 0.9457959603484071, 0.9558195757761322, 0.9452580042162455, 0.949434135004587, 0.9418582705658369, 0.943069289028514, 0.9441298339828434, 0.9488048100073712, 0.9386048722793353, 0.9502239870782208, 0.8874294284937287]
+2026-11-06 12:30:15,647, INFO: Complexity: [1.4359981, 1.3534664, 1.6066284, 1.348765, 1.3250357, 1.6672852, 1.463655, 1.332205, 1.8827218, 1.5770184, 1.4740087, 1.2736809, 1.4488496, 2.033952, 1.598982, 1.6282139, 1.4289885, 1.5133181, 1.5700116, 1.3885627, 1.2834216, 1.4279215, 1.3892354, 1.2562464, 1.4316598, 1.5771004, 1.6913503, 1.3902632, 1.2951126, 1.3931892, 1.2792907, 1.4833144, 1.342896, 1.606783, 1.6353134, 1.6135881, 1.4001248, 1.635107, 1.394591, 1.9024595]
+2026-11-06 12:30:21,551, INFO: Saved Frequency explanation for sample with index 0 to:
+results\project1_resnet\GunPoint\time\explanations\Occlusion_spec\plots\relevance_index_0_class_1_frequency_points.png
+2026-11-06 12:30:21,864, INFO: Saved Frequency explanation for sample with index 1 to:
+results\project1_resnet\GunPoint\time\explanations\Occlusion_spec\plots\relevance_index_1_class_1_frequency_points.png
+2026-11-06 12:30:22,167, INFO: Saved Frequency explanation for sample with index 2 to:
+results\project1_resnet\GunPoint\time\explanations\Occlusion_spec\plots\relevance_index_2_class_1_frequency_points.png
+2026-11-06 12:30:33,474, INFO: Sparseness: [0.9046102088630806, 0.9291705880475577, 0.8968661591120416, 0.9020934206161113, 0.9061669315207249, 0.9123511213716737, 0.8866502428521391, 0.9009839174873691, 0.7164519168890894, 0.9203332093006852, 0.9198158056645052, 0.9079807910701351, 0.9154973092188321, 0.7574191824076384, 0.9117850069013815, 0.9174250154243434, 0.8850528342193466, 0.93088755980985, 0.8979452404466078, 0.902322264003872, 0.8885777707276212, 0.9080401522985478, 0.8916818266658617, 0.910619591287714, 0.9015923682169958, 0.9221992439053288, 0.918777739330602, 0.9181195049451896, 0.909065678797812, 0.9007374403414957, 0.8910365029510564, 0.9170855790818221, 0.8920358382891296, 0.898320987090423, 0.8917644364070118, 0.9309746267078788, 0.8905354328084255, 0.9056046766131998, 0.8879285539323128, 0.7769597484561921]
+2026-11-06 12:30:33,479, INFO: Complexity: [2.2469096, 1.9431233, 2.346372, 2.2812748, 2.2546725, 2.1776261, 2.4469206, 2.306161, 3.3053346, 2.0384119, 2.0680935, 2.1931632, 2.1018057, 3.1694307, 2.1833632, 2.116875, 2.4627383, 1.9214339, 2.3271658, 2.2763927, 2.4110553, 2.21501, 2.392042, 2.1982975, 2.2807128, 2.0531745, 2.0803187, 2.1001625, 2.216629, 2.254115, 2.3878798, 2.1141205, 2.379059, 2.3291438, 2.3952134, 1.9010044, 2.3875105, 2.244654, 2.4324858, 3.0329971]
+2026-11-06 12:30:46,041, INFO: Saved Frequency explanation for sample with index 0 to:
+results\project1_resnet\GunPoint\time\explanations\IG_fft_mean\plots\relevance_index_0_class_1_frequency_points.png
+2026-11-06 12:30:46,313, INFO: Saved Frequency explanation for sample with index 1 to:
+results\project1_resnet\GunPoint\time\explanations\IG_fft_mean\plots\relevance_index_1_class_1_frequency_points.png
+2026-11-06 12:30:46,581, INFO: Saved Frequency explanation for sample with index 2 to:
+results\project1_resnet\GunPoint\time\explanations\IG_fft_mean\plots\relevance_index_2_class_1_frequency_points.png
+2026-11-06 12:31:02,985, INFO: Sparseness: [0.6211711755579831, 0.639131770570264, 0.6141598916673612, 0.5556596706165459, 0.6610450873089504, 0.6266612120844546, 0.6115729798463732, 0.6589156685094654, 0.22880817831458192, 0.5703607700985842, 0.6321288914255063, 0.5456479386460751, 0.6206363425881326, 0.2684538781165173, 0.5978199977672307, 0.6232173526848849, 0.6336189483237699, 0.5844493216901147, 0.5501822905219288, 0.5295937632426597, 0.5379627907296357, 0.6319546933216051, 0.6096232869846206, 0.6374725565230147, 0.6300152893512302, 0.6729185145143692, 0.6005318336877771, 0.6163173551421932, 0.6250992806885074, 0.4893383890881823, 0.5692794062623245, 0.6591487909615049, 0.5833106577653294, 0.6161654091378245, 0.629749944393475, 0.5982296251497807, 0.5612781570115302, 0.5907084128771721, 0.6387212393009923, 0.2096380674754955]
+2026-11-06 12:31:02,990, INFO: Complexity: [3.645861, 3.605791, 3.6722782, 3.798448, 3.5355275, 3.640594, 3.6693563, 3.5376196, 4.2392707, 3.748607, 3.6147053, 3.8276856, 3.6516664, 4.207511, 3.7053668, 3.6455457, 3.6096163, 3.7473319, 3.817582, 3.851004, 3.8217804, 3.622632, 3.6683552, 3.6051178, 3.631037, 3.5073988, 3.7021654, 3.6625502, 3.6429923, 3.9183257, 3.7668347, 3.5458508, 3.7445152, 3.6674395, 3.626592, 3.6961365, 3.7867882, 3.7232037, 3.606845, 4.2477584]
+2026-11-06 12:31:05,933, INFO: Frequency Perturbation: [0.00041048150313527376, 3.011603104452476e-06, 0.00028088218287414257, 0.864827783484208, 0.007285469456722815, 0.9342144602223447, 0.9869884605470457, 0.0006266142192640212, 0.9510920204614338, 0.962291209321273, 0.00010339837325246126, 3.513536955157548e-06, 5.4710789730627596e-05, 0.9860685781428689, 0.9342177855341058, 9.5367431640625e-06, 0.9867705232218692, 2.710442793985024e-06, 0.9292309974369249, 0.9605043938285426, 0.9603156070960195, 5.099647923523243e-05, 0.9649191718352468, 0.0005232158460115599, 0.910110963018317, 0.00011263395610605631, 4.918951737264976e-06, 1.1946025647580072e-05, 0.00018712093955597364, 1.0942157946169928e-05, 0.9601629376411438, 4.015470805973642e-06, 0.9868690591109427, 0.8739820405056602, 4.4571725945741214e-05, 4.015470805973642e-06, 0.9610967887075323, 0.9092379871167635, 0.9867041079621566, 0.9603409484813088]
+2026-11-06 12:31:20,541, INFO: Saved Frequency explanation for sample with index 0 to:
+results\project1_resnet\GunPoint\time\explanations\IG_spec_mean\plots\relevance_index_0_class_1_frequency_points.png
+2026-11-06 12:31:20,845, INFO: Saved Frequency explanation for sample with index 1 to:
+results\project1_resnet\GunPoint\time\explanations\IG_spec_mean\plots\relevance_index_1_class_1_frequency_points.png
+2026-11-06 12:31:21,195, INFO: Saved Frequency explanation for sample with index 2 to:
+results\project1_resnet\GunPoint\time\explanations\IG_spec_mean\plots\relevance_index_2_class_1_frequency_points.png
+2026-11-06 12:31:41,998, INFO: Sparseness: [0.9303065643352972, 0.9463696655587185, 0.9191597042294312, 0.9205500117914582, 0.9417136652081068, 0.9329108847394904, 0.9370402573816402, 0.9346190124417066, 0.8371462203622115, 0.9203091643311502, 0.9393417469593622, 0.9315829150902672, 0.9337823204008842, 0.826318347712277, 0.942775035226156, 0.9025766219508778, 0.935076949794491, 0.8953067644347527, 0.9286312736300837, 0.9247632615789522, 0.9356774390725898, 0.9279353449367631, 0.9227101539201343, 0.9441410623302358, 0.9320696653986343, 0.941311044532722, 0.9227811978622202, 0.9143118406146803, 0.9294381399188274, 0.9234272765420534, 0.9329996552722087, 0.9022930013781805, 0.9246211232749575, 0.947243052204342, 0.9138065497539237, 0.9048745560177706, 0.9355212839774187, 0.9360109348929992, 0.9228890550723028, 0.8203353295907854]
+2026-11-06 12:31:42,004, INFO: Complexity: [1.7653126, 1.4778103, 2.091047, 2.0530746, 1.7515545, 1.8698317, 1.6499776, 1.875533, 2.2906182, 2.023914, 1.6905149, 1.6991693, 1.7134044, 2.4658532, 1.6460682, 2.2887208, 1.5815347, 2.3387985, 1.9571859, 1.9857566, 1.5365802, 1.7801051, 1.8707147, 1.7031782, 1.9210591, 1.625858, 2.0504234, 2.1370244, 1.7547014, 1.7355951, 1.4650458, 2.2741787, 1.6674911, 1.6335073, 2.1596255, 2.24225, 1.4566853, 1.8244033, 1.8989238, 2.1863225]
+2026-11-06 12:31:48,286, INFO: Saved Frequency explanation for sample with index 0 to:
+results\project1_resnet\GunPoint\time\explanations\Occlusion_spec_mean\plots\relevance_index_0_class_1_frequency_points.png
+2026-11-06 12:31:48,619, INFO: Saved Frequency explanation for sample with index 1 to:
+results\project1_resnet\GunPoint\time\explanations\Occlusion_spec_mean\plots\relevance_index_1_class_1_frequency_points.png
+2026-11-06 12:31:48,924, INFO: Saved Frequency explanation for sample with index 2 to:
+results\project1_resnet\GunPoint\time\explanations\Occlusion_spec_mean\plots\relevance_index_2_class_1_frequency_points.png
+2026-11-06 12:32:01,049, INFO: Sparseness: [0.8861699183087127, 0.9178410272735753, 0.8562832187607681, 0.8848188305360554, 0.8740355112983529, 0.9032325075084222, 0.8667419746998397, 0.8562624924991842, 0.6776088348850233, 0.9083228262592727, 0.9178193366616549, 0.8884748706197755, 0.9024178568116634, 0.7167978826813675, 0.9035003959736162, 0.8712391596567877, 0.8677639079843276, 0.8880251445998916, 0.882311302164261, 0.8856285105458332, 0.8793043077018546, 0.8901087211022904, 0.8705883137207131, 0.871496911680619, 0.884714505355448, 0.9134339015296189, 0.8584836752077122, 0.87163782056829, 0.8839256575504343, 0.868644011179369, 0.8805746388264096, 0.8691534000660802, 0.8769739567742246, 0.8849616344573241, 0.8525248975298826, 0.8776759728397101, 0.8729854259333368, 0.89922579113621, 0.8582433310875902, 0.7337001719696622]
+2026-11-06 12:32:01,053, INFO: Complexity: [2.3978522, 2.0812228, 2.6787238, 2.429191, 2.5321765, 2.2652771, 2.593687, 2.6761746, 3.4616272, 2.1699674, 2.0739655, 2.3844895, 2.2513616, 3.3494065, 2.2634752, 2.5248184, 2.5959024, 2.404561, 2.4445982, 2.420322, 2.4849098, 2.3898387, 2.5695617, 2.5655625, 2.4066458, 2.1471033, 2.6643794, 2.5678477, 2.46063, 2.5438914, 2.473851, 2.5209246, 2.5062823, 2.4228387, 2.7017016, 2.4766986, 2.52589, 2.3026853, 2.6491632, 3.234668]
+2026-11-06 12:32:01,499, INFO: Saved Frequency explanation for sample with index 0 to:
+results\project1_resnet\GunPoint\time\explanations\Random\plots\relevance_index_0_class_1_frequency_points.png
+2026-11-06 12:32:01,781, INFO: Saved Frequency explanation for sample with index 1 to:
+results\project1_resnet\GunPoint\time\explanations\Random\plots\relevance_index_1_class_1_frequency_points.png
+2026-11-06 12:32:02,134, INFO: Saved Frequency explanation for sample with index 2 to:
+results\project1_resnet\GunPoint\time\explanations\Random\plots\relevance_index_2_class_1_frequency_points.png
+2026-11-06 12:32:07,690, INFO: Sparseness: [0.28069364296169724, 0.29279563386647817, 0.28836841639984484, 0.30794192707565193, 0.31409707038534856, 0.2954203247230504, 0.2819396192029202, 0.3075304503354715, 0.3299732533209702, 0.3244188117356294, 0.39844532556376355, 0.32606104762124, 0.34959989679652165, 0.32489691874927035, 0.40679445072456516, 0.33562254403968045, 0.34479242514661684, 0.3084078198046696, 0.3383414071279486, 0.353736630298077, 0.38600281819294835, 0.3195009185275795, 0.3191994092246787, 0.2933116985238558, 0.3565894725378061, 0.305301215482522, 0.3535980472199168, 0.3192135082451216, 0.3602447740850533, 0.34189709823917136, 0.3206002693634556, 0.33543093844207916, 0.3342466767278578, 0.30324012299106234, 0.3400066107123593, 0.29318231198284245, 0.38126437042570666, 0.32557613881197484, 0.34832297052071665, 0.2932013350741588]
+2026-11-06 12:32:07,695, INFO: Complexity: [4.187824, 4.1783175, 4.1692414, 4.16065, 4.1544366, 4.183622, 4.1883116, 4.1527076, 4.1314783, 4.1405563, 4.063748, 4.1486087, 4.1208305, 4.1599746, 4.0484567, 4.127412, 4.12465, 4.162478, 4.133655, 4.1194534, 4.078136, 4.1478257, 4.150283, 4.185077, 4.1113896, 4.1643343, 4.1188393, 4.1496844, 4.1070676, 4.1292977, 4.146247, 4.1334367, 4.139823, 4.168863, 4.140733, 4.1862726, 4.0874963, 4.1508083, 4.1161914, 4.1734767]
+2026-11-06 12:32:10,498, INFO: Frequency Perturbation: [0.0026726973684210176, 2.0177740799764976e-05, 0.0030094949822676575, 0.43719557711952606, 0.0042029932925575775, 0.9604527667949074, 0.9545503290076005, 0.00021653426320933367, 0.8514169893766704, 0.8026365229957982, 2.5498239617616214e-05, 1.0640997635702476e-05, 4.396940532480631e-05, 0.8817523780621981, 0.6582768841793663, 2.1281995271404952e-05, 0.9325312376022339, 3.513536955157548e-06, 0.8883847939340692, 0.7716420826159025, 0.7758276588038394, 0.00011444091796875, 0.98740343671096, 0.00046880621659128874, 0.6169147240488153, 9.717439350331869e-05, 2.3691277754922524e-05, 8.372256630340136e-05, 0.0013309277986225387, 0.00012608578330597364, 0.832932522422389, 3.413150185038738e-06, 0.986740518557398, 0.6543970609966077, 0.0005304436934622236, 2.5598626387735024e-05, 0.7039732431110584, 0.9355584445752596, 0.8342041090915078, 0.8074348098353336]
+2026-11-06 12:32:11,394, INFO: Epoch  1/150  loss: 0.5984  acc: 0.6083  val_loss: 0.6891
+2026-11-06 12:32:11,397, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\GunPoint\frequency\ResNet_epoch_1.pt
+2026-11-06 12:32:12,333, INFO: Epoch  2/150  loss: 0.4308  acc: 0.7667  val_loss: 0.6102
+2026-11-06 12:32:12,340, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\GunPoint\frequency\ResNet_epoch_2.pt
+2026-11-06 12:32:13,047, INFO: Epoch  3/150  loss: 0.2962  acc: 0.8500  val_loss: 0.6169
+2026-11-06 12:32:13,918, INFO: Epoch  4/150  loss: 0.2249  acc: 0.9083  val_loss: 0.2377
+2026-11-06 12:32:13,921, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\GunPoint\frequency\ResNet_epoch_4.pt
+2026-11-06 12:32:14,668, INFO: Epoch  5/150  loss: 0.1690  acc: 0.9333  val_loss: 0.4424
+2026-11-06 12:32:15,284, INFO: Epoch  6/150  loss: 0.0592  acc: 0.9917  val_loss: 0.2617
+2026-11-06 12:32:15,879, INFO: Epoch  7/150  loss: 0.0371  acc: 0.9917  val_loss: 0.1055
+2026-11-06 12:32:15,883, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\GunPoint\frequency\ResNet_epoch_7.pt
+2026-11-06 12:32:16,559, INFO: Epoch  8/150  loss: 0.0197  acc: 1.0000  val_loss: 0.0792
+2026-11-06 12:32:16,563, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\GunPoint\frequency\ResNet_epoch_8.pt
+2026-11-06 12:32:17,173, INFO: Epoch  9/150  loss: 0.0115  acc: 1.0000  val_loss: 0.0797
+2026-11-06 12:32:17,854, INFO: Epoch 10/150  loss: 0.0079  acc: 1.0000  val_loss: 0.0894
+2026-11-06 12:32:18,366, INFO: Epoch 11/150  loss: 0.0058  acc: 1.0000  val_loss: 0.0747
+2026-11-06 12:32:18,908, INFO: Epoch 12/150  loss: 0.0047  acc: 1.0000  val_loss: 0.0702
+2026-11-06 12:32:18,912, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\GunPoint\frequency\ResNet_epoch_12.pt
+2026-11-06 12:32:19,417, INFO: Epoch 13/150  loss: 0.0039  acc: 1.0000  val_loss: 0.0749
+2026-11-06 12:32:19,934, INFO: Epoch 14/150  loss: 0.0034  acc: 1.0000  val_loss: 0.0787
+2026-11-06 12:32:20,507, INFO: Epoch 15/150  loss: 0.0030  acc: 1.0000  val_loss: 0.0796
+2026-11-06 12:32:21,134, INFO: Epoch 16/150  loss: 0.0027  acc: 1.0000  val_loss: 0.0800
+2026-11-06 12:32:21,785, INFO: Epoch 17/150  loss: 0.0025  acc: 1.0000  val_loss: 0.0807
+2026-11-06 12:32:22,393, INFO: Epoch 18/150  loss: 0.0022  acc: 1.0000  val_loss: 0.0817
+2026-11-06 12:32:23,038, INFO: Epoch 19/150  loss: 0.0021  acc: 1.0000  val_loss: 0.0823
+2026-11-06 12:32:23,601, INFO: Epoch 20/150  loss: 0.0019  acc: 1.0000  val_loss: 0.0827
+2026-11-06 12:32:24,242, INFO: Epoch 21/150  loss: 0.0018  acc: 1.0000  val_loss: 0.0829
+2026-11-06 12:32:24,792, INFO: Epoch 22/150  loss: 0.0016  acc: 1.0000  val_loss: 0.0832
+2026-11-06 12:32:25,429, INFO: Epoch 23/150  loss: 0.0015  acc: 1.0000  val_loss: 0.0835
+2026-11-06 12:32:25,998, INFO: Epoch 24/150  loss: 0.0014  acc: 1.0000  val_loss: 0.0840
+2026-11-06 12:32:26,607, INFO: Epoch 25/150  loss: 0.0013  acc: 1.0000  val_loss: 0.0842
+2026-11-06 12:32:27,324, INFO: Epoch 26/150  loss: 0.0013  acc: 1.0000  val_loss: 0.0846
+2026-11-06 12:32:27,915, INFO: Epoch 27/150  loss: 0.0012  acc: 1.0000  val_loss: 0.0849
+2026-11-06 12:32:27,915, INFO: Early stopping at epoch 27 (patience=15, tol=0.0050)
+2026-11-06 12:32:28,663, INFO: Training curve saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\GunPoint\frequency\ResNet_training_curve.png
+2026-11-06 12:32:29,127, INFO: ROC curve saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\GunPoint\frequency\ResNet_e12_roc.png
+2026-11-06 12:32:29,560, INFO: Confusion matrix saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\GunPoint\frequency\ResNet_e12_confusion_matrix.png
+2026-11-06 12:32:29,565, INFO: Test set results saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\GunPoint\frequency\ResNet_e12_test_results.csv
+2026-11-06 12:32:29,568, INFO: Per-class test results saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\GunPoint\frequency\ResNet_e12_test_per_class.csv
+2026-11-06 12:32:29,568, INFO: Test results Epoch 12: samples=40 pos=20 neg=20 | acc=1.0000 sens=1.0000 spec=1.0000 auc=1.0000 f1=1.0000 mcc=1.0000 | TP=20 TN=20 FP=0 FN=0
+2026-11-06 12:33:06,274, INFO: Saved Time explanation for sample with index 0 to:
+results\project1_resnet\GunPoint\frequency\explanations\IG_time\plots\relevance_index_0_class_1_points.png
+2026-11-06 12:33:06,626, INFO: Saved Time explanation for sample with index 1 to:
+results\project1_resnet\GunPoint\frequency\explanations\IG_time\plots\relevance_index_1_class_1_points.png
+2026-11-06 12:33:06,947, INFO: Saved Time explanation for sample with index 2 to:
+results\project1_resnet\GunPoint\frequency\explanations\IG_time\plots\relevance_index_2_class_1_points.png
+2026-11-06 12:33:13,135, INFO: Saved Frequency explanation for sample with index 0 to:
+results\project1_resnet\GunPoint\frequency\explanations\IG_fft\plots\relevance_index_0_class_1_frequency_points.png
+2026-11-06 12:33:13,472, INFO: Saved Frequency explanation for sample with index 1 to:
+results\project1_resnet\GunPoint\frequency\explanations\IG_fft\plots\relevance_index_1_class_1_frequency_points.png
+2026-11-06 12:33:13,772, INFO: Saved Frequency explanation for sample with index 2 to:
+results\project1_resnet\GunPoint\frequency\explanations\IG_fft\plots\relevance_index_2_class_1_frequency_points.png
+2026-11-06 12:33:21,961, INFO: Sparseness: [0.6977660169837815, 0.6720357779934466, 0.672276090162812, 0.7194843656664005, 0.6605836822406519, 0.7375193852626027, 0.7573759130977288, 0.688342725703319, 0.14444445647251977, 0.6850253521903814, 0.7223649119462721, 0.6727687441697284, 0.6884453926778309, 0.16835168425986347, 0.710226659975181, 0.7154696089005773, 0.6807202489844961, 0.7160672308529322, 0.7278624844784473, 0.731462933421588, 0.6869546402535927, 0.6570803551349816, 0.7344629306235583, 0.6986680289241423, 0.7166435768376559, 0.7012758273808289, 0.6949163519915628, 0.7119106022070408, 0.6983950491284229, 0.6979622698193747, 0.6881982807819816, 0.726590315462619, 0.6527226650000607, 0.7416001587630552, 0.719690068641423, 0.69870690343804, 0.7374213203274019, 0.7643986022373114, 0.7059733386910839, 0.1839718077106806]
+2026-11-06 12:33:21,965, INFO: Complexity: [3.4244244, 3.503016, 3.4858656, 3.34772, 3.5175903, 3.2347655, 3.205371, 3.4364448, 4.286302, 3.4429524, 3.3369539, 3.489336, 3.4518585, 4.2841916, 3.3184824, 3.3597531, 3.475592, 3.345035, 3.3090994, 3.2795618, 3.4555223, 3.546645, 3.2595937, 3.4036574, 3.3286808, 3.4100063, 3.4272666, 3.3539686, 3.4174845, 3.4036338, 3.4448419, 3.3065565, 3.5491848, 3.2572474, 3.332185, 3.4075165, 3.2705731, 3.1650527, 3.3810308, 4.272385]
+2026-11-06 12:33:23,189, INFO: Frequency Perturbation: [0.38871735020687703, 0.3451764458104184, 0.39431511728387125, 0.38686421042994446, 0.390071668122944, 0.4409439187300833, 0.4456531625044974, 0.3482675552368164, 0.015437075966282854, 0.49590030469392476, 0.4251107165687963, 0.4221857974403783, 0.32539754164846324, 0.08495601854826274, 0.4216169558073345, 0.4070660440545333, 0.5349577351620323, 0.4208761516370272, 0.4332197590878135, 0.38903281563206726, 0.5013019662154348, 0.42731515984786184, 0.5022924824764854, 0.41780301144248566, 0.45182689867521586, 0.4055902581465872, 0.38609113191303457, 0.4071693420410156, 0.424395059284411, 0.3673059563887747, 0.45042359201531657, 0.4221274727269223, 0.4864880411248458, 0.37190587897049754, 0.4109685295506528, 0.4280445701197574, 0.4371675190172697, 0.3526746348330849, 0.43275978690699524, 0.022976724725020548]
+2026-11-06 12:33:23,227, INFO: FreqRISE: explaining sample 1 / 40
+2026-11-06 12:33:25,510, INFO: FreqRISE: explaining sample 2 / 40
+2026-11-06 12:33:27,799, INFO: FreqRISE: explaining sample 3 / 40
+2026-11-06 12:33:30,275, INFO: FreqRISE: explaining sample 4 / 40
+2026-11-06 12:33:32,979, INFO: FreqRISE: explaining sample 5 / 40
+2026-11-06 12:33:35,483, INFO: FreqRISE: explaining sample 6 / 40
+2026-11-06 12:33:37,917, INFO: FreqRISE: explaining sample 7 / 40
+2026-11-06 12:33:40,262, INFO: FreqRISE: explaining sample 8 / 40
+2026-11-06 12:33:42,472, INFO: FreqRISE: explaining sample 9 / 40
+2026-11-06 12:33:44,680, INFO: FreqRISE: explaining sample 10 / 40
+2026-11-06 12:33:47,375, INFO: FreqRISE: explaining sample 11 / 40
+2026-11-06 12:33:49,715, INFO: FreqRISE: explaining sample 12 / 40
+2026-11-06 12:33:52,291, INFO: FreqRISE: explaining sample 13 / 40
+2026-11-06 12:33:54,503, INFO: FreqRISE: explaining sample 14 / 40
+2026-11-06 12:33:57,053, INFO: FreqRISE: explaining sample 15 / 40
+2026-11-06 12:33:59,854, INFO: FreqRISE: explaining sample 16 / 40
+2026-11-06 12:34:04,028, INFO: FreqRISE: explaining sample 17 / 40
+2026-11-06 12:34:12,187, INFO: FreqRISE: explaining sample 18 / 40
+2026-11-06 12:34:17,641, INFO: FreqRISE: explaining sample 19 / 40
+2026-11-06 12:34:20,820, INFO: FreqRISE: explaining sample 20 / 40
+2026-11-06 12:34:23,415, INFO: FreqRISE: explaining sample 21 / 40
+2026-11-06 12:34:25,705, INFO: FreqRISE: explaining sample 22 / 40
+2026-11-06 12:34:27,932, INFO: FreqRISE: explaining sample 23 / 40
+2026-11-06 12:34:30,004, INFO: FreqRISE: explaining sample 24 / 40
+2026-11-06 12:34:32,238, INFO: FreqRISE: explaining sample 25 / 40
+2026-11-06 12:34:34,377, INFO: FreqRISE: explaining sample 26 / 40
+2026-11-06 12:34:36,368, INFO: FreqRISE: explaining sample 27 / 40
+2026-11-06 12:34:38,578, INFO: FreqRISE: explaining sample 28 / 40
+2026-11-06 12:34:40,678, INFO: FreqRISE: explaining sample 29 / 40
+2026-11-06 12:34:42,803, INFO: FreqRISE: explaining sample 30 / 40
+2026-11-06 12:34:44,915, INFO: FreqRISE: explaining sample 31 / 40
+2026-11-06 12:34:46,982, INFO: FreqRISE: explaining sample 32 / 40
+2026-11-06 12:34:49,122, INFO: FreqRISE: explaining sample 33 / 40
+2026-11-06 12:34:51,480, INFO: FreqRISE: explaining sample 34 / 40
+2026-11-06 12:34:53,708, INFO: FreqRISE: explaining sample 35 / 40
+2026-11-06 12:34:55,711, INFO: FreqRISE: explaining sample 36 / 40
+2026-11-06 12:34:57,870, INFO: FreqRISE: explaining sample 37 / 40
+2026-11-06 12:34:59,985, INFO: FreqRISE: explaining sample 38 / 40
+2026-11-06 12:35:02,327, INFO: FreqRISE: explaining sample 39 / 40
+2026-11-06 12:35:04,644, INFO: FreqRISE: explaining sample 40 / 40
+2026-11-06 12:35:07,332, INFO: Saved Frequency explanation for sample with index 0 to:
+results\project1_resnet\GunPoint\frequency\explanations\FreqRISE\plots\relevance_index_0_class_1_frequency_points.png
+2026-11-06 12:35:07,679, INFO: Saved Frequency explanation for sample with index 1 to:
+results\project1_resnet\GunPoint\frequency\explanations\FreqRISE\plots\relevance_index_1_class_1_frequency_points.png
+2026-11-06 12:35:07,976, INFO: Saved Frequency explanation for sample with index 2 to:
+results\project1_resnet\GunPoint\frequency\explanations\FreqRISE\plots\relevance_index_2_class_1_frequency_points.png
+2026-11-06 12:35:10,543, INFO: FreqRISE: explaining sample 1 / 40
+2026-11-06 12:35:13,037, INFO: FreqRISE: explaining sample 2 / 40
+2026-11-06 12:35:15,451, INFO: FreqRISE: explaining sample 3 / 40
+2026-11-06 12:35:17,775, INFO: FreqRISE: explaining sample 4 / 40
+2026-11-06 12:35:20,076, INFO: FreqRISE: explaining sample 5 / 40
+2026-11-06 12:35:22,298, INFO: FreqRISE: explaining sample 6 / 40
+2026-11-06 12:35:24,689, INFO: FreqRISE: explaining sample 7 / 40
+2026-11-06 12:35:26,816, INFO: FreqRISE: explaining sample 8 / 40
+2026-11-06 12:35:29,155, INFO: FreqRISE: explaining sample 9 / 40
+2026-11-06 12:35:31,356, INFO: FreqRISE: explaining sample 10 / 40
+2026-11-06 12:35:33,355, INFO: FreqRISE: explaining sample 11 / 40
+2026-11-06 12:35:35,472, INFO: FreqRISE: explaining sample 12 / 40
+2026-11-06 12:35:37,498, INFO: FreqRISE: explaining sample 13 / 40
+2026-11-06 12:35:39,514, INFO: FreqRISE: explaining sample 14 / 40
+2026-11-06 12:35:41,462, INFO: FreqRISE: explaining sample 15 / 40
+2026-11-06 12:35:43,468, INFO: FreqRISE: explaining sample 16 / 40
+2026-11-06 12:35:45,734, INFO: FreqRISE: explaining sample 17 / 40
+2026-11-06 12:35:47,686, INFO: FreqRISE: explaining sample 18 / 40
+2026-11-06 12:35:49,631, INFO: FreqRISE: explaining sample 19 / 40
+2026-11-06 12:35:51,610, INFO: FreqRISE: explaining sample 20 / 40
+2026-11-06 12:35:53,577, INFO: FreqRISE: explaining sample 21 / 40
+2026-11-06 12:35:55,508, INFO: FreqRISE: explaining sample 22 / 40
+2026-11-06 12:35:57,467, INFO: FreqRISE: explaining sample 23 / 40
+2026-11-06 12:35:59,487, INFO: FreqRISE: explaining sample 24 / 40
+2026-11-06 12:36:01,654, INFO: FreqRISE: explaining sample 25 / 40
+2026-11-06 12:36:03,879, INFO: FreqRISE: explaining sample 26 / 40
+2026-11-06 12:36:05,941, INFO: FreqRISE: explaining sample 27 / 40
+2026-11-06 12:36:07,968, INFO: FreqRISE: explaining sample 28 / 40
+2026-11-06 12:36:09,966, INFO: FreqRISE: explaining sample 29 / 40
+2026-11-06 12:36:12,700, INFO: FreqRISE: explaining sample 30 / 40
+2026-11-06 12:36:14,691, INFO: FreqRISE: explaining sample 31 / 40
+2026-11-06 12:36:16,900, INFO: FreqRISE: explaining sample 32 / 40
+2026-11-06 12:36:20,482, INFO: FreqRISE: explaining sample 33 / 40
+2026-11-06 12:36:23,298, INFO: FreqRISE: explaining sample 34 / 40
+2026-11-06 12:36:25,964, INFO: FreqRISE: explaining sample 35 / 40
+2026-11-06 12:36:28,210, INFO: FreqRISE: explaining sample 36 / 40
+2026-11-06 12:36:30,333, INFO: FreqRISE: explaining sample 37 / 40
+2026-11-06 12:36:32,582, INFO: FreqRISE: explaining sample 38 / 40
+2026-11-06 12:36:35,117, INFO: FreqRISE: explaining sample 39 / 40
+2026-11-06 12:36:37,313, INFO: FreqRISE: explaining sample 40 / 40
+2026-11-06 12:36:39,387, INFO: FreqRISE: explaining sample 1 / 40
+2026-11-06 12:36:41,611, INFO: FreqRISE: explaining sample 2 / 40
+2026-11-06 12:36:43,865, INFO: FreqRISE: explaining sample 3 / 40
+2026-11-06 12:36:46,415, INFO: FreqRISE: explaining sample 4 / 40
+2026-11-06 12:36:48,594, INFO: FreqRISE: explaining sample 5 / 40
+2026-11-06 12:36:50,841, INFO: FreqRISE: explaining sample 6 / 40
+2026-11-06 12:36:53,487, INFO: FreqRISE: explaining sample 7 / 40
+2026-11-06 12:36:56,155, INFO: FreqRISE: explaining sample 8 / 40
+2026-11-06 12:36:59,091, INFO: FreqRISE: explaining sample 9 / 40
+2026-11-06 12:37:01,791, INFO: FreqRISE: explaining sample 10 / 40
+2026-11-06 12:37:04,111, INFO: FreqRISE: explaining sample 11 / 40
+2026-11-06 12:37:06,365, INFO: FreqRISE: explaining sample 12 / 40
+2026-11-06 12:37:10,094, INFO: FreqRISE: explaining sample 13 / 40
+2026-11-06 12:37:14,483, INFO: FreqRISE: explaining sample 14 / 40
+2026-11-06 12:37:18,689, INFO: FreqRISE: explaining sample 15 / 40
+2026-11-06 12:37:23,394, INFO: FreqRISE: explaining sample 16 / 40
+2026-11-06 12:37:27,942, INFO: FreqRISE: explaining sample 17 / 40
+2026-11-06 12:37:32,076, INFO: FreqRISE: explaining sample 18 / 40
+2026-11-06 12:37:38,891, INFO: FreqRISE: explaining sample 19 / 40
+2026-11-06 12:37:44,967, INFO: FreqRISE: explaining sample 20 / 40
+2026-11-06 12:37:49,727, INFO: FreqRISE: explaining sample 21 / 40
+2026-11-06 12:37:53,261, INFO: FreqRISE: explaining sample 22 / 40
+2026-11-06 12:37:56,330, INFO: FreqRISE: explaining sample 23 / 40
+2026-11-06 12:37:59,394, INFO: FreqRISE: explaining sample 24 / 40
+2026-11-06 12:38:04,420, INFO: FreqRISE: explaining sample 25 / 40
+2026-11-06 12:38:09,609, INFO: FreqRISE: explaining sample 26 / 40
+2026-11-06 12:38:15,591, INFO: FreqRISE: explaining sample 27 / 40
+2026-11-06 12:38:19,871, INFO: FreqRISE: explaining sample 28 / 40
+2026-11-06 12:38:25,806, INFO: FreqRISE: explaining sample 29 / 40
+2026-11-06 12:38:35,343, INFO: FreqRISE: explaining sample 30 / 40
+2026-11-06 12:38:41,120, INFO: FreqRISE: explaining sample 31 / 40
+2026-11-06 12:38:44,377, INFO: FreqRISE: explaining sample 32 / 40
+2026-11-06 12:38:48,111, INFO: FreqRISE: explaining sample 33 / 40
+2026-11-06 12:38:51,421, INFO: FreqRISE: explaining sample 34 / 40
+2026-11-06 12:38:54,935, INFO: FreqRISE: explaining sample 35 / 40
+2026-11-06 12:38:58,139, INFO: FreqRISE: explaining sample 36 / 40
+2026-11-06 12:39:02,783, INFO: FreqRISE: explaining sample 37 / 40
+2026-11-06 12:39:06,232, INFO: FreqRISE: explaining sample 38 / 40
+2026-11-06 12:39:09,619, INFO: FreqRISE: explaining sample 39 / 40
+2026-11-06 12:39:14,375, INFO: FreqRISE: explaining sample 40 / 40
+2026-11-06 12:39:17,637, INFO: Sparseness: [0.6113499009766196, 0.5719015003341721, 0.26011410897000903, 0.5875895244546187, 0.3757283381162523, 0.5456847598403796, 0.24876593379512982, 0.5958894788829799, 0.14639455471707172, 0.5409961765350001, 0.4689499341818141, 0.6444157281874852, 0.4871256761855963, 0.22799826668836082, 0.6048967192499725, 0.30892657397389, 0.5248286616937677, 0.3520140354485772, 0.534621484731381, 0.5987928740017603, 0.5593120888475256, 0.5977455059155523, 0.5951010036266208, 0.2568200586221815, 0.5041784151217655, 0.6540625421051864, 0.30158887469590007, 0.28938326876638637, 0.5096660592099325, 0.5141993688716855, 0.5223707357120961, 0.3921962642347167, 0.46044356686540167, 0.5467725507524726, 0.4769117686186679, 0.3641961621559608, 0.5090498319693549, 0.6351854191907511, 0.29781298011746327, 0.13033829373221503]
+2026-11-06 12:39:17,644, INFO: Complexity: [3.59667, 3.6553595, 4.137749, 3.7033, 3.9802682, 3.7348669, 4.1865683, 3.4739232, 4.27457, 3.8142574, 3.8406904, 3.4543486, 3.846983, 4.2028384, 3.6281316, 4.0686097, 3.8362622, 4.0039935, 3.8012655, 3.666453, 3.7732427, 3.6069257, 3.7002704, 4.13316, 3.8725069, 3.4706163, 4.064573, 4.0958204, 3.7952602, 3.7521484, 3.8599255, 3.9453712, 3.9752219, 3.7913837, 3.7469454, 3.9653893, 3.87359, 3.5663779, 4.155583, 4.2797723]
+2026-11-06 12:39:20,204, INFO: Frequency Perturbation: [0.4942706258673417, 0.5007076765361584, 0.9435228297584936, 0.47165032436973175, 0.9175172605012593, 0.648431050150018, 0.5708771755820827, 0.7807577283758866, 0.15381933513440582, 0.4334698727256373, 0.5177090795416581, 0.4794486196417558, 0.5189450916491056, 0.1653381648816561, 0.5176295732197009, 0.9344847139559294, 0.35415664472078023, 0.9134572367919118, 0.4788095574629935, 0.4899907363088507, 0.4205007553100586, 0.5151067532991108, 0.44196143903230367, 0.9391333303953472, 0.4871464277568617, 0.5181368777626438, 0.9423973560333252, 0.9155892510163157, 0.5167832123605829, 0.6524534225463867, 0.4176035429302015, 0.9063580726322374, 0.4464966623406661, 0.45373329363371195, 0.9029047928358379, 0.9010564904463918, 0.45521761241712067, 0.49816362481368215, 0.8560515830391332, 0.16812881670500102]
+2026-11-06 12:39:28,550, INFO: Saved Frequency explanation for sample with index 0 to:
+results\project1_resnet\GunPoint\frequency\explanations\IG_spec\plots\relevance_index_0_class_1_frequency_points.png
+2026-11-06 12:39:28,929, INFO: Saved Frequency explanation for sample with index 1 to:
+results\project1_resnet\GunPoint\frequency\explanations\IG_spec\plots\relevance_index_1_class_1_frequency_points.png
+2026-11-06 12:39:29,302, INFO: Saved Frequency explanation for sample with index 2 to:
+results\project1_resnet\GunPoint\frequency\explanations\IG_spec\plots\relevance_index_2_class_1_frequency_points.png
+2026-11-06 12:39:41,119, INFO: Sparseness: [0.9482792485098538, 0.9538502151351234, 0.9385415248464792, 0.8930016224132469, 0.928667942315102, 0.8972556848172328, 0.9371844927692271, 0.9323157789991184, 0.6803483002070462, 0.8731498489101718, 0.9433584418311951, 0.9494553550070353, 0.9438733378487424, 0.6614963591197632, 0.8922990295751102, 0.9436405264114678, 0.9316774415538304, 0.9364528043409542, 0.9125115854280762, 0.9072512098200435, 0.9365186468566918, 0.948885525019725, 0.9400997017411558, 0.9289499289869634, 0.9089497739818606, 0.9473962263834323, 0.9387628427659793, 0.9460162658662419, 0.948932374216601, 0.9462102493847465, 0.9390003885608728, 0.9477027626390457, 0.9216591710405906, 0.905662308044752, 0.9225202288111228, 0.9472889728036997, 0.9420142457708024, 0.8906580326023575, 0.9396988303016612, 0.7203901482562999]
+2026-11-06 12:39:41,126, INFO: Complexity: [1.6111157, 1.4737552, 1.6448922, 2.3879027, 1.7228655, 2.3299983, 1.745434, 1.7680945, 3.0098162, 2.5314453, 1.7150683, 1.5760646, 1.7041521, 3.141583, 2.386522, 1.4535363, 1.819598, 1.664301, 2.1400416, 2.250516, 1.6949544, 1.6065077, 1.7152952, 1.8115844, 2.2305691, 1.6296839, 1.7019513, 1.5256568, 1.5758724, 1.5867524, 1.6577523, 1.4419738, 1.8807827, 2.2380931, 1.8495504, 1.4673918, 1.6561058, 2.3721116, 1.6840061, 2.886612]
+2026-11-06 12:39:47,322, INFO: Saved Frequency explanation for sample with index 0 to:
+results\project1_resnet\GunPoint\frequency\explanations\Occlusion_spec\plots\relevance_index_0_class_1_frequency_points.png
+2026-11-06 12:39:47,992, INFO: Saved Frequency explanation for sample with index 1 to:
+results\project1_resnet\GunPoint\frequency\explanations\Occlusion_spec\plots\relevance_index_1_class_1_frequency_points.png
+2026-11-06 12:39:48,555, INFO: Saved Frequency explanation for sample with index 2 to:
+results\project1_resnet\GunPoint\frequency\explanations\Occlusion_spec\plots\relevance_index_2_class_1_frequency_points.png
+2026-11-06 12:39:55,773, INFO: Sparseness: [0.8879173311008665, 0.8821549820741567, 0.9192859898377626, 0.8158725922674199, 0.8909238688058196, 0.9108325979682844, 0.8256174379283415, 0.9057430693005651, 0.5432888314252768, 0.8383388007696396, 0.8767061765395235, 0.8716651753447027, 0.8717603304163841, 0.5399871784489891, 0.8625191876504351, 0.9219811228052484, 0.7839154131193631, 0.9255037585304018, 0.868249978381209, 0.8755409889153185, 0.8202286049326944, 0.8746163178994875, 0.8531061406671075, 0.9210966332649154, 0.8780391067003523, 0.8744743841522801, 0.915610142800091, 0.920361230031189, 0.8789522711368999, 0.8666737883207025, 0.8078494074768746, 0.9036334567391376, 0.7690474068119677, 0.8917515697543583, 0.9241348136664552, 0.9285503483989478, 0.8258124117187815, 0.8751554369214011, 0.8308078502695662, 0.5541152420426245]
+2026-11-06 12:39:55,779, INFO: Complexity: [2.4188058, 2.4610898, 2.035514, 2.9334245, 2.3045862, 2.2006428, 2.8583295, 2.230168, 3.8143845, 2.8007839, 2.5161788, 2.5230408, 2.5615947, 3.8123517, 2.565995, 2.035097, 3.0594919, 1.9871011, 2.5845513, 2.5309548, 2.8990264, 2.5303695, 2.6866877, 1.970447, 2.4946783, 2.5335271, 2.1106339, 2.0568657, 2.5017214, 2.5921478, 2.9706292, 2.2765017, 3.1329134, 2.3961725, 2.0183475, 1.9372637, 2.8408325, 2.5401478, 2.8105326, 3.7966065]
+2026-11-06 12:40:02,584, INFO: Saved Frequency explanation for sample with index 0 to:
+results\project1_resnet\GunPoint\frequency\explanations\IG_fft_mean\plots\relevance_index_0_class_1_frequency_points.png
+2026-11-06 12:40:02,880, INFO: Saved Frequency explanation for sample with index 1 to:
+results\project1_resnet\GunPoint\frequency\explanations\IG_fft_mean\plots\relevance_index_1_class_1_frequency_points.png
+2026-11-06 12:40:03,171, INFO: Saved Frequency explanation for sample with index 2 to:
+results\project1_resnet\GunPoint\frequency\explanations\IG_fft_mean\plots\relevance_index_2_class_1_frequency_points.png
+2026-11-06 12:40:12,337, INFO: Sparseness: [0.7002706195652034, 0.6789243750555649, 0.668131301120341, 0.6979153510504916, 0.6411671188195388, 0.7212142656663909, 0.6905956596058983, 0.7219490262196694, 0.12185838832254414, 0.6458142109840002, 0.6987830062004461, 0.6542652110057494, 0.673292481652121, 0.13288381174381117, 0.709274113408078, 0.7249460456662944, 0.6309980853521051, 0.6985314361483204, 0.7494906782261054, 0.7257732256577782, 0.6614931989552589, 0.6770840402214869, 0.6869859547086512, 0.6828025409769083, 0.7703034457403733, 0.6845424195045491, 0.7024543631476867, 0.6990578419086919, 0.7042948081051945, 0.6857881555821429, 0.645118719835322, 0.6959913071092078, 0.6433860803746612, 0.7378983236306723, 0.7247589011684583, 0.6652866444688569, 0.6492962124855892, 0.7317743752815097, 0.6729247533123742, 0.18712324249108492]
+2026-11-06 12:40:12,341, INFO: Complexity: [3.4162579, 3.4798167, 3.505193, 3.405678, 3.581113, 3.2883167, 3.4402795, 3.3336937, 4.2977333, 3.5622535, 3.4185743, 3.5533924, 3.5053833, 4.2918944, 3.3082802, 3.327111, 3.628459, 3.4060767, 3.2280629, 3.3195393, 3.5310245, 3.491691, 3.451156, 3.471057, 3.1420717, 3.4583268, 3.3992448, 3.4083307, 3.4050047, 3.445706, 3.5757928, 3.414168, 3.5867233, 3.272987, 3.3094487, 3.5099826, 3.5631273, 3.2810009, 3.5078802, 4.268341]
+2026-11-06 12:40:13,794, INFO: Frequency Perturbation: [0.49822842447381266, 0.3948524876644737, 0.434674714740954, 0.3345031236347399, 0.3464980376394171, 0.3673784356368216, 0.4931399696751645, 0.38721195020173726, 0.08265997234143707, 0.36669023413407176, 0.44250322643079254, 0.419249133059853, 0.389621935392681, 0.06820337395918996, 0.37013304860968343, 0.4080459695113333, 0.48604116941753184, 0.37833454734400696, 0.3689658014397872, 0.37659825776752676, 0.4336560399908769, 0.4310639531988847, 0.5377616882324219, 0.360117560938785, 0.3983436885632967, 0.4145317077636719, 0.407257080078125, 0.38156188161749593, 0.4117680097881117, 0.43414783477783203, 0.4224489111649362, 0.40989715174624797, 0.3887420955457186, 0.4015064239501953, 0.4039395984850431, 0.3604423121402138, 0.45271180805407074, 0.3971446187872636, 0.5054897007189298, 0.08882592853746918]
+2026-11-06 12:40:19,917, INFO: Saved Frequency explanation for sample with index 0 to:
+results\project1_resnet\GunPoint\frequency\explanations\IG_spec_mean\plots\relevance_index_0_class_1_frequency_points.png
+2026-11-06 12:40:20,333, INFO: Saved Frequency explanation for sample with index 1 to:
+results\project1_resnet\GunPoint\frequency\explanations\IG_spec_mean\plots\relevance_index_1_class_1_frequency_points.png
+2026-11-06 12:40:20,617, INFO: Saved Frequency explanation for sample with index 2 to:
+results\project1_resnet\GunPoint\frequency\explanations\IG_spec_mean\plots\relevance_index_2_class_1_frequency_points.png
+2026-11-06 12:40:29,143, INFO: Sparseness: [0.9146135354662748, 0.9198482499579148, 0.8876956855439213, 0.8873277023184893, 0.8908521940694022, 0.9099528345823322, 0.8853219547609759, 0.8848042076116237, 0.5428645549784512, 0.8887098800271056, 0.9164697858390288, 0.9089570031533086, 0.913751291567908, 0.5469268017444694, 0.9130674195136772, 0.9019115372125859, 0.8811277443029725, 0.8885087028700593, 0.8951493507983026, 0.9133725657307861, 0.9013645137612973, 0.9139172670240279, 0.8976314499868695, 0.8896620766067578, 0.9006314507514469, 0.9101824703746012, 0.9008396230110521, 0.9001833602838454, 0.9110709300842249, 0.9001022135666227, 0.9064903759282437, 0.8884316558132778, 0.8710159854022907, 0.9095899127600026, 0.880397915102002, 0.900150421142504, 0.9005494089030439, 0.9046714202271117, 0.8771258067951588, 0.5421747382828251]
+2026-11-06 12:40:29,146, INFO: Complexity: [2.1217535, 2.0383532, 2.4001596, 2.4238207, 2.3796227, 2.1875947, 2.342084, 2.4391723, 3.6459367, 2.3713644, 2.1309667, 2.1907237, 2.1594822, 3.6880689, 2.1164114, 2.1859763, 2.3956563, 2.395947, 2.349838, 2.1612918, 2.1840563, 2.1509914, 2.253997, 2.3688145, 2.3100708, 2.1855214, 2.2717922, 2.2712915, 2.1379168, 2.2469337, 2.1573853, 2.3132138, 2.4142914, 2.2162704, 2.5041428, 2.279011, 2.1174102, 2.2114532, 2.4375446, 3.641334]
+2026-11-06 12:40:32,730, INFO: Saved Frequency explanation for sample with index 0 to:
+results\project1_resnet\GunPoint\frequency\explanations\Occlusion_spec_mean\plots\relevance_index_0_class_1_frequency_points.png
+2026-11-06 12:40:33,032, INFO: Saved Frequency explanation for sample with index 1 to:
+results\project1_resnet\GunPoint\frequency\explanations\Occlusion_spec_mean\plots\relevance_index_1_class_1_frequency_points.png
+2026-11-06 12:40:33,303, INFO: Saved Frequency explanation for sample with index 2 to:
+results\project1_resnet\GunPoint\frequency\explanations\Occlusion_spec_mean\plots\relevance_index_2_class_1_frequency_points.png
+2026-11-06 12:40:38,923, INFO: Sparseness: [0.8629205806387398, 0.8749891182396806, 0.8558750788504412, 0.8323412940399709, 0.7752713518993511, 0.888451922946501, 0.8664988404675177, 0.8309319712501411, 0.6514000909941867, 0.864549075564822, 0.8734662415413331, 0.8671677904693913, 0.8653358908072113, 0.6480569846655475, 0.8754966666938284, 0.8750731872294317, 0.8490927694873932, 0.8818544281753133, 0.8529983888241796, 0.8819008232957467, 0.8709988601303812, 0.8645985091965702, 0.9058829040579334, 0.8512560499162124, 0.8709145468673828, 0.8659333815089283, 0.8773243698043289, 0.8734672979950873, 0.8657798541111366, 0.8553557014989428, 0.8625202682734393, 0.859263144006823, 0.8231770353527603, 0.8969434760202125, 0.8825450161925562, 0.8866208123309011, 0.8907728575209762, 0.8827205271389645, 0.846486261649274, 0.6613124994646681]
+2026-11-06 12:40:38,929, INFO: Complexity: [2.5940993, 2.5251067, 2.6788547, 2.842875, 3.107057, 2.3613522, 2.6024675, 2.8236482, 3.4841082, 2.6039686, 2.535349, 2.5816267, 2.5998592, 3.4870923, 2.4942021, 2.5430436, 2.7023287, 2.463254, 2.6812875, 2.4784758, 2.5166, 2.5909333, 2.1674716, 2.712652, 2.5418086, 2.5908456, 2.5175624, 2.549418, 2.5985982, 2.666887, 2.585787, 2.6458185, 2.825624, 2.3404055, 2.4751918, 2.4262383, 2.3209622, 2.4717124, 2.7291431, 3.4551847]
+2026-11-06 12:40:39,358, INFO: Saved Frequency explanation for sample with index 0 to:
+results\project1_resnet\GunPoint\frequency\explanations\Random\plots\relevance_index_0_class_1_frequency_points.png
+2026-11-06 12:40:39,704, INFO: Saved Frequency explanation for sample with index 1 to:
+results\project1_resnet\GunPoint\frequency\explanations\Random\plots\relevance_index_1_class_1_frequency_points.png
+2026-11-06 12:40:39,983, INFO: Saved Frequency explanation for sample with index 2 to:
+results\project1_resnet\GunPoint\frequency\explanations\Random\plots\relevance_index_2_class_1_frequency_points.png
+2026-11-06 12:40:42,905, INFO: Sparseness: [0.28069364296169724, 0.29279563386647817, 0.28836841639984484, 0.30794192707565193, 0.31409707038534856, 0.2954203247230504, 0.2819396192029202, 0.3075304503354715, 0.3299732533209702, 0.3244188117356294, 0.39844532556376355, 0.32606104762124, 0.34959989679652165, 0.32489691874927035, 0.40679445072456516, 0.33562254403968045, 0.34479242514661684, 0.3084078198046696, 0.3383414071279486, 0.353736630298077, 0.38600281819294835, 0.3195009185275795, 0.3191994092246787, 0.2933116985238558, 0.3565894725378061, 0.305301215482522, 0.3535980472199168, 0.3192135082451216, 0.3602447740850533, 0.34189709823917136, 0.3206002693634556, 0.33543093844207916, 0.3342466767278578, 0.30324012299106234, 0.3400066107123593, 0.29318231198284245, 0.38126437042570666, 0.32557613881197484, 0.34832297052071665, 0.2932013350741588]
+2026-11-06 12:40:42,911, INFO: Complexity: [4.187824, 4.1783175, 4.1692414, 4.16065, 4.1544366, 4.183622, 4.1883116, 4.1527076, 4.1314783, 4.1405563, 4.063748, 4.1486087, 4.1208305, 4.1599746, 4.0484567, 4.127412, 4.12465, 4.162478, 4.133655, 4.1194534, 4.078136, 4.1478257, 4.150283, 4.185077, 4.1113896, 4.1643343, 4.1188393, 4.1496844, 4.1070676, 4.1292977, 4.146247, 4.1334367, 4.139823, 4.168863, 4.140733, 4.1862726, 4.0874963, 4.1508083, 4.1161914, 4.1734767]
+2026-11-06 12:40:44,259, INFO: Frequency Perturbation: [0.34892860211824117, 0.058944099827816565, 0.12486598366185242, 0.05344942996376434, 0.7383027578655041, 0.3324108625713148, 0.4056804556595651, 0.2591158214368319, 0.02928061234323598, 0.19386181078459086, 0.7637436515406558, 0.16564921328895965, 0.8266349968157316, 0.04522353724429484, 0.29129976975290395, 0.4139574452450401, 0.15207591809724508, 0.4247007369995117, 0.2162513230976305, 0.09367731997841278, 0.4487775501451994, 0.5416847028230366, 0.7062424609535618, 0.675025412910863, 0.05397917094983551, 0.551707669308311, 0.1544865056088096, 0.02971970407586344, 0.46057294544420746, 0.22852199955990438, 0.2655935789409437, 0.6234259103473865, 0.36392563267758016, 0.04366985120271383, 0.6626684038262618, 0.5351402885035464, 0.06722400062962586, 0.1046018098530016, 0.5390045266402395, 0.016798019409179688]
+2026-11-06 12:40:57,108, INFO: Loading UCR/UEA dataset 'ECG200' via sktime…
+2026-11-06 12:40:57,138, INFO: Loaded UCR dataset 'ECG200' — 200 samples
+2026-11-06 12:40:57,139, INFO: Label classes (index -> name): {0: '-1', 1: '1'}
+2026-11-06 12:40:57,143, INFO: Training data shape: (120, 1, 96)
+2026-11-06 12:40:57,143, INFO: Test data shape: (40, 1, 96)
+2026-11-06 12:40:57,143, INFO: Validation data shape: (40, 1, 96)
+2026-11-06 12:40:57,153, INFO: Splits saved to results\project1_resnet\ECG200\time\splits
+2026-11-06 12:40:57,829, INFO: Epoch  1/150  loss: 0.5105  acc: 0.7833  val_loss: 0.6878
+2026-11-06 12:40:57,830, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\ECG200\time\ResNet_epoch_1.pt
+2026-11-06 12:40:58,414, INFO: Epoch  2/150  loss: 0.3101  acc: 0.8917  val_loss: 0.6008
+2026-11-06 12:40:58,416, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\ECG200\time\ResNet_epoch_2.pt
+2026-11-06 12:40:59,037, INFO: Epoch  3/150  loss: 0.2290  acc: 0.9500  val_loss: 0.3538
+2026-11-06 12:40:59,041, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\ECG200\time\ResNet_epoch_3.pt
+2026-11-06 12:40:59,638, INFO: Epoch  4/150  loss: 0.2182  acc: 0.9083  val_loss: 0.4844
+2026-11-06 12:41:00,203, INFO: Epoch  5/150  loss: 0.1731  acc: 0.9417  val_loss: 1.8104
+2026-11-06 12:41:00,810, INFO: Epoch  6/150  loss: 0.1414  acc: 0.9667  val_loss: 0.3125
+2026-11-06 12:41:00,813, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\ECG200\time\ResNet_epoch_6.pt
+2026-11-06 12:41:01,483, INFO: Epoch  7/150  loss: 0.1040  acc: 0.9750  val_loss: 0.2789
+2026-11-06 12:41:01,487, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\ECG200\time\ResNet_epoch_7.pt
+2026-11-06 12:41:02,322, INFO: Epoch  8/150  loss: 0.0847  acc: 0.9833  val_loss: 0.3454
+2026-11-06 12:41:02,968, INFO: Epoch  9/150  loss: 0.0666  acc: 0.9917  val_loss: 0.2663
+2026-11-06 12:41:02,973, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\ECG200\time\ResNet_epoch_9.pt
+2026-11-06 12:41:03,751, INFO: Epoch 10/150  loss: 0.0505  acc: 0.9917  val_loss: 0.2339
+2026-11-06 12:41:03,754, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\ECG200\time\ResNet_epoch_10.pt
+2026-11-06 12:41:04,347, INFO: Epoch 11/150  loss: 0.0442  acc: 0.9917  val_loss: 0.2718
+2026-11-06 12:41:04,930, INFO: Epoch 12/150  loss: 0.0403  acc: 0.9917  val_loss: 0.2763
+2026-11-06 12:41:05,490, INFO: Epoch 13/150  loss: 0.0644  acc: 0.9750  val_loss: 2.1458
+2026-11-06 12:41:06,091, INFO: Epoch 14/150  loss: 0.0841  acc: 0.9750  val_loss: 0.5670
+2026-11-06 12:41:06,609, INFO: Epoch 15/150  loss: 0.1186  acc: 0.9500  val_loss: 1.2963
+2026-11-06 12:41:07,387, INFO: Epoch 16/150  loss: 0.1333  acc: 0.9667  val_loss: 0.1608
+2026-11-06 12:41:07,390, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\ECG200\time\ResNet_epoch_16.pt
+2026-11-06 12:41:08,076, INFO: Epoch 17/150  loss: 0.1127  acc: 0.9583  val_loss: 0.8070
+2026-11-06 12:41:08,719, INFO: Epoch 18/150  loss: 0.0461  acc: 1.0000  val_loss: 0.2247
+2026-11-06 12:41:09,273, INFO: Epoch 19/150  loss: 0.0449  acc: 0.9917  val_loss: 0.2977
+2026-11-06 12:41:09,850, INFO: Epoch 20/150  loss: 0.0498  acc: 0.9917  val_loss: 1.3991
+2026-11-06 12:41:10,420, INFO: Epoch 21/150  loss: 0.0243  acc: 1.0000  val_loss: 0.2421
+2026-11-06 12:41:11,043, INFO: Epoch 22/150  loss: 0.0246  acc: 1.0000  val_loss: 0.4559
+2026-11-06 12:41:11,745, INFO: Epoch 23/150  loss: 0.0325  acc: 1.0000  val_loss: 0.3061
+2026-11-06 12:41:12,482, INFO: Epoch 24/150  loss: 0.0193  acc: 1.0000  val_loss: 0.5286
+2026-11-06 12:41:13,582, INFO: Epoch 25/150  loss: 0.0199  acc: 0.9917  val_loss: 0.4907
+2026-11-06 12:41:14,214, INFO: Epoch 26/150  loss: 0.0146  acc: 1.0000  val_loss: 0.9251
+2026-11-06 12:41:14,796, INFO: Epoch 27/150  loss: 0.0097  acc: 1.0000  val_loss: 0.7346
+2026-11-06 12:41:15,387, INFO: Epoch 28/150  loss: 0.0057  acc: 1.0000  val_loss: 0.8333
+2026-11-06 12:41:15,934, INFO: Epoch 29/150  loss: 0.0044  acc: 1.0000  val_loss: 0.9541
+2026-11-06 12:41:16,519, INFO: Epoch 30/150  loss: 0.0030  acc: 1.0000  val_loss: 0.8344
+2026-11-06 12:41:17,048, INFO: Epoch 31/150  loss: 0.0026  acc: 1.0000  val_loss: 0.6971
+2026-11-06 12:41:17,048, INFO: Early stopping at epoch 31 (patience=15, tol=0.0050)
+2026-11-06 12:41:17,616, INFO: Training curve saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\ECG200\time\ResNet_training_curve.png
+2026-11-06 12:41:18,012, INFO: ROC curve saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\ECG200\time\ResNet_e16_roc.png
+2026-11-06 12:41:18,287, INFO: Confusion matrix saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\ECG200\time\ResNet_e16_confusion_matrix.png
+2026-11-06 12:41:18,289, INFO: Test set results saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\ECG200\time\ResNet_e16_test_results.csv
+2026-11-06 12:41:18,293, INFO: Per-class test results saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\ECG200\time\ResNet_e16_test_per_class.csv
+2026-11-06 12:41:18,293, INFO: Test results Epoch 16: samples=40 pos=26 neg=14 | acc=0.6750 sens=0.6538 spec=0.7143 auc=0.8434 f1=0.7234 mcc=0.3516 | TP=17 TN=10 FP=4 FN=9
+2026-11-06 12:41:47,861, INFO: Saved Time explanation for sample with index 0 to:
+results\project1_resnet\ECG200\time\explanations\IG_time\plots\relevance_index_0_class_-1_points.png
+2026-11-06 12:41:48,140, INFO: Saved Time explanation for sample with index 1 to:
+results\project1_resnet\ECG200\time\explanations\IG_time\plots\relevance_index_1_class_-1_points.png
+2026-11-06 12:41:48,378, INFO: Saved Time explanation for sample with index 2 to:
+results\project1_resnet\ECG200\time\explanations\IG_time\plots\relevance_index_2_class_-1_points.png
+2026-11-06 12:41:55,337, INFO: Saved Frequency explanation for sample with index 0 to:
+results\project1_resnet\ECG200\time\explanations\IG_fft\plots\relevance_index_0_class_-1_frequency_points.png
+2026-11-06 12:41:55,567, INFO: Saved Frequency explanation for sample with index 1 to:
+results\project1_resnet\ECG200\time\explanations\IG_fft\plots\relevance_index_1_class_-1_frequency_points.png
+2026-11-06 12:41:55,804, INFO: Saved Frequency explanation for sample with index 2 to:
+results\project1_resnet\ECG200\time\explanations\IG_fft\plots\relevance_index_2_class_-1_frequency_points.png
+2026-11-06 12:42:04,547, INFO: Sparseness: [0.2958253330342445, 0.3519992170177621, 0.3816601173835936, 0.17764380968451093, 0.35172426482624114, 0.2796677806691624, 0.33059343313010503, 0.3417722597930992, 0.20787421365521266, 0.3473069987930066, 0.24288696558461043, 0.24651063159975536, 0.34928344894561325, 0.32138016870291686, 0.4005310701829245, 0.2634496091635658, 0.3009201729952664, 0.25834294360742455, 0.5224607204990609, 0.18837547233708293, 0.19165473022359802, 0.2516160891432864, 0.2879934902320657, 0.33841868161338123, 0.2291954368852207, 0.2842576849292952, 0.34677595025684765, 0.2947437331722165, 0.4300711347812942, 0.341905128845933, 0.19664345710299075, 0.28303105668915596, 0.40536006930579005, 0.39041412533752506, 0.20577548860463424, 0.39388821861141804, 0.41199476911889327, 0.251449210832374, 0.3784151145615234, 0.2544164925285315]
+2026-11-06 12:42:04,551, INFO: Complexity: [3.7527614, 3.695591, 3.658624, 3.8389783, 3.681214, 3.7668917, 3.7114785, 3.6996975, 3.8220634, 3.69071, 3.78205, 3.7901986, 3.6930661, 3.715108, 3.6176007, 3.7705677, 3.728169, 3.7789667, 3.315398, 3.8292146, 3.8330073, 3.7904124, 3.7420964, 3.701935, 3.803158, 3.7420633, 3.6977105, 3.7501612, 3.5901833, 3.707432, 3.8274746, 3.7573214, 3.6174862, 3.6422927, 3.822296, 3.6213567, 3.6112275, 3.7939992, 3.655624, 3.7881303]
+2026-11-06 12:42:05,501, INFO: Frequency Perturbation: [0.4066151809692383, 0.10918579101562498, 0.19568740844726562, 0.5223850250244141, 0.1700923156738281, 0.9357546234130859, 0.8808179092407227, 0.0695875549316406, 0.28730369567871095, 0.020760192871093763, 0.52304931640625, 0.5572666549682617, 0.864647741317749, 0.6901309394836426, 0.10315811157226562, 0.010841674804687451, 0.6371520233154297, 0.3989313125610352, 0.985003468990326, 0.8290910148620605, 0.5184696960449219, 0.532273941040039, 0.7779952621459961, 0.018422775268554736, 0.7659146308898925, 0.641192398071289, 0.03360641479492188, 0.2357284545898437, 0.0186770629882812, 0.04315391540527347, 0.48958099365234375, 0.8101138114929199, 0.06286827087402347, 0.1126358032226562, 0.06419677734374996, 0.935839638710022, 0.0726240539550781, 0.7961424827575684, 0.11261642456054688, 0.3748700714111328]
+2026-11-06 12:42:05,545, INFO: FreqRISE: explaining sample 1 / 40
+2026-11-06 12:42:08,214, INFO: FreqRISE: explaining sample 2 / 40
+2026-11-06 12:42:10,471, INFO: FreqRISE: explaining sample 3 / 40
+2026-11-06 12:42:12,743, INFO: FreqRISE: explaining sample 4 / 40
+2026-11-06 12:42:14,962, INFO: FreqRISE: explaining sample 5 / 40
+2026-11-06 12:42:17,208, INFO: FreqRISE: explaining sample 6 / 40
+2026-11-06 12:42:19,417, INFO: FreqRISE: explaining sample 7 / 40
+2026-11-06 12:42:21,636, INFO: FreqRISE: explaining sample 8 / 40
+2026-11-06 12:42:23,841, INFO: FreqRISE: explaining sample 9 / 40
+2026-11-06 12:42:26,045, INFO: FreqRISE: explaining sample 10 / 40
+2026-11-06 12:42:28,295, INFO: FreqRISE: explaining sample 11 / 40
+2026-11-06 12:42:30,521, INFO: FreqRISE: explaining sample 12 / 40
+2026-11-06 12:42:32,861, INFO: FreqRISE: explaining sample 13 / 40
+2026-11-06 12:42:35,056, INFO: FreqRISE: explaining sample 14 / 40
+2026-11-06 12:42:37,224, INFO: FreqRISE: explaining sample 15 / 40
+2026-11-06 12:42:39,494, INFO: FreqRISE: explaining sample 16 / 40
+2026-11-06 12:42:41,782, INFO: FreqRISE: explaining sample 17 / 40
+2026-11-06 12:42:43,982, INFO: FreqRISE: explaining sample 18 / 40
+2026-11-06 12:42:46,162, INFO: FreqRISE: explaining sample 19 / 40
+2026-11-06 12:42:48,334, INFO: FreqRISE: explaining sample 20 / 40
+2026-11-06 12:42:50,495, INFO: FreqRISE: explaining sample 21 / 40
+2026-11-06 12:42:52,696, INFO: FreqRISE: explaining sample 22 / 40
+2026-11-06 12:42:54,893, INFO: FreqRISE: explaining sample 23 / 40
+2026-11-06 12:42:58,381, INFO: FreqRISE: explaining sample 24 / 40
+2026-11-06 12:43:00,788, INFO: FreqRISE: explaining sample 25 / 40
+2026-11-06 12:43:04,688, INFO: FreqRISE: explaining sample 26 / 40
+2026-11-06 12:43:07,468, INFO: FreqRISE: explaining sample 27 / 40
+2026-11-06 12:43:09,936, INFO: FreqRISE: explaining sample 28 / 40
+2026-11-06 12:43:12,114, INFO: FreqRISE: explaining sample 29 / 40
+2026-11-06 12:43:14,363, INFO: FreqRISE: explaining sample 30 / 40
+2026-11-06 12:43:16,636, INFO: FreqRISE: explaining sample 31 / 40
+2026-11-06 12:43:18,935, INFO: FreqRISE: explaining sample 32 / 40
+2026-11-06 12:43:21,305, INFO: FreqRISE: explaining sample 33 / 40
+2026-11-06 12:43:23,488, INFO: FreqRISE: explaining sample 34 / 40
+2026-11-06 12:43:25,694, INFO: FreqRISE: explaining sample 35 / 40
+2026-11-06 12:43:28,018, INFO: FreqRISE: explaining sample 36 / 40
+2026-11-06 12:43:30,267, INFO: FreqRISE: explaining sample 37 / 40
+2026-11-06 12:43:32,607, INFO: FreqRISE: explaining sample 38 / 40
+2026-11-06 12:43:35,157, INFO: FreqRISE: explaining sample 39 / 40
+2026-11-06 12:43:38,304, INFO: FreqRISE: explaining sample 40 / 40
+2026-11-06 12:43:41,108, INFO: Saved Frequency explanation for sample with index 0 to:
+results\project1_resnet\ECG200\time\explanations\FreqRISE\plots\relevance_index_0_class_-1_frequency_points.png
+2026-11-06 12:43:41,364, INFO: Saved Frequency explanation for sample with index 1 to:
+results\project1_resnet\ECG200\time\explanations\FreqRISE\plots\relevance_index_1_class_-1_frequency_points.png
+2026-11-06 12:43:41,598, INFO: Saved Frequency explanation for sample with index 2 to:
+results\project1_resnet\ECG200\time\explanations\FreqRISE\plots\relevance_index_2_class_-1_frequency_points.png
+2026-11-06 12:43:43,643, INFO: FreqRISE: explaining sample 1 / 40
+2026-11-06 12:43:46,189, INFO: FreqRISE: explaining sample 2 / 40
+2026-11-06 12:43:48,701, INFO: FreqRISE: explaining sample 3 / 40
+2026-11-06 12:43:51,142, INFO: FreqRISE: explaining sample 4 / 40
+2026-11-06 12:43:53,714, INFO: FreqRISE: explaining sample 5 / 40
+2026-11-06 12:43:56,176, INFO: FreqRISE: explaining sample 6 / 40
+2026-11-06 12:43:59,002, INFO: FreqRISE: explaining sample 7 / 40
+2026-11-06 12:44:01,590, INFO: FreqRISE: explaining sample 8 / 40
+2026-11-06 12:44:04,183, INFO: FreqRISE: explaining sample 9 / 40
+2026-11-06 12:44:07,486, INFO: FreqRISE: explaining sample 10 / 40
+2026-11-06 12:44:10,426, INFO: FreqRISE: explaining sample 11 / 40
+2026-11-06 12:44:14,016, INFO: FreqRISE: explaining sample 12 / 40
+2026-11-06 12:44:16,868, INFO: FreqRISE: explaining sample 13 / 40
+2026-11-06 12:44:20,179, INFO: FreqRISE: explaining sample 14 / 40
+2026-11-06 12:44:23,849, INFO: FreqRISE: explaining sample 15 / 40
+2026-11-06 12:44:27,147, INFO: FreqRISE: explaining sample 16 / 40
+2026-11-06 12:44:30,393, INFO: FreqRISE: explaining sample 17 / 40
+2026-11-06 12:44:33,779, INFO: FreqRISE: explaining sample 18 / 40
+2026-11-06 12:44:37,018, INFO: FreqRISE: explaining sample 19 / 40
+2026-11-06 12:44:40,215, INFO: FreqRISE: explaining sample 20 / 40
+2026-11-06 12:44:43,089, INFO: FreqRISE: explaining sample 21 / 40
+2026-11-06 12:44:45,691, INFO: FreqRISE: explaining sample 22 / 40
+2026-11-06 12:44:48,502, INFO: FreqRISE: explaining sample 23 / 40
+2026-11-06 12:44:51,169, INFO: FreqRISE: explaining sample 24 / 40
+2026-11-06 12:44:54,081, INFO: FreqRISE: explaining sample 25 / 40
+2026-11-06 12:44:57,515, INFO: FreqRISE: explaining sample 26 / 40
+2026-11-06 12:45:00,151, INFO: FreqRISE: explaining sample 27 / 40
+2026-11-06 12:45:02,653, INFO: FreqRISE: explaining sample 28 / 40
+2026-11-06 12:45:05,017, INFO: FreqRISE: explaining sample 29 / 40
+2026-11-06 12:45:07,328, INFO: FreqRISE: explaining sample 30 / 40
+2026-11-06 12:45:09,600, INFO: FreqRISE: explaining sample 31 / 40
+2026-11-06 12:45:11,834, INFO: FreqRISE: explaining sample 32 / 40
+2026-11-06 12:45:14,154, INFO: FreqRISE: explaining sample 33 / 40
+2026-11-06 12:45:16,411, INFO: FreqRISE: explaining sample 34 / 40
+2026-11-06 12:45:18,622, INFO: FreqRISE: explaining sample 35 / 40
+2026-11-06 12:45:20,853, INFO: FreqRISE: explaining sample 36 / 40
+2026-11-06 12:45:23,138, INFO: FreqRISE: explaining sample 37 / 40
+2026-11-06 12:45:25,345, INFO: FreqRISE: explaining sample 38 / 40
+2026-11-06 12:45:27,657, INFO: FreqRISE: explaining sample 39 / 40
+2026-11-06 12:45:30,187, INFO: FreqRISE: explaining sample 40 / 40
+2026-11-06 12:45:32,543, INFO: FreqRISE: explaining sample 1 / 40
+2026-11-06 12:45:34,760, INFO: FreqRISE: explaining sample 2 / 40
+2026-11-06 12:45:37,428, INFO: FreqRISE: explaining sample 3 / 40
+2026-11-06 12:45:39,809, INFO: FreqRISE: explaining sample 4 / 40
+2026-11-06 12:45:42,091, INFO: FreqRISE: explaining sample 5 / 40
+2026-11-06 12:45:44,290, INFO: FreqRISE: explaining sample 6 / 40
+2026-11-06 12:45:46,442, INFO: FreqRISE: explaining sample 7 / 40
+2026-11-06 12:45:49,006, INFO: FreqRISE: explaining sample 8 / 40
+2026-11-06 12:45:51,409, INFO: FreqRISE: explaining sample 9 / 40
+2026-11-06 12:45:55,170, INFO: FreqRISE: explaining sample 10 / 40
+2026-11-06 12:45:57,940, INFO: FreqRISE: explaining sample 11 / 40
+2026-11-06 12:46:00,714, INFO: FreqRISE: explaining sample 12 / 40
+2026-11-06 12:46:03,269, INFO: FreqRISE: explaining sample 13 / 40
+2026-11-06 12:46:05,955, INFO: FreqRISE: explaining sample 14 / 40
+2026-11-06 12:46:08,737, INFO: FreqRISE: explaining sample 15 / 40
+2026-11-06 12:46:10,996, INFO: FreqRISE: explaining sample 16 / 40
+2026-11-06 12:46:13,480, INFO: FreqRISE: explaining sample 17 / 40
+2026-11-06 12:46:16,193, INFO: FreqRISE: explaining sample 18 / 40
+2026-11-06 12:46:19,168, INFO: FreqRISE: explaining sample 19 / 40
+2026-11-06 12:46:21,365, INFO: FreqRISE: explaining sample 20 / 40
+2026-11-06 12:46:23,508, INFO: FreqRISE: explaining sample 21 / 40
+2026-11-06 12:46:25,942, INFO: FreqRISE: explaining sample 22 / 40
+2026-11-06 12:46:28,295, INFO: FreqRISE: explaining sample 23 / 40
+2026-11-06 12:46:30,602, INFO: FreqRISE: explaining sample 24 / 40
+2026-11-06 12:46:32,869, INFO: FreqRISE: explaining sample 25 / 40
+2026-11-06 12:46:35,732, INFO: FreqRISE: explaining sample 26 / 40
+2026-11-06 12:46:38,720, INFO: FreqRISE: explaining sample 27 / 40
+2026-11-06 12:46:41,452, INFO: FreqRISE: explaining sample 28 / 40
+2026-11-06 12:46:44,139, INFO: FreqRISE: explaining sample 29 / 40
+2026-11-06 12:46:46,662, INFO: FreqRISE: explaining sample 30 / 40
+2026-11-06 12:46:49,168, INFO: FreqRISE: explaining sample 31 / 40
+2026-11-06 12:46:51,485, INFO: FreqRISE: explaining sample 32 / 40
+2026-11-06 12:46:53,786, INFO: FreqRISE: explaining sample 33 / 40
+2026-11-06 12:46:56,585, INFO: FreqRISE: explaining sample 34 / 40
+2026-11-06 12:46:59,078, INFO: FreqRISE: explaining sample 35 / 40
+2026-11-06 12:47:01,817, INFO: FreqRISE: explaining sample 36 / 40
+2026-11-06 12:47:04,380, INFO: FreqRISE: explaining sample 37 / 40
+2026-11-06 12:47:06,829, INFO: FreqRISE: explaining sample 38 / 40
+2026-11-06 12:47:09,419, INFO: FreqRISE: explaining sample 39 / 40
+2026-11-06 12:47:12,068, INFO: FreqRISE: explaining sample 40 / 40
+2026-11-06 12:47:14,476, INFO: Sparseness: [0.16813171727073797, 0.11902116531667423, 0.09075873328940456, 0.5393799051696311, 0.1199292177183051, 0.5864913681394185, 0.5788178602095294, 0.1113627884116803, 0.4854006049093451, 0.09068757150036713, 0.512343989636637, 0.41593541137002915, 0.10172276449893854, 0.5402115423578233, 0.0828068068866436, 0.20064642105507602, 0.5246292313014912, 0.40808565535566055, 0.6155416889000067, 0.5711769471959391, 0.5047505527519274, 0.6069246737127235, 0.5313626379743103, 0.0969330115020438, 0.5269142696678393, 0.45370202354513134, 0.09156403484992778, 0.08758066197910971, 0.09811034861621776, 0.09322424881925626, 0.49901955338123294, 0.47837427521292836, 0.4146013697415014, 0.23195250987412852, 0.2706417223106198, 0.6148061966718844, 0.09303235267048501, 0.4902399529070218, 0.15712559686164948, 0.2996737527785261]
+2026-11-06 12:47:14,480, INFO: Complexity: [3.8108935, 3.8348222, 3.8378105, 3.378647, 3.829221, 3.287504, 3.2042787, 3.8357234, 3.500493, 3.8409166, 3.4427035, 3.608437, 3.8404546, 3.3998642, 3.84102, 3.7867193, 3.3861833, 3.6071334, 2.9515147, 3.3137894, 3.4618392, 3.2441263, 3.4159129, 3.8409169, 3.4042366, 3.5526023, 3.8414094, 3.8415117, 3.8403997, 3.840397, 3.4701636, 3.5145552, 3.5743728, 3.750156, 3.7217355, 3.0727787, 3.840439, 3.4939158, 3.8173964, 3.738857]
+2026-11-06 12:47:15,357, INFO: Frequency Perturbation: [0.8048832321166992, 0.7326030731201172, 0.8094296073913574, 0.7737409973144531, 0.3073880004882813, 0.881487979888916, 0.9883026421070099, 0.17973876953125, 0.5381462860107422, 0.8216326522827149, 0.7844578742980957, 0.6959275245666504, 0.7945727729797363, 0.7761029815673828, 0.4886866760253906, 0.17564743041992192, 0.9321720600128174, 0.5954486846923828, 0.9852627754211426, 0.9360890626907349, 0.707152099609375, 0.8837372875213623, 0.7474249649047852, 0.8295097160339355, 0.9113962364196777, 0.7049149322509766, 0.5632423782348632, 0.5618628692626952, 0.6911537551879883, 0.749569320678711, 0.6886663818359375, 0.7557910156250001, 0.10564865112304689, 0.416303596496582, 0.6538180541992187, 0.951691312789917, 0.009747695922851518, 0.7725582504272461, 0.29270393371582026, 0.7475794982910156]
+2026-11-06 12:47:24,035, INFO: Saved Frequency explanation for sample with index 0 to:
+results\project1_resnet\ECG200\time\explanations\IG_spec\plots\relevance_index_0_class_-1_frequency_points.png
+2026-11-06 12:47:24,333, INFO: Saved Frequency explanation for sample with index 1 to:
+results\project1_resnet\ECG200\time\explanations\IG_spec\plots\relevance_index_1_class_-1_frequency_points.png
+2026-11-06 12:47:24,678, INFO: Saved Frequency explanation for sample with index 2 to:
+results\project1_resnet\ECG200\time\explanations\IG_spec\plots\relevance_index_2_class_-1_frequency_points.png
+2026-11-06 12:47:34,420, INFO: Sparseness: [0.6501027561348592, 0.7374245642665442, 0.7818541309961398, 0.6606693672456165, 0.8077292620979918, 0.7317783142345711, 0.8433414920660479, 0.7982425924698572, 0.5903825861978653, 0.8478102448189415, 0.6753126507403924, 0.6552055217476344, 0.7504585979734323, 0.719711002388727, 0.8172155075714818, 0.6624326976740478, 0.7344417933453601, 0.6113320535067934, 0.9393590006945413, 0.776000870755554, 0.6732674383951501, 0.6851948668672815, 0.7180479992400541, 0.7950764939723414, 0.7525049591742526, 0.6698892768583891, 0.7905475187850907, 0.6894155949599658, 0.8135504024620551, 0.8004518342230929, 0.6442192321659573, 0.710532573733334, 0.7190212827540928, 0.7218911239039018, 0.6656388082758229, 0.8274719865654098, 0.8366089370273002, 0.7066663197316521, 0.7554828100718682, 0.6835656222872918]
+2026-11-06 12:47:34,424, INFO: Complexity: [3.1252427, 2.7387276, 2.459953, 3.1042426, 2.4172113, 2.8614037, 1.9540068, 2.5099723, 3.2690065, 1.9685792, 3.065412, 3.102078, 2.743069, 2.909805, 2.3368914, 3.0968108, 2.6771135, 3.2103198, 0.84588295, 2.5293412, 3.069535, 3.0090039, 2.9218946, 2.4797437, 2.5609396, 3.082508, 2.512423, 3.0194416, 2.3964407, 2.4299278, 3.1522045, 2.950436, 2.888304, 2.9031847, 3.0813043, 2.0810966, 2.2799923, 2.962817, 2.7782638, 3.027409]
+2026-11-06 12:47:37,732, INFO: Saved Frequency explanation for sample with index 0 to:
+results\project1_resnet\ECG200\time\explanations\Occlusion_spec\plots\relevance_index_0_class_-1_frequency_points.png
+2026-11-06 12:47:38,097, INFO: Saved Frequency explanation for sample with index 1 to:
+results\project1_resnet\ECG200\time\explanations\Occlusion_spec\plots\relevance_index_1_class_-1_frequency_points.png
+2026-11-06 12:47:38,446, INFO: Saved Frequency explanation for sample with index 2 to:
+results\project1_resnet\ECG200\time\explanations\Occlusion_spec\plots\relevance_index_2_class_-1_frequency_points.png
+2026-11-06 12:47:42,910, INFO: Sparseness: [0.5653838497135465, 0.6598382536378996, 0.742394096692941, 0.5733344813552095, 0.734938086000324, 0.6550305803471217, 0.6493421871548012, 0.7207434871966735, 0.4997038564241267, 0.7548236743513775, 0.6185344837997986, 0.539917240146575, 0.689967845566162, 0.6463407601721541, 0.733685447776521, 0.6759915409863021, 0.6027277068756959, 0.46843264177554794, 0.8423710582676907, 0.6229855760434231, 0.6138285207976928, 0.7262037252523532, 0.6539867865484734, 0.7576675274744694, 0.6568056518853865, 0.6684048342362866, 0.6835197918575078, 0.6560219883127033, 0.7671239707483816, 0.7571187761298146, 0.6746690824837396, 0.6668768576522015, 0.7817411073104922, 0.6510413417013519, 0.6470791848983163, 0.7335733461619608, 0.7779553320622228, 0.6157378750430503, 0.6876319211286681, 0.5990956747397699]
+2026-11-06 12:47:42,914, INFO: Complexity: [3.3404837, 3.0783818, 2.831487, 3.2718322, 2.8340604, 3.1072679, 3.1093175, 2.9013827, 3.460318, 2.7677214, 3.221585, 3.352923, 3.0078626, 3.0732367, 2.8409953, 3.0396464, 3.257367, 3.528506, 2.3075166, 3.1845918, 3.2268088, 2.8031113, 3.111205, 2.7616405, 3.1183507, 3.0206041, 3.011058, 3.1055038, 2.721461, 2.7708557, 3.0116427, 3.075043, 2.6322627, 3.1110337, 3.1455445, 2.7982922, 2.6626053, 3.2247014, 2.987352, 3.236562]
+2026-11-06 12:47:50,012, INFO: Saved Frequency explanation for sample with index 0 to:
+results\project1_resnet\ECG200\time\explanations\IG_fft_mean\plots\relevance_index_0_class_-1_frequency_points.png
+2026-11-06 12:47:50,253, INFO: Saved Frequency explanation for sample with index 1 to:
+results\project1_resnet\ECG200\time\explanations\IG_fft_mean\plots\relevance_index_1_class_-1_frequency_points.png
+2026-11-06 12:47:50,507, INFO: Saved Frequency explanation for sample with index 2 to:
+results\project1_resnet\ECG200\time\explanations\IG_fft_mean\plots\relevance_index_2_class_-1_frequency_points.png
+2026-11-06 12:47:59,001, INFO: Sparseness: [0.3387768083375615, 0.4000988633083972, 0.4421569681304646, 0.1606439296120175, 0.3105142408754828, 0.24230532290163528, 0.35907644037240566, 0.4422223070941886, 0.25704290346261327, 0.45505105129315043, 0.2773872956884886, 0.27218817043322746, 0.33195133788656306, 0.3287002316157415, 0.3705005456123165, 0.3467190288592835, 0.3331317958349751, 0.2593584020708504, 0.2593810887704684, 0.3431006116442864, 0.1688872258721008, 0.31144847965127653, 0.21532756220419233, 0.3058765771912683, 0.26803321542879, 0.27327130159816887, 0.3137437121340617, 0.2708433611221582, 0.4974528163513314, 0.4230418297772352, 0.23636700631196048, 0.2298664385753847, 0.4819737539686389, 0.2721340004274189, 0.22725312332755324, 0.3299394367215063, 0.5031890040177595, 0.2721560527704995, 0.39955937308423617, 0.30812607774488415]
+2026-11-06 12:47:59,005, INFO: Complexity: [3.7044628, 3.6115916, 3.5681918, 3.8455799, 3.7295434, 3.8001404, 3.6819637, 3.5736077, 3.7887888, 3.5427203, 3.7696269, 3.7659442, 3.7109356, 3.7169836, 3.666576, 3.6832147, 3.7117517, 3.7721825, 3.78038, 3.684804, 3.841449, 3.7384572, 3.8197246, 3.7379684, 3.776742, 3.775464, 3.738244, 3.768282, 3.4726796, 3.6004739, 3.796852, 3.7998707, 3.5077345, 3.759988, 3.8039541, 3.6986716, 3.463038, 3.7712317, 3.6230552, 3.7295272]
+2026-11-06 12:47:59,897, INFO: Frequency Perturbation: [0.4869400787353516, 0.27935195922851563, 0.6063055419921874, 0.37036510467529293, 0.21733932495117192, 0.7316129302978516, 0.633691635131836, 0.39633392333984374, 0.1688031005859375, 0.36385761260986327, 0.11324821472167967, 0.6845907211303711, 0.23017745971679693, 0.6763483428955078, 0.6913820266723633, 0.32526718139648436, 0.7615635871887207, 0.32482696533203126, 0.5361435699462891, 0.5626434326171875, 0.21973457336425783, 0.7994531631469727, 0.4645121765136718, 0.09856758117675779, 0.8272125625610351, 0.46064186096191406, 0.14077491760253902, 0.08067016601562504, 0.33318138122558594, 0.31904541015625, 0.3376162719726562, 0.42235107421874996, 0.09351150512695316, 0.03299636840820308, 0.4894873046875, 0.7357653808593749, 0.08475578308105469, 0.5227140045166015, 0.3349339294433594, 0.6291236877441406]
+2026-11-06 12:48:06,647, INFO: Saved Frequency explanation for sample with index 0 to:
+results\project1_resnet\ECG200\time\explanations\IG_spec_mean\plots\relevance_index_0_class_-1_frequency_points.png
+2026-11-06 12:48:06,894, INFO: Saved Frequency explanation for sample with index 1 to:
+results\project1_resnet\ECG200\time\explanations\IG_spec_mean\plots\relevance_index_1_class_-1_frequency_points.png
+2026-11-06 12:48:07,138, INFO: Saved Frequency explanation for sample with index 2 to:
+results\project1_resnet\ECG200\time\explanations\IG_spec_mean\plots\relevance_index_2_class_-1_frequency_points.png
+2026-11-06 12:48:15,460, INFO: Sparseness: [0.7087998162932235, 0.7688603758047792, 0.7725775725334949, 0.6132235757021005, 0.7686501816526581, 0.7362764418821495, 0.7311868786806413, 0.7920895435863622, 0.6106125366779289, 0.7704808920139229, 0.6754641521374546, 0.611235655876606, 0.7885303499305597, 0.6850955918177162, 0.7577244284376323, 0.8055686158245451, 0.6397649132978679, 0.5576574817984069, 0.7467050541344441, 0.7629639259293391, 0.6645430775450631, 0.6692829629970248, 0.716780602209765, 0.7328037606376059, 0.7257250437506545, 0.6504621873920766, 0.7502033680860659, 0.8164642549074066, 0.7878444555721397, 0.7559742614262278, 0.6455135379743027, 0.6996704956861851, 0.8386773408482324, 0.7601431432922382, 0.7726393193752507, 0.7662814232763349, 0.8174382544000455, 0.716922448206785, 0.7094925252759573, 0.6647146508577708]
+2026-11-06 12:48:15,465, INFO: Complexity: [2.9447587, 2.7222836, 2.7013645, 3.208702, 2.629173, 2.800771, 2.84689, 2.6122353, 3.2189634, 2.71888, 3.0449743, 3.2243352, 2.5111706, 2.9734662, 2.7713068, 2.4719625, 3.1537056, 3.3549755, 2.8024683, 2.729417, 3.0781147, 3.0073361, 2.8983078, 2.8359716, 2.8159595, 3.1127794, 2.7859926, 2.4012105, 2.6166947, 2.7593482, 3.118189, 2.9430416, 2.230242, 2.7240696, 2.6852217, 2.688393, 2.2937045, 2.9150295, 2.944042, 3.0920694]
+2026-11-06 12:48:17,571, INFO: Saved Frequency explanation for sample with index 0 to:
+results\project1_resnet\ECG200\time\explanations\Occlusion_spec_mean\plots\relevance_index_0_class_-1_frequency_points.png
+2026-11-06 12:48:17,816, INFO: Saved Frequency explanation for sample with index 1 to:
+results\project1_resnet\ECG200\time\explanations\Occlusion_spec_mean\plots\relevance_index_1_class_-1_frequency_points.png
+2026-11-06 12:48:18,087, INFO: Saved Frequency explanation for sample with index 2 to:
+results\project1_resnet\ECG200\time\explanations\Occlusion_spec_mean\plots\relevance_index_2_class_-1_frequency_points.png
+2026-11-06 12:48:21,955, INFO: Sparseness: [0.538124250505856, 0.6607700744501889, 0.6763714012986, 0.41805715786161324, 0.6979173732307776, 0.6247307221368475, 0.6919736890792308, 0.642348150580138, 0.42900216402308017, 0.7131101985235715, 0.5492298134034748, 0.48876562909378435, 0.6955580642209112, 0.536850404800567, 0.6999900411315274, 0.6538999533074364, 0.644057133940095, 0.3860616869333334, 0.7290159830543177, 0.6421639370798435, 0.510252811537743, 0.6070718651180219, 0.5028044912331132, 0.7248812172833476, 0.6448057651759735, 0.5446368340596437, 0.5684997842386554, 0.6761720898799316, 0.7678673673401416, 0.7424044893956613, 0.4433400366621722, 0.6070532810478932, 0.7942374323335752, 0.6267186221376803, 0.6113039317483094, 0.6563198934502396, 0.7792805742207356, 0.6408535402608428, 0.5984686244935117, 0.5631746940900373]
+2026-11-06 12:48:21,958, INFO: Complexity: [3.403674, 3.1028786, 3.0516884, 3.5870428, 2.9554312, 3.20338, 2.9980967, 3.1394875, 3.5785704, 2.9240837, 3.3720682, 3.4977522, 2.9973328, 3.3951454, 2.9619825, 3.0784564, 3.1534529, 3.6469858, 2.8689966, 3.1414979, 3.447387, 3.2329352, 3.4724507, 2.8830361, 3.119282, 3.373657, 3.304082, 3.061499, 2.7184873, 2.8288996, 3.5443962, 3.2466242, 2.5665674, 3.1971045, 3.2373252, 3.0988336, 2.5885997, 3.1527996, 3.2666733, 3.328718]
+2026-11-06 12:48:22,340, INFO: Saved Frequency explanation for sample with index 0 to:
+results\project1_resnet\ECG200\time\explanations\Random\plots\relevance_index_0_class_-1_frequency_points.png
+2026-11-06 12:48:22,574, INFO: Saved Frequency explanation for sample with index 1 to:
+results\project1_resnet\ECG200\time\explanations\Random\plots\relevance_index_1_class_-1_frequency_points.png
+2026-11-06 12:48:22,869, INFO: Saved Frequency explanation for sample with index 2 to:
+results\project1_resnet\ECG200\time\explanations\Random\plots\relevance_index_2_class_-1_frequency_points.png
+2026-11-06 12:48:24,826, INFO: Sparseness: [0.2573859923543214, 0.2655954154076959, 0.3392271631193723, 0.2983977891456166, 0.2944925854866363, 0.31670917139529015, 0.296510992862428, 0.3003805785699163, 0.3018917342474882, 0.2679693201207763, 0.25762979686909615, 0.3491439503868091, 0.29226277493625064, 0.32706594855499727, 0.33277090285410477, 0.3675907674671293, 0.38235001536851204, 0.33348998120175277, 0.3213093411046435, 0.35692564191520487, 0.32496381673879204, 0.3306575983959004, 0.4178570989533892, 0.3579490815950542, 0.33209359291506, 0.37012076340057454, 0.2951902343027567, 0.30720568200815973, 0.33876326591475137, 0.38698387531919026, 0.3037350866045028, 0.3951435535014729, 0.288848868989816, 0.36452433281742447, 0.27963058250196726, 0.32904504113942123, 0.3262168353942562, 0.3228824729127673, 0.36583107053044434, 0.29961721258562807]
+2026-11-06 12:48:24,830, INFO: Complexity: [3.7514775, 3.7779098, 3.6950767, 3.7263029, 3.722004, 3.7145655, 3.7294328, 3.736916, 3.7398326, 3.7661672, 3.7598703, 3.6732116, 3.7215197, 3.7019618, 3.6984963, 3.6427464, 3.651455, 3.6965215, 3.7194514, 3.666655, 3.7174459, 3.7150426, 3.5925794, 3.6496744, 3.6976326, 3.6610775, 3.7366962, 3.7236497, 3.691951, 3.6481276, 3.7222037, 3.6275628, 3.7390156, 3.6587682, 3.7549798, 3.7009547, 3.7110217, 3.708341, 3.6667788, 3.725803]
+2026-11-06 12:48:25,856, INFO: Frequency Perturbation: [0.522276725769043, 0.7561360168457031, 0.11649238586425781, 0.4069259643554688, 0.20446594238281246, 0.36602603912353515, 0.6711462402343751, 0.17168945312499995, 0.21934371948242193, 0.07444641113281247, 0.11739067077636722, 0.4268276977539063, 0.2645858001708984, 0.5345981216430664, 0.06072837829589839, 0.44943416595458985, 0.41552062988281246, 0.30216934204101564, 0.5842574310302735, 0.1688716125488281, 0.2146512603759766, 0.4662443923950196, 0.43597011566162114, 0.0951934051513672, 0.5325205612182617, 0.1861465454101563, 0.018054504394531268, 0.1738859558105469, 0.024210891723632777, 0.011088027954101576, 0.24845954895019529, 0.5294480895996094, 0.31463798522949216, 0.32377471923828127, 0.5702351760864257, 0.27853309631347656, 0.05872077941894527, 0.5040494918823242, 0.7022894859313965, 0.23892204284667973]
+2026-11-06 12:48:26,524, INFO: Epoch  1/150  loss: 0.4688  acc: 0.7750  val_loss: 0.6612
+2026-11-06 12:48:26,526, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\ECG200\frequency\ResNet_epoch_1.pt
+2026-11-06 12:48:27,305, INFO: Epoch  2/150  loss: 0.2959  acc: 0.9000  val_loss: 0.4642
+2026-11-06 12:48:27,308, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\ECG200\frequency\ResNet_epoch_2.pt
+2026-11-06 12:48:27,876, INFO: Epoch  3/150  loss: 0.1932  acc: 0.9250  val_loss: 0.3320
+2026-11-06 12:48:27,879, INFO: Saving model to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\ECG200\frequency\ResNet_epoch_3.pt
+2026-11-06 12:48:28,303, INFO: Epoch  4/150  loss: 0.1392  acc: 0.9583  val_loss: 0.3851
+2026-11-06 12:48:28,745, INFO: Epoch  5/150  loss: 0.0932  acc: 0.9833  val_loss: 0.8838
+2026-11-06 12:48:29,306, INFO: Epoch  6/150  loss: 0.0838  acc: 0.9750  val_loss: 1.5259
+2026-11-06 12:48:29,768, INFO: Epoch  7/150  loss: 0.1444  acc: 0.9417  val_loss: 0.3282
+2026-11-06 12:48:30,137, INFO: Epoch  8/150  loss: 0.0893  acc: 0.9833  val_loss: 1.7678
+2026-11-06 12:48:30,553, INFO: Epoch  9/150  loss: 0.1126  acc: 0.9500  val_loss: 1.5735
+2026-11-06 12:48:30,894, INFO: Epoch 10/150  loss: 0.1244  acc: 0.9500  val_loss: 0.3965
+2026-11-06 12:48:31,243, INFO: Epoch 11/150  loss: 0.0861  acc: 0.9750  val_loss: 1.1253
+2026-11-06 12:48:31,632, INFO: Epoch 12/150  loss: 0.1038  acc: 0.9333  val_loss: 1.0755
+2026-11-06 12:48:32,001, INFO: Epoch 13/150  loss: 0.1208  acc: 0.9583  val_loss: 0.4561
+2026-11-06 12:48:32,333, INFO: Epoch 14/150  loss: 0.0822  acc: 0.9833  val_loss: 0.9515
+2026-11-06 12:48:32,646, INFO: Epoch 15/150  loss: 0.0745  acc: 0.9833  val_loss: 0.4288
+2026-11-06 12:48:33,037, INFO: Epoch 16/150  loss: 0.0602  acc: 0.9750  val_loss: 0.5973
+2026-11-06 12:48:33,387, INFO: Epoch 17/150  loss: 0.0391  acc: 0.9833  val_loss: 0.5402
+2026-11-06 12:48:33,737, INFO: Epoch 18/150  loss: 0.0210  acc: 1.0000  val_loss: 0.4143
+2026-11-06 12:48:33,737, INFO: Early stopping at epoch 18 (patience=15, tol=0.0050)
+2026-11-06 12:48:34,279, INFO: Training curve saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\ECG200\frequency\ResNet_training_curve.png
+2026-11-06 12:48:34,673, INFO: ROC curve saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\ECG200\frequency\ResNet_e3_roc.png
+2026-11-06 12:48:34,939, INFO: Confusion matrix saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\ECG200\frequency\ResNet_e3_confusion_matrix.png
+2026-11-06 12:48:34,941, INFO: Test set results saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\ECG200\frequency\ResNet_e3_test_results.csv
+2026-11-06 12:48:34,943, INFO: Per-class test results saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_resnet\ECG200\frequency\ResNet_e3_test_per_class.csv
+2026-11-06 12:48:34,943, INFO: Test results Epoch 3: samples=40 pos=26 neg=14 | acc=0.8500 sens=1.0000 spec=0.5714 auc=0.9423 f1=0.8966 mcc=0.6814 | TP=26 TN=8 FP=6 FN=0
+2026-11-06 12:48:51,403, INFO: Saved Time explanation for sample with index 0 to:
+results\project1_resnet\ECG200\frequency\explanations\IG_time\plots\relevance_index_0_class_1_points.png
+2026-11-06 12:48:51,643, INFO: Saved Time explanation for sample with index 1 to:
+results\project1_resnet\ECG200\frequency\explanations\IG_time\plots\relevance_index_1_class_1_points.png
+2026-11-06 12:48:51,924, INFO: Saved Time explanation for sample with index 2 to:
+results\project1_resnet\ECG200\frequency\explanations\IG_time\plots\relevance_index_2_class_1_points.png
+2026-11-06 12:48:56,184, INFO: Saved Frequency explanation for sample with index 0 to:
+results\project1_resnet\ECG200\frequency\explanations\IG_fft\plots\relevance_index_0_class_1_frequency_points.png
+2026-11-06 12:48:56,415, INFO: Saved Frequency explanation for sample with index 1 to:
+results\project1_resnet\ECG200\frequency\explanations\IG_fft\plots\relevance_index_1_class_1_frequency_points.png
+2026-11-06 12:48:56,642, INFO: Saved Frequency explanation for sample with index 2 to:
+results\project1_resnet\ECG200\frequency\explanations\IG_fft\plots\relevance_index_2_class_1_frequency_points.png
+2026-11-06 12:49:01,470, INFO: Sparseness: [0.3504031243851062, 0.44239052072038704, 0.5062494891013803, 0.37439477670639837, 0.5523748290030867, 0.3509756221184425, 0.47588557415824145, 0.6331001597069108, 0.38339217352063304, 0.5352371079992144, 0.3767690717455051, 0.4186995480341677, 0.3998509343884729, 0.35691578724374157, 0.6056121088048051, 0.42758332724622905, 0.5343678992876654, 0.4552157138317986, 0.6348144776189254, 0.49653244340273966, 0.4146796412347872, 0.4344063964999685, 0.36862792797220056, 0.43847638174725406, 0.42644884402216193, 0.43259385267618966, 0.5637313478872579, 0.44811903235574263, 0.45813789701227453, 0.5369019570103253, 0.40638172791737115, 0.41754863985311946, 0.2754473072367922, 0.3805004647070236, 0.4282542953889841, 0.5071253209387339, 0.46536140999584547, 0.36445678404335213, 0.4866553695119852, 0.44860817350021026]
+2026-11-06 12:49:01,476, INFO: Complexity: [3.6854634, 3.572276, 3.4590592, 3.6405568, 3.3644395, 3.690224, 3.4772234, 3.1532366, 3.6413171, 3.3706646, 3.6544936, 3.5804317, 3.6315253, 3.65714, 3.250498, 3.5937355, 3.4100595, 3.5143785, 3.1681454, 3.4427223, 3.6027062, 3.5579188, 3.6456459, 3.557133, 3.568393, 3.549884, 3.3099306, 3.5595613, 3.5021877, 3.3701994, 3.6037734, 3.587684, 3.762865, 3.6432588, 3.5554059, 3.4307442, 3.535214, 3.6630356, 3.4856372, 3.5403025]
+2026-11-06 12:49:02,070, INFO: Frequency Perturbation: [0.4299271392822266, 0.4994058990478516, 0.46793884277343745, 0.42740112304687505, 0.49437870025634767, 0.45352218627929686, 0.5148174285888671, 0.5235441970825195, 0.32532501220703125, 0.4602635955810547, 0.36154132843017583, 0.3945536804199219, 0.45887023925781245, 0.43179828643798823, 0.5263179016113282, 0.48775520324707033, 0.5157354736328126, 0.359936752319336, 0.5255182647705079, 0.5044096755981445, 0.4287632751464844, 0.4572734451293945, 0.4377681732177734, 0.5279924774169922, 0.5025899124145508, 0.3981819915771484, 0.47485755920410155, 0.47507514953613283, 0.459240951538086, 0.4641477203369141, 0.3723751449584961, 0.4534989166259765, 0.5215374374389649, 0.46118984222412107, 0.429310302734375, 0.527960433959961, 0.4464111709594727, 0.46759437561035155, 0.48325416564941404, 0.39680686950683597]
+2026-11-06 12:49:02,098, INFO: FreqRISE: explaining sample 1 / 40
+2026-11-06 12:49:03,799, INFO: FreqRISE: explaining sample 2 / 40
+2026-11-06 12:49:05,390, INFO: FreqRISE: explaining sample 3 / 40
+2026-11-06 12:49:06,979, INFO: FreqRISE: explaining sample 4 / 40
+2026-11-06 12:49:08,532, INFO: FreqRISE: explaining sample 5 / 40
+2026-11-06 12:49:10,062, INFO: FreqRISE: explaining sample 6 / 40
+2026-11-06 12:49:11,652, INFO: FreqRISE: explaining sample 7 / 40
+2026-11-06 12:49:13,311, INFO: FreqRISE: explaining sample 8 / 40
+2026-11-06 12:49:14,860, INFO: FreqRISE: explaining sample 9 / 40
+2026-11-06 12:49:16,398, INFO: FreqRISE: explaining sample 10 / 40
+2026-11-06 12:49:18,026, INFO: FreqRISE: explaining sample 11 / 40
+2026-11-06 12:49:19,685, INFO: FreqRISE: explaining sample 12 / 40
+2026-11-06 12:49:21,573, INFO: FreqRISE: explaining sample 13 / 40
+2026-11-06 12:49:23,155, INFO: FreqRISE: explaining sample 14 / 40
+2026-11-06 12:49:24,740, INFO: FreqRISE: explaining sample 15 / 40
+2026-11-06 12:49:26,294, INFO: FreqRISE: explaining sample 16 / 40
+2026-11-06 12:49:27,904, INFO: FreqRISE: explaining sample 17 / 40
+2026-11-06 12:49:29,619, INFO: FreqRISE: explaining sample 18 / 40
+2026-11-06 12:49:31,292, INFO: FreqRISE: explaining sample 19 / 40
+2026-11-06 12:49:33,008, INFO: FreqRISE: explaining sample 20 / 40
+2026-11-06 12:49:34,657, INFO: FreqRISE: explaining sample 21 / 40
+2026-11-06 12:49:36,314, INFO: FreqRISE: explaining sample 22 / 40
+2026-11-06 12:49:37,965, INFO: FreqRISE: explaining sample 23 / 40
+2026-11-06 12:49:39,609, INFO: FreqRISE: explaining sample 24 / 40
+2026-11-06 12:49:41,295, INFO: FreqRISE: explaining sample 25 / 40
+2026-11-06 12:49:42,936, INFO: FreqRISE: explaining sample 26 / 40
+2026-11-06 12:49:44,640, INFO: FreqRISE: explaining sample 27 / 40
+2026-11-06 12:49:46,235, INFO: FreqRISE: explaining sample 28 / 40
+2026-11-06 12:49:47,831, INFO: FreqRISE: explaining sample 29 / 40
+2026-11-06 12:49:49,997, INFO: FreqRISE: explaining sample 30 / 40
+2026-11-06 12:49:51,747, INFO: FreqRISE: explaining sample 31 / 40
+2026-11-06 12:49:53,395, INFO: FreqRISE: explaining sample 32 / 40
+2026-11-06 12:49:55,325, INFO: FreqRISE: explaining sample 33 / 40
+2026-11-06 12:49:57,031, INFO: FreqRISE: explaining sample 34 / 40
+2026-11-06 12:49:58,673, INFO: FreqRISE: explaining sample 35 / 40
+2026-11-06 12:50:00,555, INFO: FreqRISE: explaining sample 36 / 40
+2026-11-06 12:50:02,672, INFO: FreqRISE: explaining sample 37 / 40
+2026-11-06 12:50:04,810, INFO: FreqRISE: explaining sample 38 / 40
+2026-11-06 12:50:06,736, INFO: FreqRISE: explaining sample 39 / 40
+2026-11-06 12:50:08,597, INFO: FreqRISE: explaining sample 40 / 40
+2026-11-06 12:50:10,770, INFO: Saved Frequency explanation for sample with index 0 to:
+results\project1_resnet\ECG200\frequency\explanations\FreqRISE\plots\relevance_index_0_class_1_frequency_points.png
+2026-11-06 12:50:11,025, INFO: Saved Frequency explanation for sample with index 1 to:
+results\project1_resnet\ECG200\frequency\explanations\FreqRISE\plots\relevance_index_1_class_1_frequency_points.png
+2026-11-06 12:50:11,260, INFO: Saved Frequency explanation for sample with index 2 to:
+results\project1_resnet\ECG200\frequency\explanations\FreqRISE\plots\relevance_index_2_class_1_frequency_points.png
+2026-11-06 12:50:12,453, INFO: FreqRISE: explaining sample 1 / 40
+2026-11-06 12:50:14,404, INFO: FreqRISE: explaining sample 2 / 40
+2026-11-06 12:50:16,250, INFO: FreqRISE: explaining sample 3 / 40
+2026-11-06 12:50:17,819, INFO: FreqRISE: explaining sample 4 / 40
+2026-11-06 12:50:19,467, INFO: FreqRISE: explaining sample 5 / 40
+2026-11-06 12:50:21,145, INFO: FreqRISE: explaining sample 6 / 40
+2026-11-06 12:50:22,778, INFO: FreqRISE: explaining sample 7 / 40
+2026-11-06 12:50:24,366, INFO: FreqRISE: explaining sample 8 / 40
+2026-11-06 12:50:26,018, INFO: FreqRISE: explaining sample 9 / 40
+2026-11-06 12:50:27,675, INFO: FreqRISE: explaining sample 10 / 40
+2026-11-06 12:50:29,413, INFO: FreqRISE: explaining sample 11 / 40
+2026-11-06 12:50:31,219, INFO: FreqRISE: explaining sample 12 / 40
+2026-11-06 12:50:32,845, INFO: FreqRISE: explaining sample 13 / 40
+2026-11-06 12:50:34,395, INFO: FreqRISE: explaining sample 14 / 40
+2026-11-06 12:50:36,084, INFO: FreqRISE: explaining sample 15 / 40
+2026-11-06 12:50:37,688, INFO: FreqRISE: explaining sample 16 / 40
+2026-11-06 12:50:39,328, INFO: FreqRISE: explaining sample 17 / 40
+2026-11-06 12:50:41,076, INFO: FreqRISE: explaining sample 18 / 40
+2026-11-06 12:50:42,751, INFO: FreqRISE: explaining sample 19 / 40
+2026-11-06 12:50:44,380, INFO: FreqRISE: explaining sample 20 / 40
+2026-11-06 12:50:46,016, INFO: FreqRISE: explaining sample 21 / 40
+2026-11-06 12:50:48,815, INFO: FreqRISE: explaining sample 22 / 40
+2026-11-06 12:50:51,159, INFO: FreqRISE: explaining sample 23 / 40
+2026-11-06 12:50:52,920, INFO: FreqRISE: explaining sample 24 / 40
+2026-11-06 12:50:54,671, INFO: FreqRISE: explaining sample 25 / 40
+2026-11-06 12:50:56,709, INFO: FreqRISE: explaining sample 26 / 40
+2026-11-06 12:50:58,773, INFO: FreqRISE: explaining sample 27 / 40
+2026-11-06 12:51:00,772, INFO: FreqRISE: explaining sample 28 / 40
+2026-11-06 12:51:02,590, INFO: FreqRISE: explaining sample 29 / 40
+2026-11-06 12:51:04,546, INFO: FreqRISE: explaining sample 30 / 40
+2026-11-06 12:51:06,222, INFO: FreqRISE: explaining sample 31 / 40
+2026-11-06 12:51:07,894, INFO: FreqRISE: explaining sample 32 / 40
+2026-11-06 12:51:09,555, INFO: FreqRISE: explaining sample 33 / 40
+2026-11-06 12:51:11,217, INFO: FreqRISE: explaining sample 34 / 40
+2026-11-06 12:51:12,912, INFO: FreqRISE: explaining sample 35 / 40
+2026-11-06 12:51:14,757, INFO: FreqRISE: explaining sample 36 / 40
+2026-11-06 12:51:16,571, INFO: FreqRISE: explaining sample 37 / 40
+2026-11-06 12:51:18,092, INFO: FreqRISE: explaining sample 38 / 40
+2026-11-06 12:51:19,661, INFO: FreqRISE: explaining sample 39 / 40
+2026-11-06 12:51:21,425, INFO: FreqRISE: explaining sample 40 / 40
+2026-11-06 12:51:23,241, INFO: FreqRISE: explaining sample 1 / 40
+2026-11-06 12:51:24,865, INFO: FreqRISE: explaining sample 2 / 40
+2026-11-06 12:51:26,447, INFO: FreqRISE: explaining sample 3 / 40
+2026-11-06 12:51:28,074, INFO: FreqRISE: explaining sample 4 / 40
+2026-11-06 12:51:29,680, INFO: FreqRISE: explaining sample 5 / 40
+2026-11-06 12:51:31,248, INFO: FreqRISE: explaining sample 6 / 40
+2026-11-06 12:51:32,882, INFO: FreqRISE: explaining sample 7 / 40
+2026-11-06 12:51:34,444, INFO: FreqRISE: explaining sample 8 / 40
+2026-11-06 12:51:36,031, INFO: FreqRISE: explaining sample 9 / 40
+2026-11-06 12:51:37,650, INFO: FreqRISE: explaining sample 10 / 40
+2026-11-06 12:51:39,174, INFO: FreqRISE: explaining sample 11 / 40
+2026-11-06 12:51:40,952, INFO: FreqRISE: explaining sample 12 / 40
+2026-11-06 12:51:42,717, INFO: FreqRISE: explaining sample 13 / 40
+2026-11-06 12:51:44,646, INFO: FreqRISE: explaining sample 14 / 40
+2026-11-06 12:51:46,179, INFO: FreqRISE: explaining sample 15 / 40
+2026-11-06 12:51:47,782, INFO: FreqRISE: explaining sample 16 / 40
+2026-11-06 12:51:49,319, INFO: FreqRISE: explaining sample 17 / 40
+2026-11-06 12:51:51,088, INFO: FreqRISE: explaining sample 18 / 40
+2026-11-06 12:51:52,992, INFO: FreqRISE: explaining sample 19 / 40
+2026-11-06 12:51:54,630, INFO: FreqRISE: explaining sample 20 / 40
+2026-11-06 12:51:56,217, INFO: FreqRISE: explaining sample 21 / 40
+2026-11-06 12:51:57,874, INFO: FreqRISE: explaining sample 22 / 40
+2026-11-06 12:51:59,565, INFO: FreqRISE: explaining sample 23 / 40
+2026-11-06 12:52:01,194, INFO: FreqRISE: explaining sample 24 / 40
+2026-11-06 12:52:02,885, INFO: FreqRISE: explaining sample 25 / 40
+2026-11-06 12:52:04,530, INFO: FreqRISE: explaining sample 26 / 40
+2026-11-06 12:52:06,201, INFO: FreqRISE: explaining sample 27 / 40
+2026-11-06 12:52:07,873, INFO: FreqRISE: explaining sample 28 / 40
+2026-11-06 12:52:09,677, INFO: FreqRISE: explaining sample 29 / 40
+2026-11-06 12:52:11,329, INFO: FreqRISE: explaining sample 30 / 40
+2026-11-06 12:52:12,947, INFO: FreqRISE: explaining sample 31 / 40
+2026-11-06 12:52:14,648, INFO: FreqRISE: explaining sample 32 / 40
+2026-11-06 12:52:16,352, INFO: FreqRISE: explaining sample 33 / 40
+2026-11-06 12:52:17,924, INFO: FreqRISE: explaining sample 34 / 40
+2026-11-06 12:52:19,643, INFO: FreqRISE: explaining sample 35 / 40
+2026-11-06 12:52:21,290, INFO: FreqRISE: explaining sample 36 / 40
+2026-11-06 12:52:22,945, INFO: FreqRISE: explaining sample 37 / 40
+2026-11-06 12:52:25,027, INFO: FreqRISE: explaining sample 38 / 40
+2026-11-06 12:52:26,839, INFO: FreqRISE: explaining sample 39 / 40
+2026-11-06 12:52:28,618, INFO: FreqRISE: explaining sample 40 / 40
+2026-11-06 12:52:30,425, INFO: Sparseness: [0.5388466443824751, 0.5496775293162006, 0.5704480713270077, 0.6105347730129492, 0.5889154053373078, 0.5731825128178863, 0.6133423325511829, 0.6229026472180265, 0.48883209032032415, 0.4225672332345847, 0.528659386991806, 0.5550689209279349, 0.13574731175662794, 0.6073729786542351, 0.6710318116818168, 0.5903215835714688, 0.5799950164721513, 0.4661092919075138, 0.6009639492804332, 0.5576683563002118, 0.5448289907959494, 0.5855159735812857, 0.655698179846943, 0.2394868368096517, 0.5385445641967571, 0.6954900670642127, 0.23423839579113756, 0.44797927363340007, 0.6074922290705568, 0.12145689061334031, 0.5538889556859821, 0.507567638931689, 0.3674508928253941, 0.51989993061864, 0.46257564713326865, 0.5848730317471017, 0.11878779752454091, 0.5456356662140914, 0.5400509453823719, 0.550914153492784]
+2026-11-06 12:52:30,429, INFO: Complexity: [3.3916504, 3.3652167, 3.3143208, 3.1938002, 3.2410827, 3.3092687, 3.017547, 3.1876962, 3.4837842, 3.5865467, 3.4103522, 3.3509295, 3.8326623, 3.2335427, 3.0077941, 3.2829177, 3.2059207, 3.5039184, 3.10683, 3.2529263, 3.3725033, 3.2076128, 3.1156847, 3.7380667, 3.3318617, 2.9742637, 3.754546, 3.4887776, 3.1145885, 3.8283365, 3.352502, 3.4463594, 3.6097891, 3.4413123, 3.503257, 3.0806656, 3.8311083, 3.3718672, 3.3769882, 3.3259592]
+2026-11-06 12:52:30,960, INFO: Frequency Perturbation: [0.5092047882080077, 0.4813575744628906, 0.5162313842773438, 0.504412612915039, 0.5058142852783203, 0.48781299591064453, 0.5296990966796875, 0.5205479049682618, 0.468953971862793, 0.4566342544555664, 0.47048934936523434, 0.5020920944213867, 0.5332250213623047, 0.4915436172485351, 0.5239910507202148, 0.5253272247314453, 0.522093620300293, 0.4805774688720703, 0.5328402328491211, 0.5152623748779297, 0.48494880676269536, 0.5065612030029296, 0.49383369445800784, 0.4988909530639648, 0.5172480010986329, 0.48888435363769533, 0.5648378372192383, 0.5088592910766602, 0.47877586364746094, 0.5593123626708985, 0.48266906738281246, 0.49388923645019533, 0.6362442016601563, 0.4669740676879883, 0.5105114746093751, 0.5350306701660157, 0.7287994575500488, 0.4750099563598633, 0.4943346786499023, 0.5102151107788087]
+2026-11-06 12:52:35,403, INFO: Saved Frequency explanation for sample with index 0 to:
+results\project1_resnet\ECG200\frequency\explanations\IG_spec\plots\relevance_index_0_class_1_frequency_points.png
+2026-11-06 12:52:35,747, INFO: Saved Frequency explanation for sample with index 1 to:
+results\project1_resnet\ECG200\frequency\explanations\IG_spec\plots\relevance_index_1_class_1_frequency_points.png
+2026-11-06 12:52:36,060, INFO: Saved Frequency explanation for sample with index 2 to:
+results\project1_resnet\ECG200\frequency\explanations\IG_spec\plots\relevance_index_2_class_1_frequency_points.png
+2026-11-06 12:52:41,988, INFO: Sparseness: [0.7208982602968148, 0.7779642561968839, 0.841708500547561, 0.832235793457023, 0.8752900378480244, 0.8315942960976356, 0.9007656125662726, 0.8873987474302053, 0.7576474340129726, 0.8875606981156549, 0.7931793133635268, 0.7993232728490134, 0.8391194355897907, 0.8259849519383516, 0.9065283841094632, 0.830940507069418, 0.8878917850675727, 0.8127513185209762, 0.9328048853832542, 0.8670841628879715, 0.8066008661848133, 0.860089924542865, 0.8458893260323976, 0.8813982387048311, 0.8806477377030232, 0.8171854672306601, 0.8713974439280421, 0.8157696988684647, 0.9038194772575708, 0.882022997959915, 0.7935276789311433, 0.8301812225255571, 0.7405426763479923, 0.7903984059050393, 0.7937689271125776, 0.9021701484947401, 0.8854554329228064, 0.8086036699842765, 0.850654725100305, 0.7994218061083792]
+2026-11-06 12:52:41,992, INFO: Complexity: [2.906469, 2.6642232, 2.3056006, 2.2972536, 1.9743546, 2.3729324, 1.7096516, 1.9243999, 2.7553864, 1.6832479, 2.5971003, 2.4723797, 2.3410366, 2.3344657, 1.7098662, 2.3579557, 1.8063691, 2.4472337, 1.2543273, 2.0032322, 2.5278308, 2.1074371, 2.236801, 1.9752997, 1.8550816, 2.390721, 2.088009, 2.381535, 1.6968629, 1.8708458, 2.5731637, 2.374627, 2.786291, 2.5983696, 2.5939283, 1.5935824, 1.949962, 2.480029, 2.2411814, 2.4918547]
+2026-11-06 12:52:43,432, INFO: Saved Frequency explanation for sample with index 0 to:
+results\project1_resnet\ECG200\frequency\explanations\Occlusion_spec\plots\relevance_index_0_class_1_frequency_points.png
+2026-11-06 12:52:43,711, INFO: Saved Frequency explanation for sample with index 1 to:
+results\project1_resnet\ECG200\frequency\explanations\Occlusion_spec\plots\relevance_index_1_class_1_frequency_points.png
+2026-11-06 12:52:44,016, INFO: Saved Frequency explanation for sample with index 2 to:
+results\project1_resnet\ECG200\frequency\explanations\Occlusion_spec\plots\relevance_index_2_class_1_frequency_points.png
+2026-11-06 12:52:46,412, INFO: Sparseness: [0.7046939818457829, 0.6574375816942503, 0.7527229496835474, 0.8076328225620177, 0.821506674776928, 0.7646620450778515, 0.8678483137024481, 0.7691864735275361, 0.7245405226138723, 0.7778750292083867, 0.7168528924017028, 0.792726607676926, 0.7827655650954612, 0.7770161282283284, 0.8538110112983668, 0.7316622707788688, 0.8158816707451638, 0.7447652896117654, 0.8872070456138622, 0.7995120799044999, 0.7023755813399094, 0.8061584525569242, 0.7643585191391677, 0.7913448401794395, 0.8234800481944484, 0.7577404659925977, 0.829444543744253, 0.779856903146971, 0.8549014549474511, 0.789914775748169, 0.7283513103688684, 0.7508251147723255, 0.6837405356627049, 0.7358348930820481, 0.7279659747430678, 0.8672552695544603, 0.8429578491233636, 0.6945591594025569, 0.7697053542378308, 0.7840466857162066]
+2026-11-06 12:52:46,416, INFO: Complexity: [2.921024, 3.0858562, 2.7649508, 2.5051692, 2.4395392, 2.7331293, 2.124946, 2.6898599, 2.8746624, 2.6350713, 2.8919923, 2.6021345, 2.6118476, 2.6781802, 2.2321668, 2.8633456, 2.4418974, 2.8056126, 1.9684637, 2.563073, 2.9505603, 2.5256119, 2.7366028, 2.6110027, 2.4329097, 2.7643583, 2.3729243, 2.589687, 2.220701, 2.5674236, 2.873872, 2.7965622, 3.0173008, 2.823879, 2.8713908, 2.0603366, 2.2961552, 2.955183, 2.701678, 2.6471174]
+2026-11-06 12:52:50,448, INFO: Saved Frequency explanation for sample with index 0 to:
+results\project1_resnet\ECG200\frequency\explanations\IG_fft_mean\plots\relevance_index_0_class_1_frequency_points.png
+2026-11-06 12:52:50,704, INFO: Saved Frequency explanation for sample with index 1 to:
+results\project1_resnet\ECG200\frequency\explanations\IG_fft_mean\plots\relevance_index_1_class_1_frequency_points.png
+2026-11-06 12:52:50,951, INFO: Saved Frequency explanation for sample with index 2 to:
+results\project1_resnet\ECG200\frequency\explanations\IG_fft_mean\plots\relevance_index_2_class_1_frequency_points.png
+2026-11-06 12:52:55,919, INFO: Sparseness: [0.38172623434597985, 0.5129524990158857, 0.49333911935529023, 0.295729435214838, 0.540735189339163, 0.373417337682923, 0.5167640911774077, 0.598535285080627, 0.319465238394246, 0.5432794297579688, 0.30297354548603866, 0.41201170693618416, 0.4639293194142586, 0.2951724491018703, 0.5015209725836925, 0.5243051708371772, 0.4266637525523493, 0.40517710837923593, 0.5285606327718112, 0.3367660148228233, 0.38803793127277836, 0.29879644540388206, 0.30238256579709394, 0.4455512886726115, 0.3273606960523557, 0.3434514981002414, 0.5192684979735971, 0.42878118705199414, 0.532053767430991, 0.5558513136679961, 0.36541631586357615, 0.36177487623788074, 0.470825911568868, 0.29469908944117373, 0.45736660663167605, 0.5416804182758801, 0.5860817685573222, 0.28486924767212674, 0.3903596030970871, 0.3917793837511659]
+2026-11-06 12:52:55,922, INFO: Complexity: [3.6522257, 3.4499454, 3.476702, 3.7434332, 3.3740761, 3.658597, 3.4479601, 3.2688928, 3.7234085, 3.3955836, 3.7449915, 3.6141834, 3.5246823, 3.737444, 3.4638546, 3.3924751, 3.5939724, 3.6115339, 3.4042854, 3.709991, 3.6490145, 3.7450743, 3.7324524, 3.563542, 3.7088065, 3.6923506, 3.4400604, 3.595696, 3.4003263, 3.3608372, 3.676891, 3.6767836, 3.5287037, 3.7351396, 3.5432339, 3.3983872, 3.2625558, 3.7533045, 3.627218, 3.6465383]
+2026-11-06 12:52:56,526, INFO: Frequency Perturbation: [0.4642649078369141, 0.48803138732910156, 0.475766372680664, 0.29346733093261723, 0.4578074264526367, 0.4020174026489258, 0.4467565155029297, 0.5178843688964844, 0.3737419891357422, 0.4658609390258789, 0.33645126342773435, 0.43087097167968746, 0.4724192428588867, 0.4433197402954101, 0.48924369812011714, 0.510571174621582, 0.4822416305541992, 0.3373146057128906, 0.3607291793823242, 0.368031005859375, 0.3874890899658203, 0.36426994323730466, 0.3786828231811523, 0.5336359024047852, 0.47756328582763674, 0.393703727722168, 0.4690359878540039, 0.4599810791015625, 0.4394294357299805, 0.4895448684692383, 0.3477391052246094, 0.39062419891357425, 0.5306455993652344, 0.23619735717773438, 0.3457170867919922, 0.443349723815918, 0.47908359527587896, 0.36626338958740234, 0.4345486450195313, 0.34516464233398436]
+2026-11-06 12:53:01,096, INFO: Saved Frequency explanation for sample with index 0 to:
+results\project1_resnet\ECG200\frequency\explanations\IG_spec_mean\plots\relevance_index_0_class_1_frequency_points.png
+2026-11-06 12:53:01,335, INFO: Saved Frequency explanation for sample with index 1 to:
+results\project1_resnet\ECG200\frequency\explanations\IG_spec_mean\plots\relevance_index_1_class_1_frequency_points.png
+2026-11-06 12:53:01,582, INFO: Saved Frequency explanation for sample with index 2 to:
+results\project1_resnet\ECG200\frequency\explanations\IG_spec_mean\plots\relevance_index_2_class_1_frequency_points.png
+2026-11-06 12:53:05,964, INFO: Sparseness: [0.8070390919542689, 0.8369041746663337, 0.8600114411708573, 0.8300469006712535, 0.866638475878969, 0.8136881347741963, 0.8663312825574859, 0.8939195591170516, 0.8055847305785343, 0.8885122665759552, 0.8044991174721137, 0.7905419977449482, 0.8823089421082851, 0.801015570727901, 0.9023504813294133, 0.8732129407162148, 0.8405597668176337, 0.8032508693931668, 0.8622314095376103, 0.8043770046634687, 0.8221603149259018, 0.8405115554185268, 0.8301905402463146, 0.8226115964348877, 0.8653148211102242, 0.7941787815676613, 0.8908960033307869, 0.8787704790715988, 0.8946982424568922, 0.882684292819787, 0.7959007918068165, 0.821689578976845, 0.809017125301159, 0.7679896742693086, 0.8361601138858193, 0.8610256200358362, 0.9030813208772307, 0.7367304229173494, 0.7729360309365246, 0.8322479986696188]
+2026-11-06 12:53:05,969, INFO: Complexity: [2.502263, 2.323583, 2.1647174, 2.2858348, 2.1401985, 2.460656, 2.1575806, 1.8392421, 2.4589512, 1.831454, 2.5157971, 2.5709317, 2.012465, 2.5245516, 1.7489008, 2.0953138, 2.2750816, 2.4904315, 2.1326346, 2.5070405, 2.414132, 2.2845516, 2.3203793, 2.4321895, 2.116424, 2.5410774, 1.8649979, 1.9580239, 1.7985954, 1.9308866, 2.5457056, 2.42518, 2.4496963, 2.7165487, 2.333766, 2.1691754, 1.7505761, 2.833365, 2.6714056, 2.2932067]
+2026-11-06 12:53:07,237, INFO: Saved Frequency explanation for sample with index 0 to:
+results\project1_resnet\ECG200\frequency\explanations\Occlusion_spec_mean\plots\relevance_index_0_class_1_frequency_points.png
+2026-11-06 12:53:07,468, INFO: Saved Frequency explanation for sample with index 1 to:
+results\project1_resnet\ECG200\frequency\explanations\Occlusion_spec_mean\plots\relevance_index_1_class_1_frequency_points.png
+2026-11-06 12:53:07,707, INFO: Saved Frequency explanation for sample with index 2 to:
+results\project1_resnet\ECG200\frequency\explanations\Occlusion_spec_mean\plots\relevance_index_2_class_1_frequency_points.png
+2026-11-06 12:53:09,744, INFO: Sparseness: [0.6988744299611277, 0.7704338458575999, 0.8252057745786151, 0.8274669723360143, 0.8046757219250635, 0.7309653844037318, 0.8041983855449747, 0.8562620920277039, 0.7459920664820339, 0.7747594428173641, 0.7075129415874242, 0.7433883527813616, 0.8493277388799353, 0.7443919879368657, 0.8589229209155222, 0.7847718262499724, 0.8307205978194057, 0.7454983131074079, 0.8076949215999938, 0.7611220155725384, 0.733397298806079, 0.7907688109945226, 0.7490348367819986, 0.8015539709682004, 0.8128458695127189, 0.7299137901755538, 0.7533129276216343, 0.8090421827778241, 0.7950441708880133, 0.8083416699564734, 0.71601582411269, 0.744857477147582, 0.7187623752490488, 0.7013291449953711, 0.7214082862789211, 0.830815822581948, 0.8664736805973987, 0.6859832246519245, 0.7407121967553153, 0.7817680264050827]
+2026-11-06 12:53:09,747, INFO: Complexity: [2.9411533, 2.7085378, 2.3932128, 2.3565168, 2.5190372, 2.853299, 2.47337, 2.2189262, 2.8141265, 2.6846917, 2.940002, 2.8156745, 2.2851562, 2.8107755, 2.2010417, 2.641802, 2.3439252, 2.813383, 2.532061, 2.7447443, 2.861856, 2.612989, 2.7970088, 2.5290964, 2.4966261, 2.8717916, 2.715737, 2.453318, 2.5883346, 2.5256371, 2.9175556, 2.8086581, 2.9023833, 2.9378462, 2.8833802, 2.3539138, 2.1408887, 2.980024, 2.7968621, 2.652291]
+2026-11-06 12:53:10,068, INFO: Saved Frequency explanation for sample with index 0 to:
+results\project1_resnet\ECG200\frequency\explanations\Random\plots\relevance_index_0_class_1_frequency_points.png
+2026-11-06 12:53:10,310, INFO: Saved Frequency explanation for sample with index 1 to:
+results\project1_resnet\ECG200\frequency\explanations\Random\plots\relevance_index_1_class_1_frequency_points.png
+2026-11-06 12:53:10,542, INFO: Saved Frequency explanation for sample with index 2 to:
+results\project1_resnet\ECG200\frequency\explanations\Random\plots\relevance_index_2_class_1_frequency_points.png
+2026-11-06 12:53:11,599, INFO: Sparseness: [0.2573859923543214, 0.2655954154076959, 0.3392271631193723, 0.2983977891456166, 0.2944925854866363, 0.31670917139529015, 0.296510992862428, 0.3003805785699163, 0.3018917342474882, 0.2679693201207763, 0.25762979686909615, 0.3491439503868091, 0.29226277493625064, 0.32706594855499727, 0.33277090285410477, 0.3675907674671293, 0.38235001536851204, 0.33348998120175277, 0.3213093411046435, 0.35692564191520487, 0.32496381673879204, 0.3306575983959004, 0.4178570989533892, 0.3579490815950542, 0.33209359291506, 0.37012076340057454, 0.2951902343027567, 0.30720568200815973, 0.33876326591475137, 0.38698387531919026, 0.3037350866045028, 0.3951435535014729, 0.288848868989816, 0.36452433281742447, 0.27963058250196726, 0.32904504113942123, 0.3262168353942562, 0.3228824729127673, 0.36583107053044434, 0.29961721258562807]
+2026-11-06 12:53:11,603, INFO: Complexity: [3.7514775, 3.7779098, 3.6950767, 3.7263029, 3.722004, 3.7145655, 3.7294328, 3.736916, 3.7398326, 3.7661672, 3.7598703, 3.6732116, 3.7215197, 3.7019618, 3.6984963, 3.6427464, 3.651455, 3.6965215, 3.7194514, 3.666655, 3.7174459, 3.7150426, 3.5925794, 3.6496744, 3.6976326, 3.6610775, 3.7366962, 3.7236497, 3.691951, 3.6481276, 3.7222037, 3.6275628, 3.7390156, 3.6587682, 3.7549798, 3.7009547, 3.7110217, 3.708341, 3.6667788, 3.725803]
+2026-11-06 12:53:12,060, INFO: Frequency Perturbation: [0.3264884185791016, 0.403735122680664, 0.3518038177490235, 0.39026874542236323, 0.4360907363891602, 0.34400596618652346, 0.3827017211914062, 0.4418611145019531, 0.20453552246093754, 0.4155509567260742, 0.22752105712890625, 0.29168159484863276, 0.46607040405273437, 0.13468856811523433, 0.4407199478149414, 0.48780605316162107, 0.33796020507812496, 0.24597335815429688, 0.2581364440917969, 0.16005836486816405, 0.2437257385253906, 0.38550079345703125, 0.3795153427124024, 0.5501848602294922, 0.17645591735839838, 0.21837036132812504, 0.4289118957519531, 0.4734658813476562, 0.47359760284423824, 0.47772888183593754, 0.2802266693115234, 0.23387641906738277, 0.5662036895751953, 0.34300148010253906, 0.36857528686523433, 0.30394676208496096, 0.44608268737792967, 0.29558006286621097, 0.2741436004638672, 0.2349516296386719]

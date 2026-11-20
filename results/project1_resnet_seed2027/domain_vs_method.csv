@@ -1,0 +1,43 @@
+kind,a,b,mean_spearman,ci_low,ci_high,dataset
+"same path, different training domain",time:IG_fft,freq:IG_fft,0.1267,0.0696,0.1832,GunPoint
+"same path, different training domain",time:FreqRISE,freq:FreqRISE,0.2053,0.1269,0.287,GunPoint
+"same path, different training domain",time:IG_spec,freq:IG_spec,0.8131,0.7689,0.8458,GunPoint
+"same path, different training domain",time:Occlusion_spec,freq:Occlusion_spec,0.6166,0.5559,0.6723,GunPoint
+"same model, different path",time:IG_fft,time:FreqRISE,0.0963,-0.0219,0.2143,GunPoint
+"same model, different path",time:IG_fft,time:IG_spec,0.6443,0.6119,0.6721,GunPoint
+"same model, different path",time:IG_fft,time:Occlusion_spec,0.7059,0.6675,0.7376,GunPoint
+"same model, different path",time:FreqRISE,time:IG_spec,0.0864,-0.0171,0.1925,GunPoint
+"same model, different path",time:FreqRISE,time:Occlusion_spec,0.1027,-0.0288,0.2315,GunPoint
+"same model, different path",time:IG_spec,time:Occlusion_spec,0.7127,0.6946,0.7299,GunPoint
+"same model, different path",freq:IG_fft,freq:FreqRISE,-0.0897,-0.1684,-0.013,GunPoint
+"same model, different path",freq:IG_fft,freq:IG_spec,0.1997,0.1469,0.2519,GunPoint
+"same model, different path",freq:IG_fft,freq:Occlusion_spec,0.0897,0.0365,0.1469,GunPoint
+"same model, different path",freq:FreqRISE,freq:IG_spec,0.1542,0.0474,0.2654,GunPoint
+"same model, different path",freq:FreqRISE,freq:Occlusion_spec,0.2012,0.09,0.3149,GunPoint
+"same model, different path",freq:IG_spec,freq:Occlusion_spec,0.5904,0.5329,0.6378,GunPoint
+"same path, different training domain",time:IG_fft_mean,freq:IG_fft_mean,0.3899,0.3194,0.4653,GunPoint
+"same path, different training domain",time:IG_spec_mean,freq:IG_spec_mean,0.8053,0.7566,0.8404,GunPoint
+"same path, different training domain",time:Occlusion_spec_mean,freq:Occlusion_spec_mean,0.6145,0.556,0.6705,GunPoint
+"same model, same path, other seed (test-retest)",freq:FreqRISE,freq:FreqRISE (seed 2),0.569,0.512,0.6229,GunPoint
+"same model, same path, other seed (test-retest)",time:FreqRISE,time:FreqRISE (seed 2),0.3537,0.2737,0.4338,GunPoint
+"same path, different training domain",time:IG_fft,freq:IG_fft,-0.0075,-0.1162,0.0957,ECG200
+"same path, different training domain",time:FreqRISE,freq:FreqRISE,0.3513,0.2216,0.4721,ECG200
+"same path, different training domain",time:IG_spec,freq:IG_spec,0.8161,0.7933,0.8376,ECG200
+"same path, different training domain",time:Occlusion_spec,freq:Occlusion_spec,0.7027,0.6683,0.7359,ECG200
+"same model, different path",time:IG_fft,time:FreqRISE,0.2093,0.1064,0.3124,ECG200
+"same model, different path",time:IG_fft,time:IG_spec,0.3945,0.3263,0.4557,ECG200
+"same model, different path",time:IG_fft,time:Occlusion_spec,0.4654,0.3877,0.5324,ECG200
+"same model, different path",time:FreqRISE,time:IG_spec,0.2217,0.0759,0.3677,ECG200
+"same model, different path",time:FreqRISE,time:Occlusion_spec,0.261,0.1056,0.4141,ECG200
+"same model, different path",time:IG_spec,time:Occlusion_spec,0.7253,0.699,0.7504,ECG200
+"same model, different path",freq:IG_fft,freq:FreqRISE,0.0541,-0.0442,0.148,ECG200
+"same model, different path",freq:IG_fft,freq:IG_spec,-0.0145,-0.1157,0.0879,ECG200
+"same model, different path",freq:IG_fft,freq:Occlusion_spec,0.0258,-0.0982,0.1383,ECG200
+"same model, different path",freq:FreqRISE,freq:IG_spec,0.3872,0.2821,0.4891,ECG200
+"same model, different path",freq:FreqRISE,freq:Occlusion_spec,0.4736,0.356,0.5852,ECG200
+"same model, different path",freq:IG_spec,freq:Occlusion_spec,0.7199,0.7022,0.7381,ECG200
+"same path, different training domain",time:IG_fft_mean,freq:IG_fft_mean,0.3098,0.203,0.4092,ECG200
+"same path, different training domain",time:IG_spec_mean,freq:IG_spec_mean,0.8268,0.8005,0.8514,ECG200
+"same path, different training domain",time:Occlusion_spec_mean,freq:Occlusion_spec_mean,0.7045,0.6728,0.7333,ECG200
+"same model, same path, other seed (test-retest)",freq:FreqRISE,freq:FreqRISE (seed 2),0.8137,0.7821,0.8453,ECG200
+"same model, same path, other seed (test-retest)",time:FreqRISE,time:FreqRISE (seed 2),0.7528,0.7152,0.7904,ECG200

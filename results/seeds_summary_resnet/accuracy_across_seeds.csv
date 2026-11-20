@@ -1,0 +1,5 @@
+dataset,model_domain,mean,std,min,max
+GunPoint,time,0.992,0.014,0.975,1.0
+GunPoint,frequency,0.983,0.014,0.975,1.0
+ECG200,time,0.8,0.109,0.675,0.875
+ECG200,frequency,0.85,0.075,0.775,0.925
