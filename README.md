@@ -26,6 +26,11 @@ and the robustness of each claim are in [Results](#results).
 | frequency-domain explanation, **frequency-input model** | IG (`IG_spec`) and Occlusion (`Occlusion_spec`) on the spectrum |
 | sanity baseline | XAI4TSC `Random_Frequency` (`Random`) |
 
+"Direct" can be read in two ways: a method that perturbs the frequencies of the time
+model's input (FreqRISE), or a gradient/occlusion method applied to the time model
+through its spectrum (`IG_spec`, `Occlusion_spec` on the wrapped time model, see
+below). Both readings are run, so both are covered by the results.
+
 ### Why every path runs on *both* models
 
 If the time model is only explained with `IG_fft`/`FreqRISE` and the frequency model
@@ -258,6 +263,11 @@ python run_project.py --conf configs/project1_resnet.yaml        # ResNet, also 
 All random numbers derive from `seed` in the config. One FCN run takes about 25
 minutes on a laptop CPU, a ResNet run about 35–50 minutes (the UCR download is cached in `cache/`). On Windows the DataLoader
 workers are limited by `dataloader_workers` in the config.
+
+Installing XAI4TSC (from GitHub) and the first download of GunPoint and ECG200 need
+internet access. Everything else needed to inspect the results ships with the
+repository: the exact splits (`results/*/<dataset>/{time,frequency}/splits/`), the
+trained checkpoints (`*.pt`), all explanations' per-bin relevances and all CSVs.
 
 ### XAI4TSC setup, getting started and experiment runner
 
