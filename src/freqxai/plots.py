@@ -416,7 +416,7 @@ def seed_figures(out: Path, metrics: pd.DataFrame, comparison: pd.DataFrame) -> 
         ax.grid(axis="x", visible=False)
         ax.set_title(f"{ds}: same path, time model vs. frequency model", fontsize=10)
     axes[0, 0].set_ylabel("Mean Spearman ρ")
-    legend = [plt.Line2D([], [], marker="o", ls="", color=INK, ms=9, label="mean of 3 seeds"),
+    legend = [plt.Line2D([], [], marker="o", ls="", color=INK, ms=9, label=f"mean of {comparison['run'].nunique()} seeds"),
               plt.Line2D([], [], marker="o", ls="", color=INK, ms=4, alpha=0.6, label="one seed"),
               plt.Line2D([], [], marker="_", ls="", color=MODEL_COLORS["time"], ms=14, mew=2.5,
                          label="FreqRISE vs. itself, other seed (time model)"),
