@@ -1,0 +1,43 @@
+kind,a,b,mean_spearman,ci_low,ci_high,dataset
+"same path, different training domain",time:IG_fft,freq:IG_fft,0.1434,0.0984,0.1892,GunPoint
+"same path, different training domain",time:FreqRISE,freq:FreqRISE,0.102,-0.0239,0.2286,GunPoint
+"same path, different training domain",time:IG_spec,freq:IG_spec,0.7697,0.7411,0.7951,GunPoint
+"same path, different training domain",time:Occlusion_spec,freq:Occlusion_spec,0.6609,0.5823,0.7278,GunPoint
+"same model, different path",time:IG_fft,time:FreqRISE,0.028,-0.0446,0.1022,GunPoint
+"same model, different path",time:IG_fft,time:IG_spec,0.3664,0.3305,0.4077,GunPoint
+"same model, different path",time:IG_fft,time:Occlusion_spec,0.3767,0.3308,0.4204,GunPoint
+"same model, different path",time:FreqRISE,time:IG_spec,0.0818,-0.0551,0.226,GunPoint
+"same model, different path",time:FreqRISE,time:Occlusion_spec,0.0861,-0.0774,0.2568,GunPoint
+"same model, different path",time:IG_spec,time:Occlusion_spec,0.7339,0.7068,0.7581,GunPoint
+"same model, different path",freq:IG_fft,freq:FreqRISE,0.2303,0.1426,0.3204,GunPoint
+"same model, different path",freq:IG_fft,freq:IG_spec,0.4882,0.4557,0.5204,GunPoint
+"same model, different path",freq:IG_fft,freq:Occlusion_spec,0.6119,0.5701,0.65,GunPoint
+"same model, different path",freq:FreqRISE,freq:IG_spec,0.2041,0.1012,0.3077,GunPoint
+"same model, different path",freq:FreqRISE,freq:Occlusion_spec,0.2559,0.1511,0.3645,GunPoint
+"same model, different path",freq:IG_spec,freq:Occlusion_spec,0.6326,0.5817,0.6788,GunPoint
+"same path, different training domain",time:IG_fft_mean,freq:IG_fft_mean,0.1942,0.1266,0.2644,GunPoint
+"same path, different training domain",time:IG_spec_mean,freq:IG_spec_mean,0.7765,0.7472,0.8016,GunPoint
+"same path, different training domain",time:Occlusion_spec_mean,freq:Occlusion_spec_mean,0.6516,0.5771,0.7163,GunPoint
+"same model, same path, other seed (test-retest)",freq:FreqRISE,freq:FreqRISE (seed 2),0.4624,0.4138,0.5128,GunPoint
+"same model, same path, other seed (test-retest)",time:FreqRISE,time:FreqRISE (seed 2),0.4045,0.3332,0.4758,GunPoint
+"same path, different training domain",time:IG_fft,freq:IG_fft,0.1442,0.0829,0.2047,ECG200
+"same path, different training domain",time:FreqRISE,freq:FreqRISE,0.3855,0.2464,0.5134,ECG200
+"same path, different training domain",time:IG_spec,freq:IG_spec,0.7838,0.7577,0.8088,ECG200
+"same path, different training domain",time:Occlusion_spec,freq:Occlusion_spec,0.6962,0.6573,0.7315,ECG200
+"same model, different path",time:IG_fft,time:FreqRISE,0.0637,-0.0074,0.1347,ECG200
+"same model, different path",time:IG_fft,time:IG_spec,0.0693,0.0142,0.1287,ECG200
+"same model, different path",time:IG_fft,time:Occlusion_spec,0.1269,0.0639,0.1918,ECG200
+"same model, different path",time:FreqRISE,time:IG_spec,0.2011,0.0328,0.3633,ECG200
+"same model, different path",time:FreqRISE,time:Occlusion_spec,0.2107,0.0487,0.3666,ECG200
+"same model, different path",time:IG_spec,time:Occlusion_spec,0.6059,0.5702,0.6406,ECG200
+"same model, different path",freq:IG_fft,freq:FreqRISE,0.3263,0.2462,0.4036,ECG200
+"same model, different path",freq:IG_fft,freq:IG_spec,0.559,0.501,0.6113,ECG200
+"same model, different path",freq:IG_fft,freq:Occlusion_spec,0.6526,0.5923,0.7068,ECG200
+"same model, different path",freq:FreqRISE,freq:IG_spec,0.3794,0.2837,0.4657,ECG200
+"same model, different path",freq:FreqRISE,freq:Occlusion_spec,0.4994,0.3968,0.591,ECG200
+"same model, different path",freq:IG_spec,freq:Occlusion_spec,0.7904,0.7732,0.8062,ECG200
+"same path, different training domain",time:IG_fft_mean,freq:IG_fft_mean,0.3864,0.3098,0.4609,ECG200
+"same path, different training domain",time:IG_spec_mean,freq:IG_spec_mean,0.8257,0.8024,0.8484,ECG200
+"same path, different training domain",time:Occlusion_spec_mean,freq:Occlusion_spec_mean,0.675,0.6313,0.7181,ECG200
+"same model, same path, other seed (test-retest)",freq:FreqRISE,freq:FreqRISE (seed 2),0.6511,0.5915,0.7074,ECG200
+"same model, same path, other seed (test-retest)",time:FreqRISE,time:FreqRISE (seed 2),0.8903,0.8502,0.9236,ECG200

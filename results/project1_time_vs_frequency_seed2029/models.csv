@@ -1,0 +1,5 @@
+dataset,model_domain,owner,input_shape,best_epoch,samples,pos,neg,accuracy,sensitivity,specificity,auc,f1,mcc,ppv,npv,tp,tn,fp,fn
+GunPoint,time,Person 1,"(1, 150)",35,40.0,20.0,20.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,20.0,20.0,0.0,0.0
+GunPoint,frequency,Person 2,"(2, 76)",11,40.0,20.0,20.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,20.0,20.0,0.0,0.0
+ECG200,time,Person 2,"(1, 96)",12,40.0,26.0,14.0,0.85,0.8462,0.8571,0.9203,0.88,0.6847,0.9167,0.75,22.0,12.0,2.0,4.0
+ECG200,frequency,Person 1,"(2, 49)",10,40.0,26.0,14.0,0.875,0.8462,0.9286,0.9478,0.898,0.7475,0.9565,0.7647,22.0,13.0,1.0,4.0

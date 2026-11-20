@@ -1,0 +1,43 @@
+kind,a,b,mean_spearman,ci_low,ci_high,dataset
+"same path, different training domain",time:IG_fft,freq:IG_fft,0.4824,0.4328,0.5281,GunPoint
+"same path, different training domain",time:FreqRISE,freq:FreqRISE,0.239,0.1563,0.3255,GunPoint
+"same path, different training domain",time:IG_spec,freq:IG_spec,0.6837,0.6548,0.7097,GunPoint
+"same path, different training domain",time:Occlusion_spec,freq:Occlusion_spec,0.7031,0.6604,0.7411,GunPoint
+"same model, different path",time:IG_fft,time:FreqRISE,0.0938,-0.0125,0.2072,GunPoint
+"same model, different path",time:IG_fft,time:IG_spec,0.5181,0.4826,0.5507,GunPoint
+"same model, different path",time:IG_fft,time:Occlusion_spec,0.4721,0.4299,0.5129,GunPoint
+"same model, different path",time:FreqRISE,time:IG_spec,0.1378,0.0019,0.2811,GunPoint
+"same model, different path",time:FreqRISE,time:Occlusion_spec,0.1395,-0.0312,0.3153,GunPoint
+"same model, different path",time:IG_spec,time:Occlusion_spec,0.7212,0.6873,0.7494,GunPoint
+"same model, different path",freq:IG_fft,freq:FreqRISE,0.3769,0.2897,0.4639,GunPoint
+"same model, different path",freq:IG_fft,freq:IG_spec,0.8485,0.8134,0.8705,GunPoint
+"same model, different path",freq:IG_fft,freq:Occlusion_spec,0.8457,0.8023,0.8724,GunPoint
+"same model, different path",freq:FreqRISE,freq:IG_spec,0.4002,0.3072,0.4882,GunPoint
+"same model, different path",freq:FreqRISE,freq:Occlusion_spec,0.4106,0.3224,0.4963,GunPoint
+"same model, different path",freq:IG_spec,freq:Occlusion_spec,0.9273,0.8943,0.9455,GunPoint
+"same path, different training domain",time:IG_fft_mean,freq:IG_fft_mean,0.5001,0.4493,0.548,GunPoint
+"same path, different training domain",time:IG_spec_mean,freq:IG_spec_mean,0.6732,0.6437,0.6991,GunPoint
+"same path, different training domain",time:Occlusion_spec_mean,freq:Occlusion_spec_mean,0.7115,0.6714,0.7469,GunPoint
+"same model, same path, other seed (test-retest)",freq:FreqRISE,freq:FreqRISE (seed 2),0.4801,0.4221,0.5376,GunPoint
+"same model, same path, other seed (test-retest)",time:FreqRISE,time:FreqRISE (seed 2),0.5621,0.5053,0.6219,GunPoint
+"same path, different training domain",time:IG_fft,freq:IG_fft,-0.0389,-0.105,0.0311,ECG200
+"same path, different training domain",time:FreqRISE,freq:FreqRISE,0.4607,0.3632,0.5589,ECG200
+"same path, different training domain",time:IG_spec,freq:IG_spec,0.6863,0.6327,0.7329,ECG200
+"same path, different training domain",time:Occlusion_spec,freq:Occlusion_spec,0.6502,0.5955,0.7009,ECG200
+"same model, different path",time:IG_fft,time:FreqRISE,0.026,-0.0576,0.1071,ECG200
+"same model, different path",time:IG_fft,time:IG_spec,0.0551,-0.0049,0.1165,ECG200
+"same model, different path",time:IG_fft,time:Occlusion_spec,0.0156,-0.0513,0.0848,ECG200
+"same model, different path",time:FreqRISE,time:IG_spec,0.2776,0.2137,0.3394,ECG200
+"same model, different path",time:FreqRISE,time:Occlusion_spec,0.3381,0.2496,0.4254,ECG200
+"same model, different path",time:IG_spec,time:Occlusion_spec,0.5619,0.5063,0.6097,ECG200
+"same model, different path",freq:IG_fft,freq:FreqRISE,0.4165,0.3579,0.4671,ECG200
+"same model, different path",freq:IG_fft,freq:IG_spec,0.6442,0.5901,0.6884,ECG200
+"same model, different path",freq:IG_fft,freq:Occlusion_spec,0.7056,0.6634,0.7449,ECG200
+"same model, different path",freq:FreqRISE,freq:IG_spec,0.4315,0.3728,0.4873,ECG200
+"same model, different path",freq:FreqRISE,freq:Occlusion_spec,0.5462,0.4759,0.6133,ECG200
+"same model, different path",freq:IG_spec,freq:Occlusion_spec,0.8024,0.785,0.8181,ECG200
+"same path, different training domain",time:IG_fft_mean,freq:IG_fft_mean,0.2418,0.155,0.3235,ECG200
+"same path, different training domain",time:IG_spec_mean,freq:IG_spec_mean,0.7262,0.6806,0.7693,ECG200
+"same path, different training domain",time:Occlusion_spec_mean,freq:Occlusion_spec_mean,0.5951,0.5291,0.6518,ECG200
+"same model, same path, other seed (test-retest)",freq:FreqRISE,freq:FreqRISE (seed 2),0.7799,0.7384,0.8164,ECG200
+"same model, same path, other seed (test-retest)",time:FreqRISE,time:FreqRISE (seed 2),0.8885,0.8593,0.9158,ECG200

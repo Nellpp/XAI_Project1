@@ -1,0 +1,136 @@
+experiment_name: project1_time_vs_frequency_seed2029
+results_dir: results
+cache_dir: cache
+seed: 2029
+device: cpu
+dataloader_workers: 0
+group:
+  dataset_x: GunPoint
+  dataset_y: ECG200
+  person_1:
+    time: GunPoint
+    frequency: ECG200
+  person_2:
+    time: ECG200
+    frequency: GunPoint
+datasets:
+- name: GunPoint
+- name: ECG200
+split:
+  train_split: 0.6
+  val_split: 0.2
+  stratify: true
+model:
+  name: FCN
+  init_params: {}
+train:
+  epochs: 150
+  batchsize: 16
+  learn_rate: 0.001
+  patience: 15
+  save_best: true
+explain:
+  samples: all
+  plot_samples: 3
+  paths:
+  - id: IG_time
+    output: time-domain explanation
+    input: time
+    method: integrated_gradients
+    params:
+      n_steps: 64
+  - id: IG_fft
+    output: transformed
+    input: time
+    method: frequency
+    params:
+      base:
+        method: integrated_gradients
+        n_steps: 64
+      transform:
+        name: rfft
+        params: {}
+  - id: FreqRISE
+    output: direct
+    input: time
+    method: freqrise
+    params:
+      domain: fft
+      num_batches: 200
+      batch_size: 10
+      num_cells: 16
+      probability_of_keep: 0.5
+  - id: IG_spec
+    output: frequency input (IG)
+    input: spectrum
+    method: integrated_gradients
+    params:
+      n_steps: 64
+  - id: Occlusion_spec
+    output: frequency input (Occlusion)
+    input: spectrum
+    method: occlusion
+    params:
+      window_shape:
+      - 2
+      - 3
+      strides: 1
+      baseline: 0
+  - id: IG_fft_mean
+    output: transformed, mean baseline
+    input: time
+    method: frequency
+    sensitivity: true
+    params:
+      base:
+        method: integrated_gradients
+        n_steps: 64
+        baselines: train_mean
+      transform:
+        name: rfft
+        params: {}
+  - id: IG_spec_mean
+    output: frequency input (IG), mean baseline
+    input: spectrum
+    method: integrated_gradients
+    sensitivity: true
+    params:
+      n_steps: 64
+      baselines: train_mean
+  - id: Occlusion_spec_mean
+    output: frequency input (Occlusion), mean baseline
+    input: spectrum
+    method: occlusion
+    sensitivity: true
+    params:
+      window_shape:
+      - 2
+      - 3
+      strides: 1
+      baseline: train_mean
+  - id: Random
+    output: random baseline
+    input: time
+    method: random_frequency
+    params:
+      transform:
+        name: rfft
+        params: {}
+  retest:
+    FreqRISE:
+      seed: 12345
+  model_randomization: true
+evaluate:
+  framework_metrics:
+  - Sparseness
+  - Complexity
+  deletion:
+    bins_per_step: 2
+    random_repeats: 10
+    replacements:
+    - zero
+    - train_mean
+  frequency_perturbation:
+    features_in_step: 2
+  top_fraction: 0.1
+  low_bins: 5

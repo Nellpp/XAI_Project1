@@ -1,62 +1,86 @@
-xai4tsc 2.0.0.dev0, torch 2.14.1+cpu
-[Prepare] GunPoint
-GunPoint: rFFT round-trip error 1.71e-07 (lossless transform)
-GunPoint: train/val/test = 120/40/40, T=150, F=76, classes=['1', '2']
-[Train] GunPoint: time model (Person 1)
-GunPoint/time: test accuracy 1.0000
-[Explain] GunPoint/time model: IG_time (time-domain explanation, time input)
-[Explain] GunPoint/time model: IG_fft (transformed, time input)
-[Evaluate] GunPoint/time model: IG_fft
-[Explain] GunPoint/time model: FreqRISE (direct, time input)
-[Evaluate] GunPoint/time model: FreqRISE
-[Explain] GunPoint/time model: IG_spec (frequency input (IG), spectrum input)
-[Evaluate] GunPoint/time model: IG_spec
-[Explain] GunPoint/time model: Occlusion_spec (frequency input (Occlusion), spectrum input)
-[Evaluate] GunPoint/time model: Occlusion_spec
-[Explain] GunPoint/time model: Random (random baseline, time input)
-[Evaluate] GunPoint/time model: Random
-[Train] GunPoint: frequency model (Person 2)
-GunPoint/frequency: test accuracy 0.9750
-[Explain] GunPoint/frequency model: IG_time (time-domain explanation, time input)
-[Explain] GunPoint/frequency model: IG_fft (transformed, time input)
-[Evaluate] GunPoint/frequency model: IG_fft
-[Explain] GunPoint/frequency model: FreqRISE (direct, time input)
-[Evaluate] GunPoint/frequency model: FreqRISE
-[Explain] GunPoint/frequency model: IG_spec (frequency input (IG), spectrum input)
-[Evaluate] GunPoint/frequency model: IG_spec
-[Explain] GunPoint/frequency model: Occlusion_spec (frequency input (Occlusion), spectrum input)
-[Evaluate] GunPoint/frequency model: Occlusion_spec
-[Explain] GunPoint/frequency model: Random (random baseline, time input)
-[Evaluate] GunPoint/frequency model: Random
-[Compare] GunPoint: time-domain vs. frequency-input model
-[Prepare] ECG200
-ECG200: rFFT round-trip error 2.10e-07 (lossless transform)
-ECG200: train/val/test = 120/40/40, T=96, F=49, classes=['-1', '1']
-[Train] ECG200: time model (Person 2)
-ECG200/time: test accuracy 0.9000
-[Explain] ECG200/time model: IG_time (time-domain explanation, time input)
-[Explain] ECG200/time model: IG_fft (transformed, time input)
-[Evaluate] ECG200/time model: IG_fft
-[Explain] ECG200/time model: FreqRISE (direct, time input)
-[Evaluate] ECG200/time model: FreqRISE
-[Explain] ECG200/time model: IG_spec (frequency input (IG), spectrum input)
-[Evaluate] ECG200/time model: IG_spec
-[Explain] ECG200/time model: Occlusion_spec (frequency input (Occlusion), spectrum input)
-[Evaluate] ECG200/time model: Occlusion_spec
-[Explain] ECG200/time model: Random (random baseline, time input)
-[Evaluate] ECG200/time model: Random
-[Train] ECG200: frequency model (Person 1)
-ECG200/frequency: test accuracy 0.9500
-[Explain] ECG200/frequency model: IG_time (time-domain explanation, time input)
-[Explain] ECG200/frequency model: IG_fft (transformed, time input)
-[Evaluate] ECG200/frequency model: IG_fft
-[Explain] ECG200/frequency model: FreqRISE (direct, time input)
-[Evaluate] ECG200/frequency model: FreqRISE
-[Explain] ECG200/frequency model: IG_spec (frequency input (IG), spectrum input)
-[Evaluate] ECG200/frequency model: IG_spec
-[Explain] ECG200/frequency model: Occlusion_spec (frequency input (Occlusion), spectrum input)
-[Evaluate] ECG200/frequency model: Occlusion_spec
-[Explain] ECG200/frequency model: Random (random baseline, time input)
-[Evaluate] ECG200/frequency model: Random
-[Compare] ECG200: time-domain vs. frequency-input model
-Done. Results in C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_time_vs_frequency_seed2028
+2026-11-06 10:55:22 xai4tsc 2.0.0.dev0, torch 2.14.1+cpu
+2026-11-06 10:55:22 [Prepare] GunPoint
+2026-11-06 10:55:22 GunPoint: rFFT round-trip error 1.71e-07 (lossless transform)
+2026-11-06 10:55:22 GunPoint: train/val/test = 120/40/40, T=150, F=76, classes=['1', '2']
+2026-11-06 10:55:22 [Train] GunPoint: time model (Person 1)
+2026-11-06 10:56:11 GunPoint/time: test accuracy 1.0000
+2026-11-06 10:57:00 [Explain] GunPoint/time model: IG_time (time-domain explanation, time input)
+2026-11-06 10:57:12 [Explain] GunPoint/time model: IG_fft (transformed, time input)
+2026-11-06 10:57:23 [Evaluate] GunPoint/time model: IG_fft
+2026-11-06 10:57:38 [Explain] GunPoint/time model: FreqRISE (direct, time input)
+2026-11-06 10:59:56 [Evaluate] GunPoint/time model: FreqRISE
+2026-11-06 11:05:57 [Explain] GunPoint/time model: IG_spec (frequency input (IG), spectrum input)
+2026-11-06 11:06:09 [Evaluate] GunPoint/time model: IG_spec
+2026-11-06 11:06:22 [Explain] GunPoint/time model: Occlusion_spec (frequency input (Occlusion), spectrum input)
+2026-11-06 11:06:30 [Evaluate] GunPoint/time model: Occlusion_spec
+2026-11-06 11:06:40 [Explain] GunPoint/time model: IG_fft_mean (transformed, mean baseline, time input)
+2026-11-06 11:06:50 [Evaluate] GunPoint/time model: IG_fft_mean
+2026-11-06 11:07:02 [Explain] GunPoint/time model: IG_spec_mean (frequency input (IG), mean baseline, spectrum input)
+2026-11-06 11:07:12 [Evaluate] GunPoint/time model: IG_spec_mean
+2026-11-06 11:07:25 [Explain] GunPoint/time model: Occlusion_spec_mean (frequency input (Occlusion), mean baseline, spectrum input)
+2026-11-06 11:07:32 [Evaluate] GunPoint/time model: Occlusion_spec_mean
+2026-11-06 11:07:42 [Explain] GunPoint/time model: Random (random baseline, time input)
+2026-11-06 11:07:45 [Evaluate] GunPoint/time model: Random
+2026-11-06 11:07:52 [Train] GunPoint: frequency model (Person 2)
+2026-11-06 11:08:10 GunPoint/frequency: test accuracy 0.9750
+2026-11-06 11:08:32 [Explain] GunPoint/frequency model: IG_time (time-domain explanation, time input)
+2026-11-06 11:08:37 [Explain] GunPoint/frequency model: IG_fft (transformed, time input)
+2026-11-06 11:08:42 [Evaluate] GunPoint/frequency model: IG_fft
+2026-11-06 11:08:49 [Explain] GunPoint/frequency model: FreqRISE (direct, time input)
+2026-11-06 11:09:56 [Evaluate] GunPoint/frequency model: FreqRISE
+2026-11-06 11:12:13 [Explain] GunPoint/frequency model: IG_spec (frequency input (IG), spectrum input)
+2026-11-06 11:12:20 [Evaluate] GunPoint/frequency model: IG_spec
+2026-11-06 11:12:27 [Explain] GunPoint/frequency model: Occlusion_spec (frequency input (Occlusion), spectrum input)
+2026-11-06 11:12:32 [Evaluate] GunPoint/frequency model: Occlusion_spec
+2026-11-06 11:12:37 [Explain] GunPoint/frequency model: IG_fft_mean (transformed, mean baseline, time input)
+2026-11-06 11:12:45 [Evaluate] GunPoint/frequency model: IG_fft_mean
+2026-11-06 11:12:52 [Explain] GunPoint/frequency model: IG_spec_mean (frequency input (IG), mean baseline, spectrum input)
+2026-11-06 11:12:59 [Evaluate] GunPoint/frequency model: IG_spec_mean
+2026-11-06 11:13:06 [Explain] GunPoint/frequency model: Occlusion_spec_mean (frequency input (Occlusion), mean baseline, spectrum input)
+2026-11-06 11:13:11 [Evaluate] GunPoint/frequency model: Occlusion_spec_mean
+2026-11-06 11:13:15 [Explain] GunPoint/frequency model: Random (random baseline, time input)
+2026-11-06 11:13:18 [Evaluate] GunPoint/frequency model: Random
+2026-11-06 11:13:21 [Compare] GunPoint: time-domain vs. frequency-input model
+2026-11-06 11:13:54 [Prepare] ECG200
+2026-11-06 11:13:54 ECG200: rFFT round-trip error 2.10e-07 (lossless transform)
+2026-11-06 11:13:54 ECG200: train/val/test = 120/40/40, T=96, F=49, classes=['-1', '1']
+2026-11-06 11:13:54 [Train] ECG200: time model (Person 2)
+2026-11-06 11:14:07 ECG200/time: test accuracy 0.9000
+2026-11-06 11:14:28 [Explain] ECG200/time model: IG_time (time-domain explanation, time input)
+2026-11-06 11:14:37 [Explain] ECG200/time model: IG_fft (transformed, time input)
+2026-11-06 11:14:45 [Evaluate] ECG200/time model: IG_fft
+2026-11-06 11:14:54 [Explain] ECG200/time model: FreqRISE (direct, time input)
+2026-11-06 11:16:22 [Evaluate] ECG200/time model: FreqRISE
+2026-11-06 11:19:55 [Explain] ECG200/time model: IG_spec (frequency input (IG), spectrum input)
+2026-11-06 11:20:05 [Evaluate] ECG200/time model: IG_spec
+2026-11-06 11:20:15 [Explain] ECG200/time model: Occlusion_spec (frequency input (Occlusion), spectrum input)
+2026-11-06 11:20:22 [Evaluate] ECG200/time model: Occlusion_spec
+2026-11-06 11:20:27 [Explain] ECG200/time model: IG_fft_mean (transformed, mean baseline, time input)
+2026-11-06 11:20:37 [Evaluate] ECG200/time model: IG_fft_mean
+2026-11-06 11:20:47 [Explain] ECG200/time model: IG_spec_mean (frequency input (IG), mean baseline, spectrum input)
+2026-11-06 11:20:55 [Evaluate] ECG200/time model: IG_spec_mean
+2026-11-06 11:21:04 [Explain] ECG200/time model: Occlusion_spec_mean (frequency input (Occlusion), mean baseline, spectrum input)
+2026-11-06 11:21:09 [Evaluate] ECG200/time model: Occlusion_spec_mean
+2026-11-06 11:21:12 [Explain] ECG200/time model: Random (random baseline, time input)
+2026-11-06 11:21:15 [Evaluate] ECG200/time model: Random
+2026-11-06 11:21:18 [Train] ECG200: frequency model (Person 1)
+2026-11-06 11:21:42 ECG200/frequency: test accuracy 0.9500
+2026-11-06 11:21:55 [Explain] ECG200/frequency model: IG_time (time-domain explanation, time input)
+2026-11-06 11:22:01 [Explain] ECG200/frequency model: IG_fft (transformed, time input)
+2026-11-06 11:22:07 [Evaluate] ECG200/frequency model: IG_fft
+2026-11-06 11:22:13 [Explain] ECG200/frequency model: FreqRISE (direct, time input)
+2026-11-06 11:23:45 [Evaluate] ECG200/frequency model: FreqRISE
+2026-11-06 11:26:11 [Explain] ECG200/frequency model: IG_spec (frequency input (IG), spectrum input)
+2026-11-06 11:26:17 [Evaluate] ECG200/frequency model: IG_spec
+2026-11-06 11:26:21 [Explain] ECG200/frequency model: Occlusion_spec (frequency input (Occlusion), spectrum input)
+2026-11-06 11:26:25 [Evaluate] ECG200/frequency model: Occlusion_spec
+2026-11-06 11:26:27 [Explain] ECG200/frequency model: IG_fft_mean (transformed, mean baseline, time input)
+2026-11-06 11:26:32 [Evaluate] ECG200/frequency model: IG_fft_mean
+2026-11-06 11:26:37 [Explain] ECG200/frequency model: IG_spec_mean (frequency input (IG), mean baseline, spectrum input)
+2026-11-06 11:26:42 [Evaluate] ECG200/frequency model: IG_spec_mean
+2026-11-06 11:26:46 [Explain] ECG200/frequency model: Occlusion_spec_mean (frequency input (Occlusion), mean baseline, spectrum input)
+2026-11-06 11:26:50 [Evaluate] ECG200/frequency model: Occlusion_spec_mean
+2026-11-06 11:26:52 [Explain] ECG200/frequency model: Random (random baseline, time input)
+2026-11-06 11:26:54 [Evaluate] ECG200/frequency model: Random
+2026-11-06 11:26:56 [Compare] ECG200: time-domain vs. frequency-input model
+2026-11-06 11:27:30 Done. Results in C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\project1_time_vs_frequency_seed2028

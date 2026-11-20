@@ -76,6 +76,38 @@ explain:
       - 3
       strides: 1
       baseline: 0
+  - id: IG_fft_mean
+    output: transformed, mean baseline
+    input: time
+    method: frequency
+    sensitivity: true
+    params:
+      base:
+        method: integrated_gradients
+        n_steps: 64
+        baselines: train_mean
+      transform:
+        name: rfft
+        params: {}
+  - id: IG_spec_mean
+    output: frequency input (IG), mean baseline
+    input: spectrum
+    method: integrated_gradients
+    sensitivity: true
+    params:
+      n_steps: 64
+      baselines: train_mean
+  - id: Occlusion_spec_mean
+    output: frequency input (Occlusion), mean baseline
+    input: spectrum
+    method: occlusion
+    sensitivity: true
+    params:
+      window_shape:
+      - 2
+      - 3
+      strides: 1
+      baseline: train_mean
   - id: Random
     output: random baseline
     input: time
@@ -87,6 +119,7 @@ explain:
   retest:
     FreqRISE:
       seed: 12345
+  model_randomization: true
 evaluate:
   framework_metrics:
   - Sparseness

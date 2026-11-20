@@ -1,0 +1,5 @@
+dataset,model,mean_spread_of_p_under_masks,share_insensitive_series (spread < 0.01),freqrise_retest_rho_insensitive,freqrise_retest_rho_sensitive
+ECG200,time,0.243,0.0,,0.913
+ECG200,frequency,0.149,0.0,,0.68
+GunPoint,time,0.034,0.625,0.385,0.592
+GunPoint,frequency,0.388,0.0,,0.511

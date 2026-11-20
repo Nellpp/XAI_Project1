@@ -1,15 +1,21 @@
 dataset,group,pair,mean,std,min,max
-GunPoint,"same path, different training domain",time:IG_fft,0.395,0.071,0.343,0.476
-GunPoint,"same path, different training domain",time:FreqRISE,0.162,0.164,0.048,0.351
-GunPoint,"same path, different training domain",time:IG_spec,0.631,0.076,0.575,0.717
-GunPoint,"same path, different training domain",time:Occlusion_spec,0.673,0.069,0.598,0.733
-GunPoint,"same model, different path",all pairs,0.48,0.019,0.466,0.502
-GunPoint,"same model, same path, other seed (test-retest)",freq:FreqRISE,0.479,0.036,0.44,0.511
-GunPoint,"same model, same path, other seed (test-retest)",time:FreqRISE,0.497,0.051,0.462,0.556
-ECG200,"same path, different training domain",time:IG_fft,0.131,0.264,-0.07,0.43
-ECG200,"same path, different training domain",time:FreqRISE,0.268,0.105,0.154,0.36
-ECG200,"same path, different training domain",time:IG_spec,0.804,0.039,0.759,0.829
-ECG200,"same path, different training domain",time:Occlusion_spec,0.682,0.073,0.609,0.756
-ECG200,"same model, different path",all pairs,0.4,0.079,0.348,0.491
-ECG200,"same model, same path, other seed (test-retest)",freq:FreqRISE,0.729,0.043,0.68,0.761
-ECG200,"same model, same path, other seed (test-retest)",time:FreqRISE,0.86,0.059,0.797,0.913
+GunPoint,"same path, different training domain",time:IG_fft,0.362,0.138,0.143,0.482
+GunPoint,"same path, different training domain",time:FreqRISE,0.166,0.126,0.048,0.351
+GunPoint,"same path, different training domain",time:IG_spec,0.669,0.081,0.575,0.77
+GunPoint,"same path, different training domain",time:Occlusion_spec,0.677,0.051,0.598,0.733
+GunPoint,"same model, different path",all pairs,0.455,0.065,0.341,0.502
+GunPoint,"same path, different training domain",time:IG_fft_mean,0.383,0.123,0.194,0.5
+GunPoint,"same path, different training domain",time:IG_spec_mean,0.667,0.085,0.567,0.776
+GunPoint,"same path, different training domain",time:Occlusion_spec_mean,0.675,0.052,0.598,0.727
+GunPoint,"same model, same path, other seed (test-retest)",freq:FreqRISE,0.476,0.026,0.44,0.511
+GunPoint,"same model, same path, other seed (test-retest)",time:FreqRISE,0.492,0.067,0.404,0.562
+ECG200,"same path, different training domain",time:IG_fft,0.1,0.202,-0.07,0.43
+ECG200,"same path, different training domain",time:FreqRISE,0.33,0.116,0.154,0.461
+ECG200,"same path, different training domain",time:IG_spec,0.777,0.058,0.686,0.829
+ECG200,"same path, different training domain",time:Occlusion_spec,0.679,0.055,0.609,0.756
+ECG200,"same model, different path",all pairs,0.395,0.057,0.348,0.491
+ECG200,"same path, different training domain",time:IG_fft_mean,0.358,0.095,0.242,0.492
+ECG200,"same path, different training domain",time:IG_spec_mean,0.803,0.047,0.726,0.839
+ECG200,"same path, different training domain",time:Occlusion_spec_mean,0.635,0.06,0.56,0.71
+ECG200,"same model, same path, other seed (test-retest)",freq:FreqRISE,0.724,0.055,0.651,0.78
+ECG200,"same model, same path, other seed (test-retest)",time:FreqRISE,0.872,0.045,0.797,0.913
