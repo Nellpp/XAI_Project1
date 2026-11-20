@@ -1,0 +1,53 @@
+experiment_name: check_GunPoint_time
+results_rel_path: ..\results\runner\checkpoint_check
+cache_path: ./cache/
+general:
+  reproducible: true
+  seed: 2026
+  device: cpu
+data_config:
+  default_settings:
+    is_presplit: true
+    data_domain: time
+  datasets:
+  - dataset: GunPoint
+    path: ..\results\project1_time_vs_frequency\GunPoint\time\splits
+train_config:
+  models:
+  - model: FCN
+    train: false
+    model_ckpt_path: ..\results\project1_time_vs_frequency\GunPoint\time\FCN_epoch_40.pt
+explanation_config:
+  default_settings:
+    target: predicted
+    samples:
+      type: all
+    save_exp_values: true
+  explainers:
+  - method: Frequency
+    base:
+      method: Integrated_Gradients
+      n_steps: 64
+    transform:
+      name: rfft
+      params: {}
+  - method: FreqRISE
+    domain: fft
+    num_batches: 200
+    batch_size: 10
+    num_cells: 16
+    probability_of_keep: 0.5
+    seed: 3735928559
+evaluation_config:
+  default_settings:
+    metric_class_params:
+      normalise: true
+      abs: true
+      disable_warnings: true
+      return_aggregate: true
+  metrics:
+  - metric: Sparseness
+  - metric: Complexity
+  - metric: Frequency Perturbation
+    metric_class_params:
+      features_in_step: 2

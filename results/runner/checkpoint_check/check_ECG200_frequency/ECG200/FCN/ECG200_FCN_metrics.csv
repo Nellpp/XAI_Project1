@@ -1,0 +1,3 @@
+dataset,model,explainer,metric,target,samples,seed,status,score,detail
+ECG200,FCN,Integrated_Gradients,Sparseness,,40,563832754,ok,0.8592279462530638,
+ECG200,FCN,Occlusion,Sparseness,,40,286107171,ok,0.7488590939709904,

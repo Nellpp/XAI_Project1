@@ -1,0 +1,7 @@
+dataset,model,explainer,metric,target,samples,seed,status,score,detail
+GunPoint,FCN,FREQUENCY-Integrated_Gradients,Sparseness,,40,3701072707,ok,0.42344391905759815,
+GunPoint,FCN,FREQUENCY-Integrated_Gradients,Complexity,,40,2200334889,ok,4.032599449157715,
+GunPoint,FCN,FREQUENCY-Integrated_Gradients,Frequency Perturbation,,40,1229926900,ok,0.5873265019748672,
+GunPoint,FCN,FreqRISE,Sparseness,,40,1608064741,ok,0.3445256617486323,
+GunPoint,FCN,FreqRISE,Complexity,,40,82084456,ok,3.908111572265625,
+GunPoint,FCN,FreqRISE,Frequency Perturbation,,40,4099297900,ok,0.5210123598055979,

@@ -1,0 +1,3 @@
+dataset,model,explainer,metric,target,samples,seed,status,score,detail
+GunPoint,FCN,Integrated_Gradients,Sparseness,,40,907978936,ok,0.9565230670604056,
+GunPoint,FCN,Occlusion,Sparseness,,40,4282026292,ok,0.8775654607909257,

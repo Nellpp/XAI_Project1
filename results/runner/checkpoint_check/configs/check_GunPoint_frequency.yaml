@@ -1,0 +1,43 @@
+experiment_name: check_GunPoint_frequency
+results_rel_path: ..\results\runner\checkpoint_check
+cache_path: ./cache/
+general:
+  reproducible: true
+  seed: 2026
+  device: cpu
+data_config:
+  default_settings:
+    is_presplit: true
+    data_domain: frequency
+  datasets:
+  - dataset: GunPoint
+    path: ..\results\project1_time_vs_frequency\GunPoint\frequency\splits
+train_config:
+  models:
+  - model: FCN
+    train: false
+    model_ckpt_path: ..\results\project1_time_vs_frequency\GunPoint\frequency\FCN_epoch_18.pt
+explanation_config:
+  default_settings:
+    target: predicted
+    samples:
+      type: all
+    save_exp_values: true
+  explainers:
+  - method: Integrated_Gradients
+    n_steps: 64
+  - method: Occlusion
+    window_shape:
+    - 2
+    - 3
+    strides: 1
+    baseline: 0
+evaluation_config:
+  default_settings:
+    metric_class_params:
+      normalise: true
+      abs: true
+      disable_warnings: true
+      return_aggregate: true
+  metrics:
+  - metric: Sparseness

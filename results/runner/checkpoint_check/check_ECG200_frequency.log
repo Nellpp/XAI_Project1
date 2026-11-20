@@ -1,0 +1,362 @@
+2026-11-06 12:15:41,330, INFO: --- Starting setup ---
+2026-11-06 12:15:41,331, WARNING: Specified directory already exists
+2026-11-06 12:15:41,331, WARNING: Creating directory with timestamp
+2026-11-06 12:15:41,331, INFO: Creating results directory: ..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541
+2026-11-06 12:15:41,332, INFO: Now also logging to file: ..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\experiment.log
+2026-11-06 12:15:41,386, INFO: Resolved configuration:
+experiment_name: check_ECG200_frequency
+results_rel_path: ..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541
+cache_path: ./cache/
+general:
+  reproducible: true
+  seed: 2026
+  device: cpu
+  allow_external_code: false
+  allow_kwargs: false
+data_config:
+  default_settings:
+    train_split: 0.8
+    val_split: 0.1
+    encode: label
+    encode_params: {}
+    format: numpy
+    layout: auto
+    data_domain: frequency
+    download: true
+    path: null
+    is_presplit: true
+    stratify: true
+    use_predefined_splits: false
+    skip_dataset: false
+    skip_models: false
+    skip_explainers: false
+    skip_metrics: false
+    allow_padding: false
+    allow_imputation: false
+    max_samples: null
+    sample_strategy: random
+    max_series_length: null
+    series_position: first
+  datasets:
+  - dataset: ECG200
+    path: ..\results\project1_time_vs_frequency\ECG200\frequency\splits
+    train_split: 0.8
+    val_split: 0.1
+    encode: label
+    encode_params: {}
+    format: numpy
+    layout: auto
+    data_domain: frequency
+    download: true
+    is_presplit: true
+    stratify: true
+    use_predefined_splits: false
+    skip_dataset: false
+    skip_models: false
+    skip_explainers: false
+    skip_metrics: false
+    allow_padding: false
+    allow_imputation: false
+    max_samples: null
+    sample_strategy: random
+    max_series_length: null
+    series_position: first
+train_config:
+  default_settings:
+    hyperparams:
+      epochs: 20
+      batchsize: 8
+      loss_func: crossentropy
+      loss_params: {}
+      optimizer: adam
+      optimizer_params: {}
+      learn_rate: 0.001
+      patience: 3
+      save_best: true
+    train: true
+  models:
+  - model: FCN
+    train: false
+    model_ckpt_path: ..\results\project1_time_vs_frequency\ECG200\frequency\FCN_epoch_7.pt
+    hyperparams:
+      epochs: 20
+      batchsize: 8
+      loss_func: crossentropy
+      loss_params: {}
+      optimizer: adam
+      optimizer_params: {}
+      learn_rate: 0.001
+      patience: 3
+      save_best: true
+explanation_config:
+  default_settings:
+    target: predicted
+    threshold: 0.5
+    visualization_type:
+    - points
+    samples:
+      type: all
+      indices:
+      - 0
+      count: 5
+    save_exp_values: true
+  explainers:
+  - method: Integrated_Gradients
+    n_steps: 64
+    target: predicted
+    threshold: 0.5
+    visualization_type:
+    - points
+    samples:
+      type: all
+      indices:
+      - 0
+      count: 5
+    save_exp_values: true
+  - method: Occlusion
+    window_shape:
+    - 2
+    - 3
+    strides: 1
+    baseline: 0
+    target: predicted
+    threshold: 0.5
+    visualization_type:
+    - points
+    samples:
+      type: all
+      indices:
+      - 0
+      count: 5
+    save_exp_values: true
+evaluation_config:
+  default_settings:
+    metric_class_params:
+      normalise: true
+      abs: true
+      disable_warnings: true
+      return_aggregate: true
+      display_progressbar: true
+    metric_call_params:
+      softmax: true
+      channel_first: true
+  metrics:
+  - metric: Sparseness
+    metric_class_params:
+      normalise: true
+      abs: true
+      disable_warnings: true
+      return_aggregate: true
+      display_progressbar: true
+    metric_call_params:
+      softmax: true
+      channel_first: true
+
+2026-11-06 12:15:41,388, INFO: Running experiment on 1 dataset(s).
+2026-11-06 12:15:41,390, INFO: Run seed: 2026 (per-result seeds derive from it)
+2026-11-06 12:15:41,390, INFO: Using device cpu for computation
+2026-11-06 12:15:41,390, INFO: --- Starting Experiment: check_ECG200_frequency ---
+2026-11-06 12:15:41,391, INFO: All 1 dataset(s) already cached — skipping download.
+2026-11-06 12:15:41,391, INFO: Seed for dataset 'ECG200' (#1): 795122150
+2026-11-06 12:15:41,392, INFO: Seed for split 'ECG200' (#1): 3121885709
+2026-11-06 12:15:41,392, INFO: Seed for samples 'ECG200' (#1): 4178478199
+2026-11-06 12:15:41,392, INFO: 1/1: Preparing data from dataset ECG200
+2026-11-06 12:15:41,409, INFO: Label classes (index -> name): {0: '-1', 1: '1'}
+2026-11-06 12:15:41,410, INFO: Auto-detected num_classes=2 for dataset 'ECG200'
+2026-11-06 12:15:41,410, INFO: Auto-detected in_channels=2 for dataset 'ECG200'
+2026-11-06 12:15:41,410, INFO: Auto-detected output_activation=softmax for dataset 'ECG200'
+2026-11-06 12:15:41,412, INFO: Now also logging to file: ..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\ECG200_FCN.log
+2026-11-06 12:15:41,413, INFO: Seed for model 'FCN' (#1): 784574546
+2026-11-06 12:15:41,414, INFO: FCN_epoch_7_config.json supplied: model=FCN, init_params (in_channels, num_classes, filters, kernel_sizes, output_activation), epoch=7; these take precedence.
+2026-11-06 12:15:41,425, INFO: Loaded FCN from checkpoint C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\XAI4TSC\..\results\project1_time_vs_frequency\ECG200\frequency\FCN_epoch_7.pt (class from the MODELS registry; trained 7 epoch(s))
+2026-11-06 12:15:41,426, INFO: 1/1: Not training FCN ('train' is not set) - explaining the weights loaded from the checkpoint.
+2026-11-06 12:15:47,263, INFO: ROC curve saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\FCN_e7_roc.png
+2026-11-06 12:15:47,725, INFO: Confusion matrix saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\FCN_e7_confusion_matrix.png
+2026-11-06 12:15:47,752, INFO: Test set results saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\FCN_e7_test_results.csv
+2026-11-06 12:15:47,754, INFO: Per-class test results saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\FCN_e7_test_per_class.csv
+2026-11-06 12:15:47,754, INFO: Test results Epoch 7: samples=40 pos=26 neg=14 | acc=0.8750 sens=0.9615 spec=0.7143 auc=0.9093 f1=0.9091 mcc=0.7219 | TP=25 TN=10 FP=4 FN=1
+2026-11-06 12:15:47,755, INFO: Seed for explainer 'Integrated_Gradients' (#1): 918392861
+2026-11-06 12:15:47,755, INFO: 1/2: Generating Integrated_Gradients explanations...
+2026-11-06 12:15:50,228, INFO: Saved Time explanation for sample with index 0 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_0_class_1_points.png
+2026-11-06 12:15:50,690, INFO: Saved Time explanation for sample with index 1 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_1_class_1_points.png
+2026-11-06 12:15:51,149, INFO: Saved Time explanation for sample with index 2 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_2_class_1_points.png
+2026-11-06 12:15:51,592, INFO: Saved Time explanation for sample with index 3 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_3_class_1_points.png
+2026-11-06 12:15:52,026, INFO: Saved Time explanation for sample with index 4 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_4_class_1_points.png
+2026-11-06 12:15:52,444, INFO: Saved Time explanation for sample with index 5 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_5_class_1_points.png
+2026-11-06 12:15:52,884, INFO: Saved Time explanation for sample with index 6 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_6_class_1_points.png
+2026-11-06 12:15:53,354, INFO: Saved Time explanation for sample with index 7 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_7_class_-1_points.png
+2026-11-06 12:15:53,786, INFO: Saved Time explanation for sample with index 8 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_8_class_1_points.png
+2026-11-06 12:15:54,258, INFO: Saved Time explanation for sample with index 9 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_9_class_-1_points.png
+2026-11-06 12:15:54,703, INFO: Saved Time explanation for sample with index 10 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_10_class_1_points.png
+2026-11-06 12:15:55,179, INFO: Saved Time explanation for sample with index 11 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_11_class_1_points.png
+2026-11-06 12:15:55,662, INFO: Saved Time explanation for sample with index 12 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_12_class_-1_points.png
+2026-11-06 12:15:56,148, INFO: Saved Time explanation for sample with index 13 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_13_class_1_points.png
+2026-11-06 12:15:56,753, INFO: Saved Time explanation for sample with index 14 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_14_class_1_points.png
+2026-11-06 12:15:57,373, INFO: Saved Time explanation for sample with index 15 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_15_class_1_points.png
+2026-11-06 12:15:57,899, INFO: Saved Time explanation for sample with index 16 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_16_class_1_points.png
+2026-11-06 12:15:58,440, INFO: Saved Time explanation for sample with index 17 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_17_class_1_points.png
+2026-11-06 12:15:59,053, INFO: Saved Time explanation for sample with index 18 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_18_class_1_points.png
+2026-11-06 12:15:59,631, INFO: Saved Time explanation for sample with index 19 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_19_class_1_points.png
+2026-11-06 12:16:00,071, INFO: Saved Time explanation for sample with index 20 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_20_class_1_points.png
+2026-11-06 12:16:00,554, INFO: Saved Time explanation for sample with index 21 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_21_class_1_points.png
+2026-11-06 12:16:00,979, INFO: Saved Time explanation for sample with index 22 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_22_class_1_points.png
+2026-11-06 12:16:01,393, INFO: Saved Time explanation for sample with index 23 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_23_class_-1_points.png
+2026-11-06 12:16:01,836, INFO: Saved Time explanation for sample with index 24 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_24_class_1_points.png
+2026-11-06 12:16:02,257, INFO: Saved Time explanation for sample with index 25 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_25_class_1_points.png
+2026-11-06 12:16:02,727, INFO: Saved Time explanation for sample with index 26 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_26_class_-1_points.png
+2026-11-06 12:16:03,243, INFO: Saved Time explanation for sample with index 27 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_27_class_-1_points.png
+2026-11-06 12:16:03,709, INFO: Saved Time explanation for sample with index 28 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_28_class_-1_points.png
+2026-11-06 12:16:04,169, INFO: Saved Time explanation for sample with index 29 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_29_class_-1_points.png
+2026-11-06 12:16:04,616, INFO: Saved Time explanation for sample with index 30 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_30_class_1_points.png
+2026-11-06 12:16:05,055, INFO: Saved Time explanation for sample with index 31 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_31_class_1_points.png
+2026-11-06 12:16:05,509, INFO: Saved Time explanation for sample with index 32 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_32_class_-1_points.png
+2026-11-06 12:16:05,919, INFO: Saved Time explanation for sample with index 33 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_33_class_1_points.png
+2026-11-06 12:16:06,364, INFO: Saved Time explanation for sample with index 34 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_34_class_1_points.png
+2026-11-06 12:16:06,814, INFO: Saved Time explanation for sample with index 35 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_35_class_-1_points.png
+2026-11-06 12:16:07,219, INFO: Saved Time explanation for sample with index 36 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_36_class_-1_points.png
+2026-11-06 12:16:07,653, INFO: Saved Time explanation for sample with index 37 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_37_class_1_points.png
+2026-11-06 12:16:08,104, INFO: Saved Time explanation for sample with index 38 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_38_class_1_points.png
+2026-11-06 12:16:08,519, INFO: Saved Time explanation for sample with index 39 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_39_class_1_points.png
+2026-11-06 12:16:08,522, INFO: Explanation values saved to ..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Integrated_Gradients
+2026-11-06 12:16:08,522, INFO: Finished generating Integrated_Gradients explanations!
+2026-11-06 12:16:08,522, INFO: Starting to evaluate method Integrated_Gradients
+2026-11-06 12:16:08,522, INFO: 1/1: Evaluating Sparseness...
+2026-11-06 12:16:08,522, INFO: Seed for metric 'Sparseness' (#1): 563832754
+  0%|          | 0/1.0 [00:00<?, ?it/s]40it [00:00, 40233.13it/s]             
+2026-11-06 12:16:08,529, INFO: Sparseness: [0.8592279462530638]
+2026-11-06 12:16:08,709, INFO: Seed for explainer 'Occlusion' (#1): 3857091086
+2026-11-06 12:16:08,710, INFO: 2/2: Generating Occlusion explanations...
+2026-11-06 12:16:09,722, INFO: Saved Time explanation for sample with index 0 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_0_class_1_points.png
+2026-11-06 12:16:10,189, INFO: Saved Time explanation for sample with index 1 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_1_class_1_points.png
+2026-11-06 12:16:10,662, INFO: Saved Time explanation for sample with index 2 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_2_class_1_points.png
+2026-11-06 12:16:11,098, INFO: Saved Time explanation for sample with index 3 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_3_class_1_points.png
+2026-11-06 12:16:11,557, INFO: Saved Time explanation for sample with index 4 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_4_class_1_points.png
+2026-11-06 12:16:12,004, INFO: Saved Time explanation for sample with index 5 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_5_class_1_points.png
+2026-11-06 12:16:12,473, INFO: Saved Time explanation for sample with index 6 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_6_class_1_points.png
+2026-11-06 12:16:12,904, INFO: Saved Time explanation for sample with index 7 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_7_class_-1_points.png
+2026-11-06 12:16:13,314, INFO: Saved Time explanation for sample with index 8 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_8_class_1_points.png
+2026-11-06 12:16:13,742, INFO: Saved Time explanation for sample with index 9 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_9_class_-1_points.png
+2026-11-06 12:16:14,190, INFO: Saved Time explanation for sample with index 10 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_10_class_1_points.png
+2026-11-06 12:16:14,607, INFO: Saved Time explanation for sample with index 11 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_11_class_1_points.png
+2026-11-06 12:16:15,052, INFO: Saved Time explanation for sample with index 12 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_12_class_-1_points.png
+2026-11-06 12:16:15,485, INFO: Saved Time explanation for sample with index 13 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_13_class_1_points.png
+2026-11-06 12:16:15,904, INFO: Saved Time explanation for sample with index 14 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_14_class_1_points.png
+2026-11-06 12:16:16,388, INFO: Saved Time explanation for sample with index 15 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_15_class_1_points.png
+2026-11-06 12:16:16,819, INFO: Saved Time explanation for sample with index 16 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_16_class_1_points.png
+2026-11-06 12:16:17,267, INFO: Saved Time explanation for sample with index 17 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_17_class_1_points.png
+2026-11-06 12:16:17,716, INFO: Saved Time explanation for sample with index 18 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_18_class_1_points.png
+2026-11-06 12:16:18,142, INFO: Saved Time explanation for sample with index 19 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_19_class_1_points.png
+2026-11-06 12:16:18,581, INFO: Saved Time explanation for sample with index 20 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_20_class_1_points.png
+2026-11-06 12:16:19,022, INFO: Saved Time explanation for sample with index 21 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_21_class_1_points.png
+2026-11-06 12:16:19,458, INFO: Saved Time explanation for sample with index 22 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_22_class_1_points.png
+2026-11-06 12:16:19,915, INFO: Saved Time explanation for sample with index 23 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_23_class_-1_points.png
+2026-11-06 12:16:20,377, INFO: Saved Time explanation for sample with index 24 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_24_class_1_points.png
+2026-11-06 12:16:20,811, INFO: Saved Time explanation for sample with index 25 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_25_class_1_points.png
+2026-11-06 12:16:21,433, INFO: Saved Time explanation for sample with index 26 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_26_class_-1_points.png
+2026-11-06 12:16:21,847, INFO: Saved Time explanation for sample with index 27 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_27_class_-1_points.png
+2026-11-06 12:16:22,497, INFO: Saved Time explanation for sample with index 28 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_28_class_-1_points.png
+2026-11-06 12:16:23,379, INFO: Saved Time explanation for sample with index 29 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_29_class_-1_points.png
+2026-11-06 12:16:23,871, INFO: Saved Time explanation for sample with index 30 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_30_class_1_points.png
+2026-11-06 12:16:24,403, INFO: Saved Time explanation for sample with index 31 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_31_class_1_points.png
+2026-11-06 12:16:24,861, INFO: Saved Time explanation for sample with index 32 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_32_class_-1_points.png
+2026-11-06 12:16:25,383, INFO: Saved Time explanation for sample with index 33 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_33_class_1_points.png
+2026-11-06 12:16:25,932, INFO: Saved Time explanation for sample with index 34 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_34_class_1_points.png
+2026-11-06 12:16:26,438, INFO: Saved Time explanation for sample with index 35 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_35_class_-1_points.png
+2026-11-06 12:16:27,037, INFO: Saved Time explanation for sample with index 36 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_36_class_-1_points.png
+2026-11-06 12:16:27,669, INFO: Saved Time explanation for sample with index 37 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_37_class_1_points.png
+2026-11-06 12:16:28,443, INFO: Saved Time explanation for sample with index 38 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_38_class_1_points.png
+2026-11-06 12:16:28,997, INFO: Saved Time explanation for sample with index 39 to:
+..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion\relevance_index_39_class_1_points.png
+2026-11-06 12:16:29,000, INFO: Explanation values saved to ..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\explanations\explanations_Occlusion
+2026-11-06 12:16:29,001, INFO: Finished generating Occlusion explanations!
+2026-11-06 12:16:29,001, INFO: Starting to evaluate method Occlusion
+2026-11-06 12:16:29,001, INFO: 1/1: Evaluating Sparseness...
+2026-11-06 12:16:29,001, INFO: Seed for metric 'Sparseness' (#1): 286107171
+  0%|          | 0/1.0 [00:00<?, ?it/s]40it [00:00, 34894.38it/s]             
+2026-11-06 12:16:29,006, INFO: Sparseness: [0.7488590939709904]
+2026-11-06 12:16:29,380, INFO: Global metrics saved to ..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\metrics.csv
+2026-11-06 12:16:29,382, INFO: Dataset metrics saved to ..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\ECG200_metrics.csv
+2026-11-06 12:16:29,384, INFO: Model metrics saved to ..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\FCN\ECG200_FCN_metrics.csv
+2026-11-06 12:16:29,389, INFO: Model performance saved to ..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\models.csv
+2026-11-06 12:16:29,392, INFO: Dataset model performance saved to ..\results\runner\checkpoint_check\check_ECG200_frequency_20261106121541\ECG200\ECG200_models.csv
+2026-11-06 12:16:29,392, INFO: 
+--- Experiment Finished: 1/1 dataset(s) completed, 0 skipped, 0 failed ---

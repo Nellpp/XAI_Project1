@@ -1,0 +1,7 @@
+dataset,model,explainer,metric,target,samples,seed,status,score,detail
+ECG200,FCN,FREQUENCY-Integrated_Gradients,Sparseness,,40,3583701166,ok,0.27853487058269916,
+ECG200,FCN,FREQUENCY-Integrated_Gradients,Complexity,,40,860126543,ok,3.7592811584472656,
+ECG200,FCN,FREQUENCY-Integrated_Gradients,Frequency Perturbation,,40,1320772389,ok,0.6099105623282063,
+ECG200,FCN,FreqRISE,Sparseness,,40,3012304347,ok,0.2871206860351433,
+ECG200,FCN,FreqRISE,Complexity,,40,2972014853,ok,3.6963272094726562,
+ECG200,FCN,FreqRISE,Frequency Perturbation,,40,1593450644,ok,0.3019858924372207,

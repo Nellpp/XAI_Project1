@@ -1,0 +1,25 @@
+dataset,model,path,check,runner,run_project
+ECG200,time,IG_fft,max |difference| of raw relevance,0.0,0.0
+ECG200,time,IG_fft,Sparseness,0.278535,0.2785
+ECG200,time,IG_fft,Complexity,3.759281,3.7593
+ECG200,time,IG_fft,"Frequency Perturbation (runner definition: true label, mean of curve)",0.609911,0.609911
+ECG200,time,FreqRISE,max |difference| of raw relevance,0.0,0.0
+ECG200,time,FreqRISE,Sparseness,0.287121,0.2871
+ECG200,time,FreqRISE,Complexity,3.696327,3.6963
+ECG200,time,FreqRISE,"Frequency Perturbation (runner definition: true label, mean of curve)",0.301986,0.301986
+ECG200,frequency,IG_spec,max |difference| of raw relevance,0.0,0.0
+ECG200,frequency,IG_spec,Sparseness,0.859228,0.8247
+ECG200,frequency,Occlusion_spec,max |difference| of raw relevance,0.0,0.0
+ECG200,frequency,Occlusion_spec,Sparseness,0.748859,0.7489
+GunPoint,time,IG_fft,max |difference| of raw relevance,0.0,0.0
+GunPoint,time,IG_fft,Sparseness,0.423444,0.4234
+GunPoint,time,IG_fft,Complexity,4.032599,4.0326
+GunPoint,time,IG_fft,"Frequency Perturbation (runner definition: true label, mean of curve)",0.587327,0.587327
+GunPoint,time,FreqRISE,max |difference| of raw relevance,0.0,0.0
+GunPoint,time,FreqRISE,Sparseness,0.344526,0.3445
+GunPoint,time,FreqRISE,Complexity,3.908112,3.9081
+GunPoint,time,FreqRISE,"Frequency Perturbation (runner definition: true label, mean of curve)",0.521012,0.521012
+GunPoint,frequency,IG_spec,max |difference| of raw relevance,0.0,0.0
+GunPoint,frequency,IG_spec,Sparseness,0.956523,0.945
+GunPoint,frequency,Occlusion_spec,max |difference| of raw relevance,0.0,0.0
+GunPoint,frequency,Occlusion_spec,Sparseness,0.877565,0.8776

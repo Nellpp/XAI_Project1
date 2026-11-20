@@ -1,0 +1,356 @@
+2026-11-05 22:03:32,669, INFO: Now also logging to file: ..\results\runner\checkpoint_check\check_GunPoint_frequency\experiment.log
+2026-11-05 22:03:32,805, INFO: Resolved configuration:
+experiment_name: check_GunPoint_frequency
+results_rel_path: ..\results\runner\checkpoint_check\check_GunPoint_frequency
+cache_path: ./cache/
+general:
+  reproducible: true
+  seed: 2026
+  device: cpu
+  allow_external_code: false
+  allow_kwargs: false
+data_config:
+  default_settings:
+    train_split: 0.8
+    val_split: 0.1
+    encode: label
+    encode_params: {}
+    format: numpy
+    layout: auto
+    data_domain: frequency
+    download: true
+    path: null
+    is_presplit: true
+    stratify: true
+    use_predefined_splits: false
+    skip_dataset: false
+    skip_models: false
+    skip_explainers: false
+    skip_metrics: false
+    allow_padding: false
+    allow_imputation: false
+    max_samples: null
+    sample_strategy: random
+    max_series_length: null
+    series_position: first
+  datasets:
+  - dataset: GunPoint
+    path: ..\results\project1_time_vs_frequency\GunPoint\frequency\splits
+    train_split: 0.8
+    val_split: 0.1
+    encode: label
+    encode_params: {}
+    format: numpy
+    layout: auto
+    data_domain: frequency
+    download: true
+    is_presplit: true
+    stratify: true
+    use_predefined_splits: false
+    skip_dataset: false
+    skip_models: false
+    skip_explainers: false
+    skip_metrics: false
+    allow_padding: false
+    allow_imputation: false
+    max_samples: null
+    sample_strategy: random
+    max_series_length: null
+    series_position: first
+train_config:
+  default_settings:
+    hyperparams:
+      epochs: 20
+      batchsize: 8
+      loss_func: crossentropy
+      loss_params: {}
+      optimizer: adam
+      optimizer_params: {}
+      learn_rate: 0.001
+      patience: 3
+      save_best: true
+    train: true
+  models:
+  - model: FCN
+    train: false
+    model_ckpt_path: ..\results\project1_time_vs_frequency\GunPoint\frequency\FCN_epoch_18.pt
+    hyperparams:
+      epochs: 20
+      batchsize: 8
+      loss_func: crossentropy
+      loss_params: {}
+      optimizer: adam
+      optimizer_params: {}
+      learn_rate: 0.001
+      patience: 3
+      save_best: true
+explanation_config:
+  default_settings:
+    target: predicted
+    threshold: 0.5
+    visualization_type:
+    - points
+    samples:
+      type: all
+      indices:
+      - 0
+      count: 5
+    save_exp_values: true
+  explainers:
+  - method: Integrated_Gradients
+    n_steps: 64
+    target: predicted
+    threshold: 0.5
+    visualization_type:
+    - points
+    samples:
+      type: all
+      indices:
+      - 0
+      count: 5
+    save_exp_values: true
+  - method: Occlusion
+    window_shape:
+    - 2
+    - 3
+    strides: 1
+    baseline: 0
+    target: predicted
+    threshold: 0.5
+    visualization_type:
+    - points
+    samples:
+      type: all
+      indices:
+      - 0
+      count: 5
+    save_exp_values: true
+evaluation_config:
+  default_settings:
+    metric_class_params:
+      normalise: true
+      abs: true
+      disable_warnings: true
+      return_aggregate: true
+      display_progressbar: true
+    metric_call_params:
+      softmax: true
+      channel_first: true
+  metrics:
+  - metric: Sparseness
+    metric_class_params:
+      normalise: true
+      abs: true
+      disable_warnings: true
+      return_aggregate: true
+      display_progressbar: true
+    metric_call_params:
+      softmax: true
+      channel_first: true
+
+2026-11-05 22:03:32,807, INFO: Running experiment on 1 dataset(s).
+2026-11-05 22:03:32,814, INFO: Run seed: 2026 (per-result seeds derive from it)
+2026-11-05 22:03:32,814, INFO: Using device cpu for computation
+2026-11-05 22:03:32,815, INFO: --- Starting Experiment: check_GunPoint_frequency ---
+2026-11-05 22:03:32,816, INFO: All 1 dataset(s) already cached — skipping download.
+2026-11-05 22:03:32,816, INFO: Seed for dataset 'GunPoint' (#1): 2372511444
+2026-11-05 22:03:32,818, INFO: Seed for split 'GunPoint' (#1): 2521426576
+2026-11-05 22:03:32,818, INFO: Seed for samples 'GunPoint' (#1): 1993431232
+2026-11-05 22:03:32,818, INFO: 1/1: Preparing data from dataset GunPoint
+2026-11-05 22:03:32,853, INFO: Label classes (index -> name): {0: '1', 1: '2'}
+2026-11-05 22:03:32,855, INFO: Auto-detected num_classes=2 for dataset 'GunPoint'
+2026-11-05 22:03:32,855, INFO: Auto-detected in_channels=2 for dataset 'GunPoint'
+2026-11-05 22:03:32,856, INFO: Auto-detected output_activation=softmax for dataset 'GunPoint'
+2026-11-05 22:03:32,860, INFO: Now also logging to file: ..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\GunPoint_FCN.log
+2026-11-05 22:03:32,860, INFO: Seed for model 'FCN' (#1): 2287343778
+2026-11-05 22:03:32,863, INFO: FCN_epoch_18_config.json supplied: model=FCN, init_params (in_channels, num_classes, filters, kernel_sizes, output_activation), epoch=18; these take precedence.
+2026-11-05 22:03:32,894, INFO: Loaded FCN from checkpoint C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\XAI4TSC\..\results\project1_time_vs_frequency\GunPoint\frequency\FCN_epoch_18.pt (class from the MODELS registry; trained 18 epoch(s))
+2026-11-05 22:03:32,896, INFO: 1/1: Not training FCN ('train' is not set) - explaining the weights loaded from the checkpoint.
+2026-11-05 22:03:42,788, INFO: ROC curve saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\FCN_e18_roc.png
+2026-11-05 22:03:44,019, INFO: Confusion matrix saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\FCN_e18_confusion_matrix.png
+2026-11-05 22:03:44,058, INFO: Test set results saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\FCN_e18_test_results.csv
+2026-11-05 22:03:44,063, INFO: Per-class test results saved to C:\Studium\Master Wirtschaftsinformatik\XAI\Projekt 1\xai4tsc_project1\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\FCN_e18_test_per_class.csv
+2026-11-05 22:03:44,064, INFO: Test results Epoch 18: samples=40 pos=20 neg=20 | acc=0.9500 sens=0.9000 spec=1.0000 auc=1.0000 f1=0.9474 mcc=0.9045 | TP=18 TN=20 FP=0 FN=2
+2026-11-05 22:03:44,064, INFO: Seed for explainer 'Integrated_Gradients' (#1): 2170495253
+2026-11-05 22:03:44,066, INFO: 1/2: Generating Integrated_Gradients explanations...
+2026-11-05 22:03:49,207, INFO: Saved Time explanation for sample with index 0 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_0_class_1_points.png
+2026-11-05 22:03:50,388, INFO: Saved Time explanation for sample with index 1 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_1_class_1_points.png
+2026-11-05 22:03:51,560, INFO: Saved Time explanation for sample with index 2 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_2_class_1_points.png
+2026-11-05 22:03:52,576, INFO: Saved Time explanation for sample with index 3 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_3_class_2_points.png
+2026-11-05 22:03:53,924, INFO: Saved Time explanation for sample with index 4 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_4_class_1_points.png
+2026-11-05 22:03:55,032, INFO: Saved Time explanation for sample with index 5 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_5_class_2_points.png
+2026-11-05 22:03:56,153, INFO: Saved Time explanation for sample with index 6 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_6_class_2_points.png
+2026-11-05 22:03:57,222, INFO: Saved Time explanation for sample with index 7 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_7_class_1_points.png
+2026-11-05 22:03:58,269, INFO: Saved Time explanation for sample with index 8 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_8_class_1_points.png
+2026-11-05 22:03:59,295, INFO: Saved Time explanation for sample with index 9 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_9_class_2_points.png
+2026-11-05 22:04:00,179, INFO: Saved Time explanation for sample with index 10 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_10_class_1_points.png
+2026-11-05 22:04:01,184, INFO: Saved Time explanation for sample with index 11 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_11_class_1_points.png
+2026-11-05 22:04:02,201, INFO: Saved Time explanation for sample with index 12 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_12_class_1_points.png
+2026-11-05 22:04:03,255, INFO: Saved Time explanation for sample with index 13 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_13_class_1_points.png
+2026-11-05 22:04:04,548, INFO: Saved Time explanation for sample with index 14 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_14_class_2_points.png
+2026-11-05 22:04:05,524, INFO: Saved Time explanation for sample with index 15 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_15_class_1_points.png
+2026-11-05 22:04:06,649, INFO: Saved Time explanation for sample with index 16 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_16_class_2_points.png
+2026-11-05 22:04:07,571, INFO: Saved Time explanation for sample with index 17 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_17_class_1_points.png
+2026-11-05 22:04:08,603, INFO: Saved Time explanation for sample with index 18 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_18_class_2_points.png
+2026-11-05 22:04:09,760, INFO: Saved Time explanation for sample with index 19 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_19_class_2_points.png
+2026-11-05 22:04:10,710, INFO: Saved Time explanation for sample with index 20 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_20_class_2_points.png
+2026-11-05 22:04:11,626, INFO: Saved Time explanation for sample with index 21 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_21_class_1_points.png
+2026-11-05 22:04:12,674, INFO: Saved Time explanation for sample with index 22 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_22_class_2_points.png
+2026-11-05 22:04:13,660, INFO: Saved Time explanation for sample with index 23 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_23_class_1_points.png
+2026-11-05 22:04:14,596, INFO: Saved Time explanation for sample with index 24 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_24_class_2_points.png
+2026-11-05 22:04:15,663, INFO: Saved Time explanation for sample with index 25 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_25_class_1_points.png
+2026-11-05 22:04:16,701, INFO: Saved Time explanation for sample with index 26 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_26_class_1_points.png
+2026-11-05 22:04:17,567, INFO: Saved Time explanation for sample with index 27 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_27_class_1_points.png
+2026-11-05 22:04:18,673, INFO: Saved Time explanation for sample with index 28 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_28_class_1_points.png
+2026-11-05 22:04:19,698, INFO: Saved Time explanation for sample with index 29 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_29_class_1_points.png
+2026-11-05 22:04:20,647, INFO: Saved Time explanation for sample with index 30 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_30_class_2_points.png
+2026-11-05 22:04:21,661, INFO: Saved Time explanation for sample with index 31 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_31_class_1_points.png
+2026-11-05 22:04:22,670, INFO: Saved Time explanation for sample with index 32 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_32_class_2_points.png
+2026-11-05 22:04:23,621, INFO: Saved Time explanation for sample with index 33 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_33_class_2_points.png
+2026-11-05 22:04:24,769, INFO: Saved Time explanation for sample with index 34 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_34_class_1_points.png
+2026-11-05 22:04:25,769, INFO: Saved Time explanation for sample with index 35 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_35_class_1_points.png
+2026-11-05 22:04:26,763, INFO: Saved Time explanation for sample with index 36 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_36_class_2_points.png
+2026-11-05 22:04:27,674, INFO: Saved Time explanation for sample with index 37 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_37_class_2_points.png
+2026-11-05 22:04:29,016, INFO: Saved Time explanation for sample with index 38 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_38_class_2_points.png
+2026-11-05 22:04:30,108, INFO: Saved Time explanation for sample with index 39 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients\relevance_index_39_class_2_points.png
+2026-11-05 22:04:30,117, INFO: Explanation values saved to ..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Integrated_Gradients
+2026-11-05 22:04:30,118, INFO: Finished generating Integrated_Gradients explanations!
+2026-11-05 22:04:30,118, INFO: Starting to evaluate method Integrated_Gradients
+2026-11-05 22:04:30,118, INFO: 1/1: Evaluating Sparseness...
+2026-11-05 22:04:30,118, INFO: Seed for metric 'Sparseness' (#1): 907978936
+2026-11-05 22:04:30,128, INFO: Sparseness: [0.9565230670604056]
+2026-11-05 22:04:30,324, INFO: Seed for explainer 'Occlusion' (#1): 4106498524
+2026-11-05 22:04:30,327, INFO: 2/2: Generating Occlusion explanations...
+2026-11-05 22:04:33,610, INFO: Saved Time explanation for sample with index 0 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_0_class_1_points.png
+2026-11-05 22:04:34,681, INFO: Saved Time explanation for sample with index 1 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_1_class_1_points.png
+2026-11-05 22:04:35,691, INFO: Saved Time explanation for sample with index 2 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_2_class_1_points.png
+2026-11-05 22:04:36,631, INFO: Saved Time explanation for sample with index 3 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_3_class_2_points.png
+2026-11-05 22:04:37,713, INFO: Saved Time explanation for sample with index 4 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_4_class_1_points.png
+2026-11-05 22:04:38,656, INFO: Saved Time explanation for sample with index 5 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_5_class_2_points.png
+2026-11-05 22:04:39,532, INFO: Saved Time explanation for sample with index 6 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_6_class_2_points.png
+2026-11-05 22:04:40,510, INFO: Saved Time explanation for sample with index 7 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_7_class_1_points.png
+2026-11-05 22:04:41,484, INFO: Saved Time explanation for sample with index 8 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_8_class_1_points.png
+2026-11-05 22:04:42,365, INFO: Saved Time explanation for sample with index 9 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_9_class_2_points.png
+2026-11-05 22:04:43,298, INFO: Saved Time explanation for sample with index 10 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_10_class_1_points.png
+2026-11-05 22:04:44,226, INFO: Saved Time explanation for sample with index 11 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_11_class_1_points.png
+2026-11-05 22:04:45,146, INFO: Saved Time explanation for sample with index 12 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_12_class_1_points.png
+2026-11-05 22:04:46,093, INFO: Saved Time explanation for sample with index 13 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_13_class_1_points.png
+2026-11-05 22:04:47,012, INFO: Saved Time explanation for sample with index 14 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_14_class_2_points.png
+2026-11-05 22:04:47,856, INFO: Saved Time explanation for sample with index 15 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_15_class_1_points.png
+2026-11-05 22:04:48,832, INFO: Saved Time explanation for sample with index 16 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_16_class_2_points.png
+2026-11-05 22:04:49,770, INFO: Saved Time explanation for sample with index 17 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_17_class_1_points.png
+2026-11-05 22:04:50,569, INFO: Saved Time explanation for sample with index 18 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_18_class_2_points.png
+2026-11-05 22:04:51,515, INFO: Saved Time explanation for sample with index 19 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_19_class_2_points.png
+2026-11-05 22:04:52,719, INFO: Saved Time explanation for sample with index 20 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_20_class_2_points.png
+2026-11-05 22:04:53,555, INFO: Saved Time explanation for sample with index 21 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_21_class_1_points.png
+2026-11-05 22:04:54,561, INFO: Saved Time explanation for sample with index 22 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_22_class_2_points.png
+2026-11-05 22:04:55,653, INFO: Saved Time explanation for sample with index 23 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_23_class_1_points.png
+2026-11-05 22:04:56,670, INFO: Saved Time explanation for sample with index 24 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_24_class_2_points.png
+2026-11-05 22:04:57,887, INFO: Saved Time explanation for sample with index 25 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_25_class_1_points.png
+2026-11-05 22:04:59,122, INFO: Saved Time explanation for sample with index 26 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_26_class_1_points.png
+2026-11-05 22:05:00,294, INFO: Saved Time explanation for sample with index 27 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_27_class_1_points.png
+2026-11-05 22:05:01,593, INFO: Saved Time explanation for sample with index 28 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_28_class_1_points.png
+2026-11-05 22:05:02,720, INFO: Saved Time explanation for sample with index 29 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_29_class_1_points.png
+2026-11-05 22:05:03,925, INFO: Saved Time explanation for sample with index 30 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_30_class_2_points.png
+2026-11-05 22:05:05,037, INFO: Saved Time explanation for sample with index 31 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_31_class_1_points.png
+2026-11-05 22:05:06,049, INFO: Saved Time explanation for sample with index 32 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_32_class_2_points.png
+2026-11-05 22:05:07,155, INFO: Saved Time explanation for sample with index 33 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_33_class_2_points.png
+2026-11-05 22:05:08,223, INFO: Saved Time explanation for sample with index 34 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_34_class_1_points.png
+2026-11-05 22:05:09,368, INFO: Saved Time explanation for sample with index 35 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_35_class_1_points.png
+2026-11-05 22:05:10,465, INFO: Saved Time explanation for sample with index 36 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_36_class_2_points.png
+2026-11-05 22:05:11,711, INFO: Saved Time explanation for sample with index 37 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_37_class_2_points.png
+2026-11-05 22:05:13,263, INFO: Saved Time explanation for sample with index 38 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_38_class_2_points.png
+2026-11-05 22:05:14,442, INFO: Saved Time explanation for sample with index 39 to:
+..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion\relevance_index_39_class_2_points.png
+2026-11-05 22:05:14,452, INFO: Explanation values saved to ..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\explanations\explanations_Occlusion
+2026-11-05 22:05:14,452, INFO: Finished generating Occlusion explanations!
+2026-11-05 22:05:14,452, INFO: Starting to evaluate method Occlusion
+2026-11-05 22:05:14,452, INFO: 1/1: Evaluating Sparseness...
+2026-11-05 22:05:14,452, INFO: Seed for metric 'Sparseness' (#1): 4282026292
+2026-11-05 22:05:14,466, INFO: Sparseness: [0.8775654607909257]
+2026-11-05 22:05:14,988, INFO: Global metrics saved to ..\results\runner\checkpoint_check\check_GunPoint_frequency\metrics.csv
+2026-11-05 22:05:14,992, INFO: Dataset metrics saved to ..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\GunPoint_metrics.csv
+2026-11-05 22:05:14,998, INFO: Model metrics saved to ..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\FCN\GunPoint_FCN_metrics.csv
+2026-11-05 22:05:15,006, INFO: Model performance saved to ..\results\runner\checkpoint_check\check_GunPoint_frequency\models.csv
+2026-11-05 22:05:15,013, INFO: Dataset model performance saved to ..\results\runner\checkpoint_check\check_GunPoint_frequency\GunPoint\GunPoint_models.csv
+2026-11-05 22:05:15,013, INFO: 
+--- Experiment Finished: 1/1 dataset(s) completed, 0 skipped, 0 failed ---
