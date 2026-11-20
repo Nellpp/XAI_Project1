@@ -1,0 +1,9 @@
+dataset,path,seeds,rho_cross_domain,rho_same_domain_other_init,largest_gap,seeds_gap_negative,seeds_cross_lower_holm
+ECG200,IG_fft,5,0.1,0.572,-0.266,5,5
+ECG200,FreqRISE,5,0.33,0.747,-0.349,5,5
+ECG200,IG_spec,5,0.777,0.867,-0.058,5,5
+ECG200,Occlusion_spec,5,0.679,0.813,-0.077,5,5
+GunPoint,IG_fft,5,0.362,0.699,-0.18,5,5
+GunPoint,FreqRISE,5,0.166,0.93,-0.615,5,5
+GunPoint,IG_spec,5,0.669,0.865,-0.043,5,5
+GunPoint,Occlusion_spec,5,0.677,0.842,-0.109,5,5

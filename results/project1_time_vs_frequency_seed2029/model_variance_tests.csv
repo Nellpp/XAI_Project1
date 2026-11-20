@@ -1,0 +1,9 @@
+dataset,path,n,rho_cross_domain,rho_same_domain_other_init,effect_r,p,p_holm,cross_lower_significant
+ECG200,IG_fft,40,0.1442,0.41,-0.9024,0.0,0.0,True
+ECG200,FreqRISE,40,0.3855,0.7834,-0.8122,0.0,0.0,True
+ECG200,IG_spec,40,0.7838,0.8475,-0.9415,0.0,0.0,True
+ECG200,Occlusion_spec,40,0.6962,0.7734,-0.8049,0.0,0.0,True
+GunPoint,IG_fft,40,0.1434,0.5779,-1.0,0.0,0.0,True
+GunPoint,FreqRISE,40,0.102,0.9322,-1.0,0.0,0.0,True
+GunPoint,IG_spec,40,0.7697,0.813,-0.5488,0.002,0.002,True
+GunPoint,Occlusion_spec,40,0.6609,0.7907,-0.7561,0.0,0.0,True
