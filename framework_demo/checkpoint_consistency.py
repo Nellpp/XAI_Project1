@@ -74,7 +74,7 @@ for run in RUNS:
                     rel_diff = max(rel_diff, np.abs(saved - rec).max() / (np.abs(saved).max() + 1e-12))
                     m = metrics[(metrics.dataset == ds) & (metrics.model_domain == dom) & (metrics.explainer == pdir.name)]
                     if len(m) and "energy_rho" in m:
-                        mine = np.array([spearmanr(a, b).statistic for a, b in zip(saved, energy)])
+                        mine = np.array([spearmanr(a, b).statistic for a, b in zip(saved, energy, strict=True)])
                         rho_diff = max(rho_diff, np.nanmax(np.abs(mine - m.sort_values("test_index").energy_rho.to_numpy())))
             # deletion reference for train-mean fill: order by deviation from the mean spectrum
             predict = analysis.make_spectrum_predictor(model, dom, T)

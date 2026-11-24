@@ -29,7 +29,6 @@ train:
   patience: 2
   save_best: true
 explain:
-  samples: all
   plot_samples: 1
   paths:
   - id: IG_time

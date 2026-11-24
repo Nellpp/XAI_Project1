@@ -25,6 +25,7 @@ dataloader_workers: 0       # XAI4TSC's evaluate_model starts 4 workers; 0 avoid
 # one dataset and a frequency model on the other one. The explanations of the same
 # dataset are compared across persons (arrows x and y on the slide).
 group:
+  # dataset_x / dataset_y only label the arrows of the slide; the code reads person_1 / person_2
   dataset_x: "GunPoint"     # Person 1: time domain   | Person 2: frequency domain
   dataset_y: "ECG200"       # Person 1: frequency     | Person 2: time domain
   person_1:
@@ -68,7 +69,6 @@ train:
 # slides. The diagram's own cells are: time model x {IG_time, IG_fft, FreqRISE}
 # and frequency model x {IG_spec, Occlusion_spec}; the other cells are the controls.
 explain:
-  samples: "all"            # every test series is explained and scored
   plot_samples: 3           # framework relevance plots for the first n test series
   paths:
     - id: "IG_time"

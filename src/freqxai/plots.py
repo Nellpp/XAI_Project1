@@ -426,32 +426,3 @@ def seed_figures(out: Path, metrics: pd.DataFrame, comparison: pd.DataFrame) -> 
     fig.legend(handles=legend, loc="lower center", ncol=4, fontsize=8)
     fig.savefig(out / "seeds_domain_vs_method.png")
     plt.close(fig)
-
-
-def redraw_research_question(run_dir: Path, paths: tuple[str, ...] = (
-        "IG_fft", "FreqRISE", "IG_spec", "Occlusion_spec")) -> None:
-    """Redraw the research-question figures of a finished run from its CSV files,
-    so a change of the figure does not need a new training run."""
-    import json
-
-    for ds_dir in sorted(p for p in Path(run_dir).iterdir() if (p / "class_names.json").exists()):
-        classes = json.loads((ds_dir / "class_names.json").read_text())
-        x_te = np.load(ds_dir / "time/splits/test_data.npy")
-        labels = [d["label"] for d in json.loads((ds_dir / "time/splits/test_labels.json").read_text())]
-        y_te = np.array([classes.index(str(lab)) for lab in labels])
-        spectrum = np.fft.rfft(x_te, norm="ortho")
-
-        rels = {
-            (m, p): pd.read_csv(ds_dir / ("time" if m == "time" else "frequency") / "explanations" / p
-                                / "explanation.csv").iloc[:, 2:].to_numpy(float)
-            for m in ("time", "freq") for p in ("IG_time", *paths)
-        }
-        for c in range(len(classes)):
-            i = int(np.flatnonzero(y_te == c)[0])
-            research_question_figure(
-                ds_dir / "figures" / f"research_question_test{i}_class_{classes[c]}.png",
-                f"{ds_dir.name} - test series {i}, class '{classes[c]}'",
-                x_te[i, 0], spectrum[i, 0],
-                {m: rels[(m, "IG_time")][i] for m in ("time", "freq")},
-                {m: [(p, rels[(m, p)][i]) for p in paths] for m in ("time", "freq")},
-            )
