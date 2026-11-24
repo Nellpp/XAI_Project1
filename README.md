@@ -259,9 +259,11 @@ concentrated where the energy is, not a better one.
 
 * **Experiment runner on identical models** (`framework_demo/runner_checkpoint_check.py`):
   the XAI4TSC runner, loading the checkpoints of `run_project.py`, produces identical
-  explanations (max. difference 0) and identical Sparseness, Complexity and Frequency
-  Perturbation values (the latter under the runner's definition, see
-  `framework_demo/README.md`).
+  explanations (max. difference 0). On the time model Sparseness, Complexity and
+  Frequency Perturbation (under the runner's definition) are identical as well. On the
+  frequency model the Sparseness of IG differs (0.859 vs. 0.825 on ECG200), because the
+  runner scores the Re and Im channels separately and we score one value per bin
+  (`framework_demo/README.md`, section 6).
 * **Saved results vs. saved models** (`framework_demo/checkpoint_consistency.py`, all 8
   runs): re-loading every checkpoint reproduces the test accuracies; the wrapped model
   gives the same probabilities as the original in the other input space (max.

@@ -109,9 +109,28 @@ How to read it:
 * **Frequency Perturbation:** the runner reports the area under the curve,
   `run_project.py` asks for the area over it (`return_aoc_per_sample`), so the table
   shows 1 − AUC for the runner. Five of six values agree within 0.02. ECG200 FreqRISE
-  differs (0.61 vs. 0.82), most likely because the runner draws other FreqRISE masks
-  (own seed derivation, explained in chunks). Both rank FreqRISE first on ECG200.
-  This difference is not resolved.
+  differs (0.61 vs. 0.82). Both rank FreqRISE first on ECG200. Section 6 shows where
+  the difference comes from: here the runner trains its own models and draws its own
+  FreqRISE masks; on identical models with the same masks it gives identical
+  explanations.
+
+## 6. Runner and `run_project.py` on identical models
+
+`runner_checkpoint_check.py` lets the runner load the checkpoints of
+`run_project.py` (no retraining), with the same split and FreqRISE's default mask
+seed, and compares (`results/runner/checkpoint_check/check.csv`):
+
+* raw explanations: identical for all paths (max. difference 0);
+* time model: Sparseness and Complexity identical (up to rounding);
+* Frequency Perturbation: identical once it is computed the runner's way. The runner
+  follows the probability of the **true** class and reports the mean of the curve;
+  `run_project.py` follows the **explained** (predicted) class and reports the area
+  over the curve. The two only differ for misclassified series:
+  `runner_label_example.py` / `.png` draws both curves for one such ECG200 series;
+* frequency model: Occlusion agrees; the Sparseness of IG differs (ECG200 0.859 vs.
+  0.825, GunPoint 0.957 vs. 0.945) because the runner scores the raw relevance of the Re
+  and Im channels separately, `run_project.py` the harmonised √(Re² + Im²) per bin.
+  Occlusion covers Re and Im of a bin together, so both give the same Gini index.
 
 ## 5. Visualisation types
 
