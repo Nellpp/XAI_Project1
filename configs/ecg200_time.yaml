@@ -7,7 +7,7 @@
 #
 # Based on getting_started.yaml (course example).
 #
-# Run from the root of the group repository (PYTHONPATH pointing to ../XAI4TSC):
+# Run from the root of the group repository (PYTHONPATH=XAI4TSC, the course clone in this folder; see README):
 #     python -m experiment_runner --conf configs/ecg200_time.yaml
 # Results: results/ecg200_time/
 # =============================================================================
