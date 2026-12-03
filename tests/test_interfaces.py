@@ -1,7 +1,7 @@
 """
 Checks the two assumptions the controlled comparison rests on.
 
-Run with ``python -m pytest tests`` or simply ``python tests/test_interfaces.py``.
+Run with ``python tests/test_interfaces.py`` (pytest is not a project dependency).
 """
 
 import sys

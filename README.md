@@ -105,7 +105,7 @@ The log marks every stage (`[Prepare]`, `[Train]`, `[Explain]`, `[Evaluate]`, `[
 | Share of relevance in bins 0–5 | Where in the spectrum does the relevance sit? | `low_freq_share` |
 | Frequency deletion (MoRF), Δ-AUC to random order | Faithfulness. Bins are replaced by **0** and, as a check, by the **training mean** spectrum. Reference orders: random and by energy \|X\|² | lower = more faithful |
 | Sparseness (Gini), Complexity (entropy) | Bonus metrics, XAI4TSC/Quantus, on the harmonised bins | compared *within* one method only |
-| Frequency Perturbation AOC | XAI4TSC's own frequency pixel flipping | = 1 − deletion AUC with fill 0, reported as a cross-check |
+| Frequency Perturbation AOC | XAI4TSC's own frequency pixel flipping | ≈ 1 − deletion AUC with fill 0 (exact on GunPoint; on ECG200 the odd F = 49 gives a last step of one bin, per-series difference ≤ 0.02 over all runs), reported as a cross-check |
 | Model randomisation (Adebayo et al. 2018) | Every path once more on an untrained copy of the model, same classes: does the explanation change? | `randomization_rho` (1 = unchanged) |
 | Mean baseline | IG / Occlusion with the mean training input instead of 0 as reference | paths `*_mean`, own Holm family |
 | Both models correct | every comparison also on the series both models classify correctly | `agreement_per_sample.csv` |
@@ -324,6 +324,9 @@ the CSVs (`metrics_summary.csv`, `agreement.csv`).
 * FreqRISE is noisy on GunPoint (retest ≈ 0.5), which limits how precisely its domain
   difference can be measured there.
 * Frequency in cycles per series: neither dataset documents a sampling rate.
+* The series are z-normalised, so the DC bin 0 is close to zero. Its
+  rank in the energy order is rounding noise; it is still included in `energy_rho` and
+  in the low-frequency share (bins 0–5). The effect on these measures is small.
 * The frequency model reads real and imaginary parts as two channels. A model on
   magnitude and phase would be a different model and may learn a different strategy;
   the lossless wrappers only show that each model is the same *function* in both

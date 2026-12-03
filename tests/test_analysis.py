@@ -1,7 +1,7 @@
 """
 Checks of the measures and helpers the results are built on.
 
-Run with ``python -m pytest tests`` or simply ``python tests/test_analysis.py``.
+Run with ``python tests/test_analysis.py`` (pytest is not a project dependency).
 """
 
 import sys
