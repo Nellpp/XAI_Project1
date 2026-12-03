@@ -68,6 +68,24 @@ across persons (arrows x and y):
 The assignment is set in `group:` of the config and written to the log
 (`[Train] GunPoint: time model (Person 1)`). One run produces all four models.
 
+Person 2's first draft is kept as it was: `configs/ecg200_time.yaml` runs Part 1 for
+ECG200 (time model, FCN, Integrated Gradients, Sparseness) with the XAI4TSC experiment
+runner alone, and `summarize_results.py` turns its `models.csv` / `metrics.csv` into
+`results/ecg200_time/summary.md` and `summary.png`. It uses the runner's own 80/10/10
+split and seed, so its numbers (accuracy 0.85 on 20 test series) are not comparable
+with the 60/20/20 splits of `run_project.py`. The committed results come from Person 2's
+own environment (torch 2.15, numpy 2.5 and a newer XAI4TSC commit). Re-run in the
+environment of `requirements.txt`, the same config gives accuracy 0.90 (best epoch 19)
+and Sparseness 0.62 instead of 0.85 (epoch 21) and 0.58, identically in two runs: the
+run is deterministic within one environment, but not across library versions. To
+re-run it from the project root (with the XAI4TSC clone of `framework_demo/README.md`;
+this overwrites `results/ecg200_time/`):
+
+```bash
+PYTHONUTF8=1 PYTHONPATH=XAI4TSC python -m experiment_runner --conf configs/ecg200_time.yaml
+python summarize_results.py results/ecg200_time
+```
+
 ### Workflow (XAI4TSC "Framework Workflow")
 
 | Stage | Here | Output |
@@ -85,8 +103,12 @@ The log marks every stage (`[Prepare]`, `[Train]`, `[Explain]`, `[Evaluate]`, `[
 
 * **Datasets:** GunPoint (T = 150, F = 76 bins) and ECG200 (T = 96, F = 49), both
   200 series / 2 classes from the UCR archive.
-* **Split:** 60 / 20 / 20 (stratified), drawn once per seed; the frequency model gets
-  the rFFT of exactly the same series.
+* **Split:** 60 / 20 / 20 (stratified), drawn once per seed with XAI4TSC's `split`; the
+  frequency model gets the rFFT of exactly the same series. As in the course's
+  `getting_started` example, the 200 UCR series are re-split instead of using the UCR
+  train/test split, which has no validation set for early stopping and only 50 training
+  series for GunPoint. Our accuracies are therefore not comparable with UCR benchmark
+  tables.
 * **Transform:** `X = rfft(x, norm="ortho")`, input channels `[Re X, Im X]`. Lossless
   (round-trip error ≈ 1e-7 is logged), so both models get the same information.
 * **Model:** the same FCN (Wang et al. 2017) for both domains, Adam, early stopping on
@@ -126,12 +148,12 @@ criterion, not a test across seeds.
 **Main experiment:** FCN, five seeds (2026–2030). **Robustness check:** ResNet, three
 seeds (2026–2028, `configs/project1_resnet.yaml`). Each seed draws its own split,
 trains its own four models and explains its own 40 test series. Values: mean over the
-seeds, range in brackets. Figures: `results/seeds_summary/seeds_*.png` (FCN) and
+seeds, range over the seeds in brackets (in the tables below only for the FCN). Figures: `results/seeds_summary/seeds_*.png` (FCN) and
 `results/seeds_summary_resnet/` (ResNet).
 
 | Dataset | FCN time | FCN frequency | ResNet time | ResNet frequency |
 |---|---|---|---|---|
-| GunPoint | 1.000 | 0.980 [0.950–1.000] | 0.992 | 0.983 |
+| GunPoint | 1.000 | 0.980 [0.950–1.000] | 0.992 [0.975–1.000] | 0.983 [0.975–1.000] |
 | ECG200 | 0.860 [0.825–0.900] | 0.890 [0.850–0.950] | 0.800 [0.675–0.875] | 0.850 [0.775–0.925] |
 
 ### 1. Domain vs. method (`seeds_domain_vs_method.png`)
@@ -201,10 +223,12 @@ same path, compared with two references:
   0.60 – 0.71, both architectures, zero baseline), and the random-weight explanation
   itself follows the energy (ρ 0.60 – 0.90). By the sanity check of Adebayo et al. (2018) these
   explanations mainly reflect the input spectrum. FreqRISE passes the check
-  (ρ −0.27 – 0.28), and so does IG → FFT on the frequency model (≈ 0); IG → FFT on the
+  (ρ −0.27 – 0.28), and so does IG → FFT on the frequency model (seed means FCN −0.01 /
+  0.02, ResNet 0.05 / 0.11, single seeds up to 0.22); IG → FFT on the
   time model only partly (FCN 0.09 – 0.29, ResNet 0.41 – 0.57).
 * **Not the zero baseline:** with the mean training input as reference the energy
-  coupling of IG on the spectrum barely changes (FCN 0.86 → 0.84, 0.91 → 0.89). Our
+  coupling of IG on the spectrum barely changes (FCN GunPoint time model 0.86 → 0.84,
+  ECG200 frequency model 0.91 → 0.89; no FCN model changes by more than 0.03). Our
   first explanation, that the zero baseline causes the coupling, is therefore not
   supported: even the deviation from the mean spectrum is largest where the energy is.
 * **Domain effect in where the relevance sits:** with the FCN, IG → FFT puts much more
@@ -229,7 +253,8 @@ masking them to zero, and the zero-fill test deletes the same way, so the zero-f
 numbers favour FreqRISE and also use inputs the model never saw. With the
 training-mean replacement most of the advantages below disappear (last point).
 
-* **FreqRISE** is the only path that beats the energy order under fill 0. Robust on the FCN
+* **FreqRISE** is the path that beats the energy order under fill 0 most clearly (the
+  other exceptions are listed below). Robust on the FCN
   frequency models (GunPoint −0.27, ECG200 −0.27, 5/5 seeds each) and on the ResNet
   GunPoint frequency model (3/3). On the FCN time models it is better on average only
   on ECG200 (−0.39 vs. −0.21, significant in 2/5 seeds); on GunPoint its mean is the
@@ -237,7 +262,8 @@ training-mean replacement most of the advantages below disappear (last point).
   (based on ranks) finds it better in 2/5 seeds.
 * **Spectrum methods (IG, Occlusion)** are about as faithful as the energy order, which
   fits section 2. The one robust exception is Occlusion on the GunPoint FCN frequency
-  model (5/5, small gap).
+  model (5/5, small gap); with the ResNet, Occlusion (GunPoint) and IG (ECG200) on the
+  frequency model are better in 2/3 seeds.
 * **IG → FFT** is worse than the energy order on ECG200 (FCN 3–4/5 seeds; ResNet
   frequency model 3/3 with fill 0) and on the ResNet GunPoint frequency model under
   train-mean replacement (3/3). It describes the frequency content of the attribution map, not
@@ -249,7 +275,8 @@ training-mean replacement most of the advantages below disappear (last point).
 ### 4. Bonus metrics (`seeds_sparseness.png`, `seeds_complexity.png`)
 
 Sparseness and complexity mostly separate the **methods**: spectrum methods give
-Gini 0.63–0.94, the time-input methods 0.30–0.71 (the ranges touch, so this is a
+Gini 0.63–0.94, the time-input methods 0.30–0.71 (the ranges overlap between 0.63 and
+0.71, so this is a
 tendency, not a clean split). With the FCN the frequency model's explanations are
 sparser within every method (e.g. IG → FFT 0.42 → 0.71 on GunPoint); with the ResNet
 this is not consistent (e.g. IG → FFT 0.56 → 0.51 on GunPoint). Given section 2, a sparser explanation here is often one that is
@@ -287,9 +314,9 @@ concentrated where the energy is, not a better one.
 * **FreqRISE mask budget** (`framework_demo/freqrise_convergence.csv`, seed 2026 only):
   200 → 1000 mask batches raise the test-retest ρ on the GunPoint time model only from
   0.46 to 0.59 at 6.4× the cost, so 200 are kept. That model hardly reacts to random frequency masks on
-  62 % of the test series (`freqrise_mask_sensitivity.csv`), where FreqRISE is least
+  62.5 % (25 of 40) of the test series (`freqrise_mask_sensitivity.csv`), where FreqRISE is least
   stable (retest 0.39 vs. 0.59). On the GunPoint frequency model FreqRISE is also noisy
-  (0.48) although the model does react to the masks; the cause is open (possibly the
+  (retest 0.51 in seed 2026) although the model does react to the masks; the cause is open (possibly the
   coarse 16-cell mask grid).
 
 ### How the analysis grew (planned vs. added after seeing results)
@@ -352,11 +379,13 @@ python run_project.py --conf configs/project1.yaml     # seed 2026
 python run_project.py --conf configs/project1.yaml --seed 2027   # ... up to 2030
 python aggregate_seeds.py results/project1_time_vs_frequency results/project1_time_vs_frequency_seed2027 results/project1_time_vs_frequency_seed2028 results/project1_time_vs_frequency_seed2029 results/project1_time_vs_frequency_seed2030 --out results/seeds_summary
 python run_project.py --conf configs/project1_resnet.yaml        # ResNet, also --seed 2027 / 2028
+python aggregate_seeds.py results/project1_resnet results/project1_resnet_seed2027 results/project1_resnet_seed2028 --out results/seeds_summary_resnet
 python model_variance.py results/project1_time_vs_frequency      # + the other runs; ~20 min per FCN run
 python model_variance.py <all FCN runs> --summary results/seeds_summary
+python model_variance.py <all ResNet runs> --summary results/seeds_summary_resnet
 ```
 
-All random numbers derive from `seed` in the config. One FCN run takes about 25
+All random numbers derive from `seed` in the config. One FCN run takes about 25–50
 minutes on a laptop CPU, a ResNet run about 35–50 minutes (the UCR download is cached in `cache/`). On Windows the DataLoader
 workers are limited by `dataloader_workers` in the config.
 
@@ -411,6 +440,8 @@ results/
 |---|---|
 | `run_project.py` | CLI entry point (`--conf`, `--seed`) |
 | `aggregate_seeds.py` | summary and figures over several seeds |
+| `model_variance.py` | control: a second model per domain with another initialisation (training noise) |
+| `summarize_results.py`, `configs/ecg200_time.yaml` | Person 2's first runner run (ECG200, time model) and its summary tables |
 | `configs/project1.yaml` | datasets, split, model, training, paths, metrics |
 | `src/freqxai/transforms.py` | time ↔ frequency, harmonisation to per-bin relevance |
 | `src/freqxai/interfaces.py` | wrappers that let each model read the other input space |

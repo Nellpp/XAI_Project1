@@ -100,7 +100,7 @@ own initialisation seed.
 
 How to read it:
 
-* **Time model:** Sparseness and Complexity agree within 0.03, so the per-bin
+* **Time model:** Sparseness and Complexity agree within 0.035, so the per-bin
   harmonisation of `run_project.py` gives the same numbers as the framework.
 * **Frequency model:** Sparseness agrees, Complexity is higher in the runner. The
   runner scores the raw relevance over both input channels (Re and Im, 2 × F values),

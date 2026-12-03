@@ -45,6 +45,8 @@ logger = logging.getLogger("freqxai")
 
 
 def run_one(run: Path) -> pd.DataFrame:
+    """Train a second model per domain (other initialisation, same split) for one run and
+    return its per-series Spearman rho with the original model's explanations, per path."""
     config = yaml.safe_load((run / "config.yaml").read_text(encoding="utf-8"))
     _limit_dataloader_workers(config.get("dataloader_workers", 0))
     paths = {c["id"]: c for c in config["explain"]["paths"]}
@@ -122,6 +124,7 @@ def summarise(runs: list[Path], out: Path) -> pd.DataFrame:
 
 
 def main() -> None:
+    """CLI: run the replicate control for every given run, or with ``--summary`` only summarise existing results across seeds."""
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("runs", nargs="+", type=Path)
     parser.add_argument("--summary", type=Path, default=None,

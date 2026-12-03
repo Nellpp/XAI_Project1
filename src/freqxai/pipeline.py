@@ -184,7 +184,7 @@ def _randomized_model(domain: str, data: dict, config: dict, seed: int) -> torch
         num_classes=len(data["encoder"].classes_),
         **model_conf.get("init_params", {}),
     )
-    return model.eval()
+    return model.to(config["device"]).eval()  # same device as the trained model
 
 
 def _explain(

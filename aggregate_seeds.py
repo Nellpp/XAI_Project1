@@ -22,6 +22,7 @@ KEYS = ["energy_rho", "dAUC_zero", "dAUC_train_mean", "low_freq_share", "sparsen
 
 
 def main(dirs: list[Path], out: Path) -> None:
+    """Collect the CSVs of runs that differ only in the seed and write the across-seed tables and figures to ``out``."""
     metric_frames, comp_frames, model_frames, sample_frames = [], [], [], []
     for d in dirs:
         run = d.name

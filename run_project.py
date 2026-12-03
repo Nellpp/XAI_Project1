@@ -17,6 +17,7 @@ from freqxai.pipeline import run  # noqa: E402
 
 
 def main() -> None:
+    """CLI: read the config (optionally override ``seed``) and run the whole pipeline."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--conf", type=Path, default=Path("configs/project1.yaml"))
     parser.add_argument("--seed", type=int, default=None,
