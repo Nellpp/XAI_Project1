@@ -1,0 +1,69 @@
+# =============================================================================
+# ecg200_time.yaml - Project 1, Part 1 (time domain) on ECG200
+#
+# Trains an FCN on ECG200 (raw time-domain signal), explains its predictions
+# in the time domain with Integrated Gradients, and scores the explanations
+# with Sparseness (one value per sample).
+#
+# Based on getting_started.yaml (course example).
+#
+# Run from the root of the group repository (PYTHONPATH pointing to ../XAI4TSC):
+#     python -m experiment_runner --conf configs/ecg200_time.yaml
+# Results: results/ecg200_time/
+# =============================================================================
+experiment_name: "ecg200_time"
+xai4tsc_version: "2.0.0.dev0"
+results_rel_path: "./results/"   # relative to the folder the command is run from
+cache_path: "./cache/"           # dataset files are read from cache/datasets/ECG200/
+
+general:
+  reproducible: true
+  seed: 0xDEADBEEF               # same seed as the course example
+  device: "cpu"
+
+# --- Data: 80 / 10 / 10 train / val / test -----------------------------------
+# Train and test files are merged (200 series), then re-split:
+# 160 train, 20 validation, 20 test.
+data_config:
+  default_settings:
+    train_split: 0.8
+    val_split: 0.1
+  datasets:
+    - dataset: "ECG200"
+
+# --- Model --------------------------------------------------------------------
+train_config:
+  default_settings:
+    hyperparams:
+      epochs: 100          # ECG200 is small: allow more epochs,
+      batchsize: 16        # early stopping ends training sooner if needed
+      learn_rate: 0.001
+      patience: 10         # 3 is too short with only 20 validation samples
+      loss_func: "crossentropy"
+      optimizer: "adam"
+      save_best: true      # keep the checkpoint with the best validation loss
+    train: true
+  models:
+    - model: "FCN"
+
+# --- Explanations -------------------------------------------------------------
+explanation_config:
+  default_settings:
+    target: "predicted"    # explain the class the model predicted
+    samples:
+      type: "all"          # explain all ~20 test samples
+  explainers:
+    - method: Integrated_Gradients
+
+# --- Metric -------------------------------------------------------------------
+# return_aggregate: false gives one score per explained sample
+# (metrics.csv still reports the mean).
+evaluation_config:
+  default_settings:
+    metric_class_params:
+      normalise: true
+      abs: true
+      disable_warnings: true
+      return_aggregate: false
+  metrics:
+    - metric: "Sparseness"

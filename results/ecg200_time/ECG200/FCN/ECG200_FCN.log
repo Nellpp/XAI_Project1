@@ -1,0 +1,101 @@
+2026-11-20 10:48:24,538, INFO: Now also logging to file: results\ecg200_time\ECG200\FCN\ECG200_FCN.log
+2026-11-20 10:48:24,539, INFO: Seed for model 'FCN' (#1): 1875465753
+2026-11-20 10:48:24,599, INFO: Built FCN from the MODELS registry (no checkpoint supplied).
+2026-11-20 10:48:24,600, INFO: 1/1: Training FCN model...
+2026-11-20 10:48:33,580, INFO: Epoch  1/100  loss: 0.6251  acc: 0.6125  val_loss: 0.6397
+2026-11-20 10:48:33,582, INFO: Saving model to C:\Users\nellp\OneDrive\Documents\_THM\Explainable AI\Project 1\XAI_Project1\results\ecg200_time\ECG200\FCN\FCN_epoch_1.pt
+2026-11-20 10:48:34,036, INFO: Epoch  2/100  loss: 0.5078  acc: 0.7812  val_loss: 0.5901
+2026-11-20 10:48:34,057, INFO: Saving model to C:\Users\nellp\OneDrive\Documents\_THM\Explainable AI\Project 1\XAI_Project1\results\ecg200_time\ECG200\FCN\FCN_epoch_2.pt
+2026-11-20 10:48:34,424, INFO: Epoch  3/100  loss: 0.4528  acc: 0.8063  val_loss: 0.4368
+2026-11-20 10:48:34,447, INFO: Saving model to C:\Users\nellp\OneDrive\Documents\_THM\Explainable AI\Project 1\XAI_Project1\results\ecg200_time\ECG200\FCN\FCN_epoch_3.pt
+2026-11-20 10:48:34,810, INFO: Epoch  4/100  loss: 0.4182  acc: 0.8438  val_loss: 0.3782
+2026-11-20 10:48:34,831, INFO: Saving model to C:\Users\nellp\OneDrive\Documents\_THM\Explainable AI\Project 1\XAI_Project1\results\ecg200_time\ECG200\FCN\FCN_epoch_4.pt
+2026-11-20 10:48:35,200, INFO: Epoch  5/100  loss: 0.3889  acc: 0.8625  val_loss: 0.3358
+2026-11-20 10:48:35,207, INFO: Saving model to C:\Users\nellp\OneDrive\Documents\_THM\Explainable AI\Project 1\XAI_Project1\results\ecg200_time\ECG200\FCN\FCN_epoch_5.pt
+2026-11-20 10:48:35,573, INFO: Epoch  6/100  loss: 0.3618  acc: 0.8875  val_loss: 0.3120
+2026-11-20 10:48:35,581, INFO: Saving model to C:\Users\nellp\OneDrive\Documents\_THM\Explainable AI\Project 1\XAI_Project1\results\ecg200_time\ECG200\FCN\FCN_epoch_6.pt
+2026-11-20 10:48:35,939, INFO: Epoch  7/100  loss: 0.3416  acc: 0.8875  val_loss: 0.3159
+2026-11-20 10:48:36,275, INFO: Epoch  8/100  loss: 0.3253  acc: 0.9000  val_loss: 0.2671
+2026-11-20 10:48:36,296, INFO: Saving model to C:\Users\nellp\OneDrive\Documents\_THM\Explainable AI\Project 1\XAI_Project1\results\ecg200_time\ECG200\FCN\FCN_epoch_8.pt
+2026-11-20 10:48:36,658, INFO: Epoch  9/100  loss: 0.2977  acc: 0.9313  val_loss: 0.2632
+2026-11-20 10:48:37,010, INFO: Epoch 10/100  loss: 0.2806  acc: 0.8938  val_loss: 1.1868
+2026-11-20 10:48:37,360, INFO: Epoch 11/100  loss: 0.2848  acc: 0.9125  val_loss: 0.4444
+2026-11-20 10:48:37,770, INFO: Epoch 12/100  loss: 0.2478  acc: 0.9313  val_loss: 0.2220
+2026-11-20 10:48:37,778, INFO: Saving model to C:\Users\nellp\OneDrive\Documents\_THM\Explainable AI\Project 1\XAI_Project1\results\ecg200_time\ECG200\FCN\FCN_epoch_12.pt
+2026-11-20 10:48:38,179, INFO: Epoch 13/100  loss: 0.2338  acc: 0.9062  val_loss: 0.2161
+2026-11-20 10:48:38,193, INFO: Saving model to C:\Users\nellp\OneDrive\Documents\_THM\Explainable AI\Project 1\XAI_Project1\results\ecg200_time\ECG200\FCN\FCN_epoch_13.pt
+2026-11-20 10:48:38,641, INFO: Epoch 14/100  loss: 0.2264  acc: 0.9563  val_loss: 0.3317
+2026-11-20 10:48:39,034, INFO: Epoch 15/100  loss: 0.2059  acc: 0.9500  val_loss: 0.1857
+2026-11-20 10:48:39,042, INFO: Saving model to C:\Users\nellp\OneDrive\Documents\_THM\Explainable AI\Project 1\XAI_Project1\results\ecg200_time\ECG200\FCN\FCN_epoch_15.pt
+2026-11-20 10:48:39,405, INFO: Epoch 16/100  loss: 0.1898  acc: 0.9500  val_loss: 0.9577
+2026-11-20 10:48:39,749, INFO: Epoch 17/100  loss: 0.1974  acc: 0.9250  val_loss: 0.1529
+2026-11-20 10:48:39,770, INFO: Saving model to C:\Users\nellp\OneDrive\Documents\_THM\Explainable AI\Project 1\XAI_Project1\results\ecg200_time\ECG200\FCN\FCN_epoch_17.pt
+2026-11-20 10:48:40,144, INFO: Epoch 18/100  loss: 0.1623  acc: 0.9500  val_loss: 0.1931
+2026-11-20 10:48:40,479, INFO: Epoch 19/100  loss: 0.1426  acc: 0.9625  val_loss: 0.7749
+2026-11-20 10:48:40,833, INFO: Epoch 20/100  loss: 0.1386  acc: 0.9625  val_loss: 0.5317
+2026-11-20 10:48:41,200, INFO: Epoch 21/100  loss: 0.1328  acc: 0.9688  val_loss: 0.1292
+2026-11-20 10:48:41,223, INFO: Saving model to C:\Users\nellp\OneDrive\Documents\_THM\Explainable AI\Project 1\XAI_Project1\results\ecg200_time\ECG200\FCN\FCN_epoch_21.pt
+2026-11-20 10:48:41,699, INFO: Epoch 22/100  loss: 0.1194  acc: 0.9812  val_loss: 0.1968
+2026-11-20 10:48:42,055, INFO: Epoch 23/100  loss: 0.1103  acc: 0.9688  val_loss: 0.1725
+2026-11-20 10:48:42,400, INFO: Epoch 24/100  loss: 0.1100  acc: 0.9812  val_loss: 0.4223
+2026-11-20 10:48:42,791, INFO: Epoch 25/100  loss: 0.1140  acc: 0.9812  val_loss: 0.1819
+2026-11-20 10:48:43,156, INFO: Epoch 26/100  loss: 0.1029  acc: 0.9812  val_loss: 0.6028
+2026-11-20 10:48:43,522, INFO: Epoch 27/100  loss: 0.1073  acc: 0.9875  val_loss: 0.1287
+2026-11-20 10:48:43,860, INFO: Epoch 28/100  loss: 0.0830  acc: 0.9938  val_loss: 0.1261
+2026-11-20 10:48:44,209, INFO: Epoch 29/100  loss: 0.0727  acc: 0.9875  val_loss: 0.3737
+2026-11-20 10:48:44,608, INFO: Epoch 30/100  loss: 0.0735  acc: 0.9938  val_loss: 1.1239
+2026-11-20 10:48:44,943, INFO: Epoch 31/100  loss: 0.0771  acc: 0.9875  val_loss: 0.2899
+2026-11-20 10:48:44,944, INFO: Early stopping at epoch 31 (patience=10, min_delta=0.005)
+2026-11-20 10:48:47,872, INFO: Training curve saved to C:\Users\nellp\OneDrive\Documents\_THM\Explainable AI\Project 1\XAI_Project1\results\ecg200_time\ECG200\FCN\FCN_training_curve.png
+2026-11-20 10:48:59,134, INFO: ROC curve saved to C:\Users\nellp\OneDrive\Documents\_THM\Explainable AI\Project 1\XAI_Project1\results\ecg200_time\ECG200\FCN\FCN_e21_roc.png
+2026-11-20 10:49:00,030, INFO: Confusion matrix saved to C:\Users\nellp\OneDrive\Documents\_THM\Explainable AI\Project 1\XAI_Project1\results\ecg200_time\ECG200\FCN\FCN_e21_confusion_matrix.png
+2026-11-20 10:49:00,082, INFO: Test set results saved to C:\Users\nellp\OneDrive\Documents\_THM\Explainable AI\Project 1\XAI_Project1\results\ecg200_time\ECG200\FCN\FCN_e21_test_results.csv
+2026-11-20 10:49:00,089, INFO: Per-class test results saved to C:\Users\nellp\OneDrive\Documents\_THM\Explainable AI\Project 1\XAI_Project1\results\ecg200_time\ECG200\FCN\FCN_e21_test_per_class.csv
+2026-11-20 10:49:00,090, INFO: Test results Epoch 21: samples=20 pos=14 neg=6 | acc=0.8500 sens=1.0000 spec=0.5000 auc=0.9762 f1=0.9032 mcc=0.6417 | TP=14 TN=3 FP=3 FN=0
+2026-11-20 10:49:00,091, INFO: Seed for explainer 'Integrated_Gradients' (#1): 328784957
+2026-11-20 10:49:00,161, INFO: 1/1: Generating Integrated_Gradients explanations...
+2026-11-20 10:49:02,948, INFO: Saved Time explanation for sample with index 0 to:
+results\ecg200_time\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_0_class_-1_points.png
+2026-11-20 10:49:03,951, INFO: Saved Time explanation for sample with index 1 to:
+results\ecg200_time\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_1_class_1_points.png
+2026-11-20 10:49:04,789, INFO: Saved Time explanation for sample with index 2 to:
+results\ecg200_time\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_2_class_1_points.png
+2026-11-20 10:49:05,546, INFO: Saved Time explanation for sample with index 3 to:
+results\ecg200_time\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_3_class_1_points.png
+2026-11-20 10:49:06,338, INFO: Saved Time explanation for sample with index 4 to:
+results\ecg200_time\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_4_class_1_points.png
+2026-11-20 10:49:07,119, INFO: Saved Time explanation for sample with index 5 to:
+results\ecg200_time\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_5_class_1_points.png
+2026-11-20 10:49:07,917, INFO: Saved Time explanation for sample with index 6 to:
+results\ecg200_time\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_6_class_1_points.png
+2026-11-20 10:49:08,680, INFO: Saved Time explanation for sample with index 7 to:
+results\ecg200_time\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_7_class_1_points.png
+2026-11-20 10:49:09,437, INFO: Saved Time explanation for sample with index 8 to:
+results\ecg200_time\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_8_class_1_points.png
+2026-11-20 10:49:10,267, INFO: Saved Time explanation for sample with index 9 to:
+results\ecg200_time\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_9_class_1_points.png
+2026-11-20 10:49:11,011, INFO: Saved Time explanation for sample with index 10 to:
+results\ecg200_time\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_10_class_1_points.png
+2026-11-20 10:49:11,860, INFO: Saved Time explanation for sample with index 11 to:
+results\ecg200_time\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_11_class_1_points.png
+2026-11-20 10:49:12,738, INFO: Saved Time explanation for sample with index 12 to:
+results\ecg200_time\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_12_class_1_points.png
+2026-11-20 10:49:13,700, INFO: Saved Time explanation for sample with index 13 to:
+results\ecg200_time\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_13_class_1_points.png
+2026-11-20 10:49:14,518, INFO: Saved Time explanation for sample with index 14 to:
+results\ecg200_time\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_14_class_1_points.png
+2026-11-20 10:49:15,305, INFO: Saved Time explanation for sample with index 15 to:
+results\ecg200_time\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_15_class_-1_points.png
+2026-11-20 10:49:16,187, INFO: Saved Time explanation for sample with index 16 to:
+results\ecg200_time\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_16_class_1_points.png
+2026-11-20 10:49:16,973, INFO: Saved Time explanation for sample with index 17 to:
+results\ecg200_time\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_17_class_-1_points.png
+2026-11-20 10:49:17,721, INFO: Saved Time explanation for sample with index 18 to:
+results\ecg200_time\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_18_class_1_points.png
+2026-11-20 10:49:18,521, INFO: Saved Time explanation for sample with index 19 to:
+results\ecg200_time\ECG200\FCN\explanations\explanations_Integrated_Gradients\relevance_index_19_class_1_points.png
+2026-11-20 10:49:18,522, INFO: Finished generating Integrated_Gradients explanations!
+2026-11-20 10:49:18,522, INFO: Starting to evaluate method Integrated_Gradients
+2026-11-20 10:49:18,523, INFO: 1/1: Evaluating Sparseness...
+2026-11-20 10:49:18,524, INFO: Seed for metric 'Sparseness' (#1): 1407350652
+2026-11-20 10:49:18,553, INFO: Sparseness: [np.float64(0.5852170808947195), np.float64(0.5901090520047528), np.float64(0.5398525519211987), np.float64(0.5763221593654825), np.float64(0.6301311167387621), np.float64(0.6334523776466556), np.float64(0.5392056449393074), np.float64(0.5706013264791953), np.float64(0.5717295660281133), np.float64(0.6756795567284657), np.float64(0.6132852590596777), np.float64(0.5464969691800164), np.float64(0.609326080924844), np.float64(0.5726350019303802), np.float64(0.6106957889181069), np.float64(0.6970513048618233), np.float64(0.598621645187534), np.float64(0.48207334303389715), np.float64(0.4409176293832847), np.float64(0.5985300403844781)]
