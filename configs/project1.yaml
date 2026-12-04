@@ -160,7 +160,7 @@ evaluate:
     random_repeats: 10      # random deletion orders per model -> relative AUC
     replacements: ["zero", "train_mean"]
   # XAI4TSC's own frequency pixel-flipping (zero replacement) as a cross-check of
-  # our deletion test; it is mathematically 1 - our zero-deletion AUC.
+  # our deletion test; it is approximately 1 - our zero-deletion AUC (see README).
   frequency_perturbation:
     features_in_step: 2
   top_fraction: 0.1         # top-k overlap uses the 10 % most relevant bins
