@@ -109,12 +109,12 @@ How to read it:
 * **Frequency Perturbation:** the runner reports the area under the curve,
   `run_project.py` asks for the area over it (`return_aoc_per_sample`), so the table
   shows 1 − AUC for the runner. Five of six values agree within 0.02. ECG200 FreqRISE
-  differs (0.61 vs. 0.82). Both rank FreqRISE first on ECG200. Section 6 shows where
+  differs (0.61 vs. 0.82). Both rank FreqRISE first on ECG200. Section 5 shows where
   the difference comes from: here the runner trains its own models and draws its own
   FreqRISE masks; on identical models with the same masks it gives identical
   explanations.
 
-## 6. Runner and `run_project.py` on identical models
+## 5. Runner and `run_project.py` on identical models
 
 `runner_checkpoint_check.py` lets the runner load the checkpoints of
 `run_project.py` (no retraining), with the same split and FreqRISE's default mask
@@ -132,7 +132,7 @@ seed, and compares (`results/runner/checkpoint_check/check.csv`):
   and Im channels separately, `run_project.py` the harmonised √(Re² + Im²) per bin.
   Occlusion covers Re and Im of a bin together, so both give the same Gini index.
 
-## 5. Visualisation types
+## 6. Visualisation types
 
 XAI4TSC's `add_relevance` offers five overlays (`points`, `background`,
 `intensity`, `graph`, `bar`). The course example uses `points`. On a spectrum the
