@@ -10,6 +10,7 @@
 # Run from the root of the group repository (PYTHONPATH=XAI4TSC, the course clone in this folder; see README):
 #     python -m experiment_runner --conf configs/ecg200_time.yaml
 # Results: results/ecg200_time/
+# ATTENTION : first run with the course's experiment runner. It is not in the slides because the split is different (80/10/10) but it shows the framework workflow on ECG200.
 # =============================================================================
 experiment_name: "ecg200_time"
 xai4tsc_version: "2.0.0.dev0"
